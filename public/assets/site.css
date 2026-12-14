@@ -1210,3 +1210,119 @@ p + p {
 .project-preview a { display: block; }
 .project-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .project-preview figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+#inference-systems .gpu-concurrency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 24px 0 16px;
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+#inference-systems .gpu-concurrency[hidden] { display: none; }
+#inference-systems .gpu-choices {
+  display: flex;
+  flex: 0 1 224px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+#inference-systems .gpu-choices label { flex: 1; position: relative; cursor: pointer; }
+#inference-systems .gpu-choices input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+#inference-systems .gpu-choices span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 4px;
+}
+#inference-systems .gpu-choices label:hover span { color: var(--accent); }
+#inference-systems .gpu-choices input:checked + span { color: var(--navy); background: var(--accent); }
+#inference-systems .gpu-choices input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+#inference-systems .gpu-concurrency:not([hidden]) + table { margin-top: 0; }
+#inference-systems .gpu-concurrency:not([hidden]) + table caption { color: var(--muted); font-size: 13px; font-weight: 400; }
+#inference-systems .gpu-concurrency:not([hidden]) + table td { width: 34%; padding-right: 12px; }
+#inference-systems .gpu-track {
+  display: inline-block;
+  position: relative;
+  width: calc(100% - 78px);
+  height: 6px;
+  margin-right: 14px;
+  background: var(--line);
+  vertical-align: middle;
+  border-radius: 2px;
+  float: left;
+  top: 7px;
+}
+#inference-systems .gpu-track::before,
+#inference-systems .gpu-track::after { content: ""; position: absolute; }
+#inference-systems .gpu-track::before {
+  inset-block: 0;
+  left: calc(9.0909% + min(0%, var(--gain)));
+  width: max(var(--gain), calc(-1 * var(--gain)));
+  background: currentColor;
+}
+#inference-systems .gpu-track::after {
+  left: 9.0909%;
+  top: -2px;
+  height: 10px;
+  width: 1px;
+  background: var(--white);
+}
+@media (max-width: 760px) {
+  #inference-systems .gpu-choices { flex-basis: 184px; }
+  #inference-systems .gpu-concurrency { font-size: 13px; }
+  #inference-systems .gpu-track { display: block; float: none; width: 100%; top: 0; margin: 7px 0 1px; }
+  #inference-systems .gpu-concurrency:not([hidden]) + table :is(td, th[scope="col"]) { width: 29%; padding-right: 8px; }
+  #inference-systems .gpu-concurrency:not([hidden]) + table th:first-child { width: 42%; }
+}
+@media (max-width: 360px) {
+  #inference-systems .gpu-choices { flex-basis: 100%; }
+}
+
+#inference-systems .case-measurements {width:100%;border-collapse:collapse;text-align:right;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;margin:22px 0}
+#inference-systems .case-measurements :is(th,td){border-bottom:1px solid var(--line);padding:10px 5px}
+#inference-systems .case-measurements th:first-child{text-align:left}
+#inference-systems .case-index a{display:inline-block;min-height:44px;font-size:13px}
+@media(max-width:480px){#inference-systems .case-measurements{font-size:12px}}
+
+/* Paired decoding results and the separate prefix-cache comparison. */
+#inference-systems .decoding-links { margin: 12px 0; gap: 4px 28px }
+#inference-systems .decoding-links .text-link { font-size: 14px }
+#inference-systems .decoding-links .file-label { font-size: 11px }
+#inference-systems .decode-study { margin: 18px 0 0; padding: 24px 0 20px; border-block: 1px solid var(--line) }
+#inference-systems .decode-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 9px }
+#inference-systems .decode-controls h4 { margin:0; font-size:19px }
+#inference-systems .decode-controls label { color:var(--muted); font-size:13px }
+#decode-repeat { margin-left:8px; padding:8px 10px; border:1px solid var(--line); border-radius:5px; min-height:44px; height:44px; background:var(--surface); color:var(--heading); font:inherit; cursor:pointer }
+#decode-repeat:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#inference-systems .decode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin:24px 0 18px; font-size:14px; font-variant-numeric:tabular-nums }
+#inference-systems .decode-panel h5 { margin:0; font-size:17px; font-weight:600; line-height:1.5; color:var(--heading) }
+#inference-systems .decode-panel small { display:block; font-size:13px; color:var(--muted); margin:2px 0 14px }
+#inference-systems .decode-track { display:grid; grid-template-columns:80px minmax(0,1fr) 58px; align-items:center; gap:9px; text-align:right; margin:5px 0 }
+#inference-systems .decode-track span { text-align:left; font-size:13px; white-space:nowrap }
+#inference-systems .decode-track i { display:block; width:var(--pct); height:9px; background:var(--heading); border-radius:2px }
+#inference-systems .decode-track.is-b i { background:var(--accent) }
+#inference-systems .decode-panel strong { display:block; margin-top:12px; color:var(--heading); font-size:19px; line-height:1.6; font-weight:600 }
+#inference-systems .decode-match { font-size:13px; margin:0 }
+#inference-systems .decode-study figcaption { color:var(--muted); font-size:13px; line-height:1.6 }
+#inference-systems .cache-heading { margin:38px 0 8px; font-size:22px; letter-spacing:-.025em; line-height:1.35 }
+#inference-systems .cache-lead {color:var(--heading);font-size:17px;line-height:1.6}
+@media (max-width:860px){
+  #inference-systems .decode-grid { grid-template-columns:1fr; gap:22px }
+  #inference-systems .decode-panel + .decode-panel { padding-top:20px; border-top:1px solid var(--line) }
+  #inference-systems .decode-controls label {font-size:15px}
+  #decode-repeat { font-size:16px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #inference-systems .decode-track i { transition:width .18s ease }
+}
