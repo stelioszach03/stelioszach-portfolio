@@ -45,7 +45,13 @@ test("three selected demos and local assets resolve while all five service route
     "/demos/deid/",
     "/demos/forgerl/",
     "/demos/mta-scan/",
+    "/demos/mta-scan/data/mta-scan-study.pdf",
   ]);
+  const study = await readFile(new URL("../demo-services/mta-scan/static/data/mta-scan-study.pdf", publicRoot));
+  assert.equal(study.subarray(0, 5).toString(), "%PDF-");
+  for (const view of ["history", "stations", "recorded"]) {
+    assert.ok(html.includes("/demos/mta-scan/?view=" + view));
+  }
   const sitemap = await readFile(new URL("sitemap.xml", publicRoot), "utf8");
   for (const route of ["deid", "mta-scan", "fraud-graph", "smt-verify"]) {
     assert.ok(sitemap.includes(`/demos/${route}/`), `${route} stays discoverable`);

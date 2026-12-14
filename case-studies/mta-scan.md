@@ -2,9 +2,30 @@
 
 [Live workspace](https://stelioszach.com/demos/mta-scan/) · [Deployed API and interface](../demo-services/mta-scan) · [Collection and evaluation workers](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection)
 
-## Try a real observation
+## See one forecast, then inspect the whole test
 
-Choose **Explore a stop** to inspect a ranked observation against its station baseline. Follow its line to the current gap forecasts. In [Results](https://stelioszach.com/demos/mta-scan/#results), switch between 15 and 30 minutes, select a line or holdout, then compare the historical ranking against official notices. The recorded comparisons remain available when a feed is delayed.
+Open the [historical map](https://stelioszach.com/demos/mta-scan/?view=history) at Fulton St. At 8 AM on December 12 the gap was 8m 56s. The model estimated 7m 37s for 8:30. The later feed showed 7m 42s. This particular estimate was reconstructed offline. Select another platform, move through the day, or choose **Next notice**. Coverage gaps appear explicitly.
+
+[![Historical map at Fulton Street, including the later estimate. Map © Mapbox © OpenStreetMap contributors.](../public/assets/mta-history-20261213.jpg)](https://stelioszach.com/demos/mta-scan/?view=history)
+
+The [station benchmark](https://stelioszach.com/demos/mta-scan/?view=stations#results) compares ten methods on 214 directional platforms across lines 1, 4, 7 and L. Training, validation, calibration and testing cover consecutive periods of 42, 7, 7 and 14 days. Each pair uses a usable origin and an outcome in the same partition. All predictions concern the gap between estimated arrivals in a later feed snapshot. We did not observe passenger waits or actual train passages.
+
+| Horizon | Common test pairs | Historical median MAE | Adaptive Graph WaveNet MAE | Days with lower error than the median |
+|---|---:|---:|---:|---:|
+| 15 minutes | 805,102 | 116.76 s | 97.53 s | 14 of 14 |
+| 30 minutes | 803,568 | 116.87 s | 112.67 s | 7 of 14 |
+
+[Technical report](../demo-services/mta-scan/static/data/mta-scan-study.pdf) · [Code and CPU replay](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/research/graph) · [Data and weights](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/platform-study)
+
+### What the live system can verify
+
+Each five-minute cycle issues estimates for eligible platforms and saves them before the outcome. The station view shows a 30-minute interval, the historical frequency of exceeding a local threshold and a capped estimate of time back below the current threshold, when relevant. It withholds stale forecasts. Expand **Live forecast results** for paired outcomes, pending observations and missing targets for both horizons. A [separate ledger](https://stelioszach.com/demos/mta-scan/?view=recorded#results) shows a sample of 189 earlier line forecasts saved before their targets.
+
+The current observation scorer now uses only past platform history and known context for the expected gap. It scores a whole timestamp before updating the model. In a [second two-day check](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/platform-study/scorer), changing the current gap did not change any of 9,022 expectations. Live anomaly explanations show each contribution to the score.
+
+### A negative result
+
+Using the highest mean large-gap risk to choose one of the four lines matched 1 of 31 new-notice intervals. The historical-rate ranking matched 6. Incomplete receipt coverage excluded 69 intervals. [The notice panel](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/platform-study/notices) distinguishes creation and first receipt. Messages cannot establish which stations experienced an incident. The workspace keeps official notices, observed estimates, forecasts and constructed scenarios separate.
 
 ## Problem and delivery
 
@@ -26,7 +47,7 @@ I built the GTFS-Realtime ingestion workers, FastAPI service, native Mapbox work
 | Enforce freshness and expiry in the worker, API and browser | A fresh status wrapper cannot revive a model evaluation older than six hours. |
 | Archive official service messages independently | Official alerts provide context and prospective weak-label material without being confused with anomaly scores or invented ground truth. |
 
-## Model comparisons
+## Earlier line-level comparisons
 
 Across four historical tests, averaging the current estimated gap with the previous day's equivalent gave 153.08 seconds mean absolute error at 30 minutes, compared with 169.47 for the deployed method. At 15 minutes the errors were 145.46 and 155.50 seconds. The blend improved the pooled results but lost on some lines and one 15-minute test period. A separate ledger records both forecasts before the target arrives. [Six methods and matched samples](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/gap-comparison)
 

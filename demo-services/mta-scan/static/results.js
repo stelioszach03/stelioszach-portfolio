@@ -88,6 +88,7 @@
     put('noticeDetail','Unmatched picks per observed line-day were ' + errors(h.model) + ' for the model and ' + errors(h.frequency) + ' for the reference. The test includes ' + h.positive_line_windows + ' positive line intervals. ' + h.unmatched_line_windows + ' positive line intervals were outside the eligible lines. Lead time runs from the start of the interval to the first receipt.');
   }
   function drawTrial() {
+    if (mode!=='gap' && mode!=='notice') return;
     const age = live ? Date.now()/1000 - live.generated_ts : Infinity;
     if (!Number.isFinite(age) || age < -60 || age > 1200) {
       put('studyStamp',live ? 'Last update ' + stamp(live.generated_ts) : 'Update unavailable');
@@ -108,11 +109,13 @@
   }
   function choose(which) {
     mode = which;
-    const gaps = mode === 'gap';
-    toggle('gapExperiment',gaps);toggle('noticeExperiment',!gaps);
-    el('gapResults').hidden=!gaps;
-    el('noticeResults').hidden=gaps;
-    drawTrial();
+    for (const key of ['gap','graph','issued','notice']) {
+      toggle(key+'Experiment',mode===key);
+      el(key+'Results').hidden=mode!==key;
+    }
+    document.querySelector('#results .e-trial').hidden=mode==='graph'||mode==='issued';
+    if (mode==='graph'||mode==='issued') window.MtaStudyViews?.show(mode);
+    else drawTrial();
   }
   async function fetchFile(path, type='json', cache='default') {
     const control = new AbortController();
@@ -153,8 +156,17 @@
   line.onchange=()=>{period.value='';drawGaps();};
   period.onchange=()=>{line.value='';drawGaps();};
   el('gapExperiment').onclick=()=>choose('gap');
+  el('issuedExperiment').onclick=()=>choose('issued');
+  el('graphExperiment').onclick=()=>choose('graph');
   el('noticeExperiment').onclick=()=>choose('notice');
   el('retryStudy').onclick=updateStudy;
+  const view = new URLSearchParams(window.location.search).get('view');
+  if (view === 'stations') {
+    choose('graph');
+    el('graph15').click();
+  } else if (view === 'recorded') {
+    choose('issued');
+  }
   fetchFile('notice-study.json').then(v=>{recorded=v;drawNotices();}).catch(()=>{if(!live) put('noticeCoverage','The recorded test is temporarily unavailable.');});
   loadRecorded();
   updateStudy();

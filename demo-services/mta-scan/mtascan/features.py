@@ -1,25 +1,8 @@
-"""Incremental feature engineering — one implementation, used everywhere.
+"""Incremental, bounded route-stop feature windows.
 
-The upstream project built features with a pandas ``groupby`` + ``rolling``
-pass over the whole history. That is fine for a 216-row replay file and
-hopeless for a live service: the same pass over a 48-hour window is hundreds
-of thousands of rows every 30 seconds.
-
-This module computes the *same* features one observation at a time from a
-bounded per-(route, stop) ring buffer, so cost per row is O(24) and memory is
-O(active stops). ``tests/test_features_equivalence.py`` asserts, column by
-column, that it reproduces the pandas implementation from the original repo to
-1e-9 — that is why the replay metrics below are still the repo's measured
-numbers and not new ones.
-
-pandas semantics that had to be preserved exactly:
-
-* every rolling window is over ``headway_sec.shift(1)`` — the *previous*
-  headways at that route-stop, never the current one (no leakage);
-* ``min_periods`` counts non-NaN entries, so the first rows of a group fall
-  back through the documented ``fillna`` chain;
-* ``rolling.std()`` is the sample standard deviation (ddof=1);
-* ``rolling.quantile(q)`` uses linear interpolation, i.e. ``np.percentile``.
+Live predictors use only prior observations and calendar/identity inputs.
+Current-gap deviations are computed for anomaly scoring, never regression.
+The legacy replay opt-in preserves the archived cold-start imputation.
 """
 from __future__ import annotations
 
@@ -179,7 +162,8 @@ class FeatureEngine:
     full numeric feature row for that observation.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *, legacy_replay: bool = False) -> None:
+        self._legacy_replay = legacy_replay
         self._state: Dict[tuple[str, str], _KeyState] = {}
 
     # -- housekeeping ----------------------------------------------------
@@ -206,7 +190,7 @@ class FeatureEngine:
                 continue
             route, stop = str(record.get("route_id") or ""), str(record.get("stop_id") or "")
             if (timestamp is None or not now_epoch - 48 * 3600 <= timestamp <= now_epoch
-                    or not np.isfinite(value) or not 0 <= value <= 3600
+                    or not np.isfinite(value) or not 0 < value <= 3600
                     or not 0 < len(route) <= 64 or not 0 < len(stop) <= 64):
                 continue
             if previous is not None and timestamp > previous:
@@ -239,8 +223,7 @@ class FeatureEngine:
         Missing or insufficient retained data remain a cold start.
 
         ``ready`` counts stops with at least ``_MIN_HISTORY_FOR_MAD`` headways,
-        which is where a real MAD replaces the 30-second floor in
-        ``station_baseline_deviation`` and the score stops saturating.
+        enough prior data to estimate a local median absolute deviation.
         """
         keys = len(self._state)
         if not keys:
@@ -292,12 +275,16 @@ class FeatureEngine:
         state = self._state.get(key)
         if state is None:
             state = _KeyState()
-            self._state[key] = state
+        if not self._legacy_replay and state.prev_observed_epoch is not None and observed_epoch <= state.prev_observed_epoch:
+            raise ValueError("Feature history must be strictly earlier than the observation")
+        if not np.isfinite(headway) or headway <= 0:
+            raise ValueError("Invalid arrival gap")
 
         history = list(state.history)  # previous headways, oldest -> newest
 
         # --- lags --------------------------------------------------------
-        lag_1 = history[-1] if history else headway
+        fallback = headway if self._legacy_replay else 0.0
+        lag_1 = history[-1] if history else fallback
         lag_2 = history[-2] if len(history) >= 2 else lag_1
         if state.prev_observed_epoch is None:
             observation_gap = lag_1
@@ -309,7 +296,7 @@ class FeatureEngine:
         w12 = history[-12:]
         w24 = history[-24:]
 
-        rolling_mean_6 = float(np.mean(w6)) if len(w6) >= 1 else headway
+        rolling_mean_6 = float(np.mean(w6)) if len(w6) >= 1 else fallback
         rolling_std_6 = float(np.std(np.asarray(w6, dtype=float), ddof=1)) if len(w6) >= 2 else 0.0
 
         if len(w12) >= 3:
@@ -392,18 +379,30 @@ class FeatureEngine:
             if value is None or not np.isfinite(value):
                 row[column] = 0.0
 
+        row["history_count"] = len(history)
         row["headway_sec"] = headway
         row["route_id"] = route_id  # type: ignore[assignment]
         row["stop_id"] = stop_id  # type: ignore[assignment]
 
         if learn:
-            state.history.append(headway)
-            state.prev_observed_epoch = observed_epoch
+            self.observe(route_id,stop_id,observed_epoch,headway)
 
         return row
 
+    def observe(self, route_id: str, stop_id: str, observed_epoch: float, headway: float) -> None:
+        """Commit local history only after every score at this time is computed."""
+        key = (route_id, stop_id)
+        state = self._state.get(key)
+        if state is None:
+            state = self._state[key] = _KeyState()
+        if state.prev_observed_epoch is not None and observed_epoch < state.prev_observed_epoch:
+            raise ValueError("Out-of-order observation")
+        state.history.append(float(headway))
+        state.prev_observed_epoch = observed_epoch
+
 
 def feature_vector_from_row(row: dict[str, Any]) -> dict[str, float]:
+    """All explanatory fields for the legacy replay only. Never use for live prediction."""
     vector: dict[str, float] = {}
     for column in NUMERIC_FEATURE_COLUMNS:
         try:

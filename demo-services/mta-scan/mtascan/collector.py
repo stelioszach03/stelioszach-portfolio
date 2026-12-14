@@ -38,7 +38,7 @@ from google.transit import gtfs_realtime_pb2  # type: ignore
 
 from .config import Settings
 from .features import FeatureEngine
-from .scoring import ModelBundle, save_bundle, score_feature_row
+from .scoring import ModelBundle, save_bundle, score_snapshot
 from .store import Store
 
 
@@ -187,7 +187,7 @@ class Collector:
         try:
             records = store.baseline_history(
                 since_epoch=self.started_epoch - min(settings.retention_sec, 48 * 3600),
-                before_epoch=self.started_epoch,
+                before_epoch=self.started_epoch - 1,
             )
             self.startup_history = {"status": "restored", **self.features.restore_history(records, now_epoch=self.started_epoch)}
             log.info("startup baseline recovery: %s", self.startup_history)
@@ -310,6 +310,7 @@ class Collector:
         self._seen_pairs = {k: t for k, t in self._seen_pairs.items() if t > now_epoch - 4 * 3600}
 
         rows: list[dict[str, Any]] = []
+        features: list[dict[str, Any]] = []
         for key, trips in grouped.items():
             self._tracked[key] = now_epoch
             nearest = sorted(trips.values(), key=lambda a: (a.epoch, a.trip_key))[:2]
@@ -328,51 +329,33 @@ class Collector:
             if headway < settings.min_headway_sec or headway > settings.max_headway_sec:
                 continue
 
-            route_id, stop_id, direction = key
+            route_id, stop_id, _direction = key
             arrival = first.epoch
-            features = self.features.compute(
-                route_id=route_id,
-                stop_id=stop_id,
-                observed_ts=now_epoch,
-                headway_sec=headway,
-                event_ts=arrival,
+            row = self.features.compute(
+                route_id=route_id, stop_id=stop_id, observed_ts=now_epoch,
+                headway_sec=headway, event_ts=arrival, learn=False,
             )
-            try:
-                scored = score_feature_row(self.bundle, features, learn=True)
-            except ValueError:
-                continue
+            features.append(row)
+            rows.append(dict(observed_ts=now_epoch, event_ts=arrival, route_id=route_id,
+                             stop_id=stop_id, headway_sec=headway))
 
-            # The prediction is `0.65 x PARegressor + 0.35 x rolling mean`, and
-            # an untrained PARegressor can return a large negative number — the
-            # upstream repo's own committed replay artifacts contain a
-            # predicted headway of -52.09 s. That arithmetic is deliberately
-            # left alone, because the anomaly score is derived from it and
-            # changing it would stop the published replay numbers reproducing.
-            #
-            # But a negative headway is not a physical quantity, and "predicted
-            # -3821 s" on a live page reads as a broken demo rather than as a
-            # cold-start artefact. So the *stored and displayed* prediction is
-            # floored at zero, with the residual made consistent with it. The
-            # score is untouched.
-            predicted = max(0.0, float(scored["predicted_headway_sec"]))
-            rows.append(
-                {
-                    "observed_ts": now_epoch,
-                    "event_ts": arrival,
-                    "route_id": route_id,
-                    "stop_id": stop_id,
-                    "headway_sec": headway,
-                    "predicted_headway_sec": predicted,
-                    "residual": headway - predicted,
-                    "anomaly_score": scored["anomaly_score"],
-                    "reasons": [str(reason["label"]).replace(
-                        "headway jump vs previous train", "gap change vs previous pair estimate"
-                    ) for reason in scored["reasons"]],
-                }
+        # The common cycle timestamp defines a simultaneous snapshot. Score
+        # every stop first, then update global and route-stop histories.
+        scored = score_snapshot(self.bundle, features, now_epoch)
+        for row, result in zip(rows, scored, strict=True):
+            self.features.observe(row["route_id"], row["stop_id"], now_epoch, row["headway_sec"])
+            row.update(
+                predicted_headway_sec=result["predicted_headway_sec"],
+                residual=result["residual"],
+                anomaly_score=result["anomaly_score"],
+                score_version=result["score_version"],
+                score_details=result["score_details"],
+                reasons=[r["label"] for r in result["reasons"]],
             )
 
-        self.bundle.telemetry.rows_scored += len(rows)
-        self.bundle.telemetry.last_batch_scored = len(rows)
+        scored_count = sum(r["score_details"]["status"] != "cold" for r in rows)
+        self.bundle.telemetry.rows_scored += scored_count
+        self.bundle.telemetry.last_batch_scored = scored_count
         return rows
 
     # -- keeping every unbounded thing bounded ----------------------------

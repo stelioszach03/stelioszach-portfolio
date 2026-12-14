@@ -49,6 +49,7 @@ from service_alerts_view import read_service_alerts
 from mtascan.collector import FEEDS, Collector
 from mtascan.config import get_settings
 from mtascan.scoring import load_or_new, save_bundle
+from mtascan.online_score import SCORE_VERSION, SCORE_REVISION, TREE_WINDOW, SHADOW_WINDOW
 from mtascan.stops import load_routes, load_stops
 from mtascan.store import Store
 
@@ -68,8 +69,8 @@ SETTINGS = get_settings()
 STARTED_AT = time.time()
 
 DATASET_CAVEAT = (
-    "Representative labelled replay: 216 rows, 16 positive, 3 routes, 6 stops, 3 incidents. "
-    "A sanity evaluation, not a benchmark, and not official MTA incident annotation."
+    "Constructed replay using the older scorer with current-gap inputs. Its metrics do not "
+    "evaluate the current live model or represent official MTA incidents."
 )
 
 
@@ -286,51 +287,27 @@ def _model_maturity(
     drift_events: int,
     mae_ema: float | None,
     history: dict[str, float] | None,
+    reference_rows: int = 0,
 ) -> dict[str, Any]:
-    """Report whether the live ranking is worth reading yet.
-
-    The signal is the occupancy of the per-stop feature windows, NOT
-    ``rows_seen``. Two reasons, both measured:
-
-    1. ``rows_seen`` is a network-wide total while every saturating term in the
-       score is per-stop. 20 000 rows over 20 000 stops is one headway each and
-       a ranking of pure ties; the same total over 1 600 stops is a usable
-       model. A row threshold cannot tell those apart.
-    2. Startup now seeds feature windows from bounded retained observations,
-       while ``rows_seen`` is restored from the model checkpoint. Recovery may
-       be incomplete or unavailable, so readiness still measures actual windows.
-
-    Measured cold start (rows grouped by the stop's observation index at the
-    time it was scored): 0.0 % of 1st observations sit at exactly 1.00, 38.4 %
-    of 2nd, 35.1 % of 3rd, 8.5 % of 4th, 0.0 % of 5th. The spike is entirely
-    in the window where the stop has too little history for a real MAD.
-    """
+    """Report actual local coverage and global detector readiness separately."""
     history = history or {}
     keys = int(history.get("keys", 0) or 0)
     ready = int(history.get("ready", 0) or 0)
     ready_fraction = float(history.get("ready_fraction", 0.0) or 0.0)
     mean_history = float(history.get("mean_history", 0.0) or 0.0)
 
-    warm = keys > 0 and ready_fraction >= WARM_READY_FRACTION
-
-    if warm:
-        note = None
-    elif keys == 0:
-        note = (
-            "No live history yet — the collector has not completed a cycle with "
-            "usable headways. The measured replay below is unaffected."
-        )
-    else:
-        note = (
-            f"Still learning: {ready} of {keys} route-stops "
-            f"({ready_fraction * 100:.0f} %) have enough history for a baseline, "
-            f"averaging {mean_history:.1f} headways each. Each stop is scored against "
-            "its own rolling baseline, so until it has a few the deviation saturates "
-            "and the score pins to 1.00 — expect the live ranking to be mostly ties. "
-            "The measured replay below is unaffected."
-        )
+    warm = keys > 0 and ready_fraction >= WARM_READY_FRACTION and reference_rows >= TREE_WINDOW
+    note = None
+    if not warm:
+        note = (f"{ready} of {keys} route-stops have at least three earlier gaps. "
+                f"The model has {reference_rows} recent errors for calibration. "
+                "The detector joins the score after 250 eligible observations.")
 
     return {
+        "score_version": SCORE_VERSION,
+        "score_revision": SCORE_REVISION,
+        "reference_rows": reference_rows,
+        "selection_window": SHADOW_WINDOW,
         "rows_seen": rows_seen,
         "drift_resets": drift_events,
         "mae_ema_sec": round(mae_ema, 1) if mae_ema is not None else None,
@@ -355,6 +332,8 @@ def health() -> dict[str, Any]:
         "service": "mta-scan",
         "version": SETTINGS.version,
         "measurement": "first_snapshot_predicted_arrival_gap_v2",
+        "score_version": SCORE_VERSION,
+        "score_revision": SCORE_REVISION,
         "measurement_note": "Arrival-time estimates from two distinct upcoming trips; departure-only updates excluded. Not an observed train passage or incident label.",
         "uptime_sec": int(time.time() - STARTED_AT),
     }
@@ -432,7 +411,9 @@ def health_deep() -> dict[str, Any]:
         telemetry = collector.bundle.telemetry
         checks["model"] = {
             "ok": True,
-            "kind": "river PARegressor + HalfSpaceTrees + ADWIN (CPU, no labels)",
+            "kind": "River PARegressor, HalfSpaceTrees and ADWIN",
+            "score_version": SCORE_VERSION,
+            "score_revision": SCORE_REVISION,
             "rows_seen": telemetry.rows_seen,
             "rows_scored": telemetry.rows_scored,
             "drift_events": telemetry.drift_events,
@@ -474,7 +455,7 @@ def state(
     db = store()
     now = _now()
     seconds = _window_seconds(window)
-    since = now - seconds
+    since = db.live_since(now - seconds)
 
     stops, _ = load_stops(str(SETTINGS.stops_path))
     routes_meta = load_routes(str(SETTINGS.routes_path))
@@ -509,6 +490,8 @@ def state(
                         round(float(row["residual"]), 1) if row["residual"] is not None else None
                     ),
                     "reasons": row["reasons"],
+                    "score_version": row["score_version"],
+                    "score_details": row["score_details"],
                     "observed_utc": _iso(row["observed_ts"]),
                 },
             }
@@ -516,49 +499,24 @@ def state(
 
     return {
         "generated_utc": _iso(now),
-        "window": {"label": window, "seconds": seconds, "route_id": route_id},
+        "window": {"label": window, "seconds": seconds, "route_id": route_id, "effective_since_utc": _iso(since)},
         "live": live,
         "counters": {
             "stations_reporting": stats["stations"],
             "route_stops_tracked": stats["route_stops"],
             "scored_rows": stats["scored_rows"],
+            "cold_rows": stats["cold_rows"],
             "anomalies": stats["anomalies"],
             "anomalies_high": stats["anomalies_high"],
             "anomaly_rate_pct": stats["anomaly_rate_pct"],
             "mean_headway_sec": stats["mean_headway_sec"],
         },
-        # Model maturity, so the page can caveat early scores without a second
-        # call.
-        #
-        # This is deliberately measured PER ROUTE-STOP, not as a total row
-        # count, and the difference is not cosmetic. The dominant term in the
-        # score is a floor:
-        #
-        #     score = max(ensemble, 0.62*station_score + 0.38*quantile_score)
-        #
-        # and both of those are deviations from *this stop's own* rolling
-        # baseline. A stop with one recorded headway has no baseline, so the
-        # deviation saturates and the score pins to 1.00. Measured on a cold
-        # start on 2026-08-07: 1 530 rows spread over 1 045 route-stops is a
-        # median of ONE observation per stop, and 229 rows sat in the top
-        # score bin with every one of the top 200 tied at exactly 1.00.
-        #
-        # A total-row threshold hides exactly that case: 3 000 rows across
-        # ~1 050 stops is ~3 observations each, still meaningless, but it
-        # would have flipped this field to "warm" and dropped the caveat off
-        # the page while the list was still degenerate. Gating on the ratio is
-        # what makes the badge honest.
-        #
-        # Note this reads the collector's live feature windows rather than
-        # anything in `stats`: `stats["route_stops"]` is scoped to whatever
-        # ?window= the caller passed, so a short window would shrink the
-        # denominator and flip the badge to "warm" early. The feature engine's
-        # own occupancy is window-independent and restart-aware.
         "model": _model_maturity(
             rows_seen=_collector.bundle.telemetry.rows_seen if _collector else 0,
             drift_events=_collector.bundle.telemetry.drift_events if _collector else 0,
             mae_ema=_collector.bundle.telemetry.mae_ema if _collector else None,
             history=_collector.features.history_stats() if _collector else None,
+            reference_rows=len(_collector.bundle.residual_buffer) if _collector else 0,
         ),
         "anomalies": _serialise_anomalies(
             db.recent(since_epoch=since, route_id=route_id, min_score=0.0, limit=top), stops, routes_meta
@@ -604,11 +562,14 @@ def _serialise_anomalies(
                 "residual_sec": round(float(row["residual"]), 1) if row["residual"] is not None else None,
                 "anomaly_score": round(float(row["anomaly_score"]), 4),
                 "severity": (
-                    "critical" if row["anomaly_score"] >= 0.85
+                    "unscored" if (row["score_details"] or {}).get("status") == "cold"
+                    else "critical" if row["anomaly_score"] >= 0.85
                     else "elevated" if row["anomaly_score"] >= 0.6
                     else "normal"
                 ),
                 "reasons": row["reasons"],
+                "score_version": row["score_version"],
+                "score_details": row["score_details"],
                 "observed_utc": _iso(row["observed_ts"]),
                 "observed_epoch": int(row["observed_ts"]),
             }
@@ -632,7 +593,7 @@ def anomalies(
     stops, _ = load_stops(str(SETTINGS.stops_path))
     routes_meta = load_routes(str(SETTINGS.routes_path))
     rows = db.recent(
-        since_epoch=now - seconds,
+        since_epoch=db.live_since(now - seconds),
         route_id=route_id,
         min_score=min_score,
         limit=limit,
@@ -661,7 +622,7 @@ def summary(response: Response, window: str = Query(default="30m")) -> dict[str,
     db = store()
     now = _now()
     seconds = _window_seconds(window)
-    stats = db.window_stats(since_epoch=now - seconds)
+    stats = db.window_stats(since_epoch=db.live_since(now - seconds))
     last_observed = stats.get("last_observed_ts")
     age = (now - last_observed) if last_observed else None
 
@@ -675,6 +636,7 @@ def summary(response: Response, window: str = Query(default="30m")) -> dict[str,
         "anomalies_high": stats["anomalies_high"],
         "anomaly_rate_perc": stats["anomaly_rate_pct"],
         "scored_rows": stats["scored_rows"],
+        "cold_rows": stats["cold_rows"],
         "mean_headway_sec": stats["mean_headway_sec"],
         "last_updated_utc": _iso(last_observed),
         "last_updated_epoch_ms": int(last_observed * 1000) if last_observed else None,
@@ -707,7 +669,7 @@ def heatmap(
     routes_meta = load_routes(str(SETTINGS.routes_path))
 
     features: list[dict[str, Any]] = []
-    for row in db.peak_per_stop(since_epoch=now - seconds, route_id=route_id, limit=limit):
+    for row in db.peak_per_stop(since_epoch=db.live_since(now - seconds), route_id=route_id, limit=limit):
         stop = stops.get(str(row["stop_id"]))
         if not stop:
             continue
@@ -730,6 +692,8 @@ def heatmap(
                         else None
                     ),
                     "reasons": row["reasons"],
+                    "score_version": row["score_version"],
+                    "score_details": row["score_details"],
                     "observed_ts_utc": _iso(observed),
                     "observed_ts_epoch_ms": observed * 1000,
                 },
@@ -811,7 +775,7 @@ def _replay_headline() -> dict[str, Any]:
         "available": True,
         "headline": (
             f"On a {dataset.get('rows', '?')}-row labelled replay with "
-            f"{dataset.get('incidents', '?')} incidents, the online model reaches "
+            f"{dataset.get('incidents', '?')} incidents, the legacy scorer reaches "
             f"recall@20 {online.get('recall_at_k', {}).get('r@20', 0):.2f} against "
             f"{zscore.get('recall_at_k', {}).get('r@20', 0):.3f} for a z-score baseline, "
             f"at a {online.get('false_alarm_rate', 0):.3f} false-alarm rate."
@@ -834,12 +798,13 @@ def replay(response: Response) -> dict[str, Any]:
     summary = _replay_json("summary.json")
     incidents = _replay_json("incidents.json").get("incidents", [])
     return {
+        "score_version": "legacy-v2",
         "dataset": summary.get("dataset", {}),
         "caveat": DATASET_CAVEAT,
         "generated_utc": summary.get("generated_utc"),
         "methods": summary.get("metrics", {}),
         "method_labels": {
-            "online_model": "Online model (River PA + HalfSpaceTrees + ADWIN)",
+            "online_model": "Legacy scorer (current-gap inputs)",
             "zscore_baseline": "Rolling z-score",
             "ewma_baseline": "EWMA forecast error",
             "threshold_baseline": "Fixed threshold on station median",

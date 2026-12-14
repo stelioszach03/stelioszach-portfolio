@@ -1,22 +1,8 @@
-"""Offline replay evaluation — the thing a recruiter sees in the first second.
+"""Reproduce the original constructed 216-row evaluation with the legacy scorer.
 
-The live map is honest but slow theatre: real anomalies on the real network
-happen when they happen, and a visitor who lands on an ordinary Tuesday sees a
-calm city. So the demo also ships a **frozen, labelled replay** of three
-scenarios and replays the *same* model code over it, producing measured
-numbers against three baselines.
-
-HONESTY, EXPLICITLY
--------------------
-This dataset is 216 rows, 16 positive rows, 3 routes, 6 stops, 3 incidents.
-It is a representative sanity evaluation, not a benchmark, and it is not
-official MTA incident annotation. Every number this module produces carries
-that sample size next to it in `summary.json` → `dataset`, and the API refuses
-to serve the metrics without it.
-
-Run it with `python -m mtascan.replay` (or scripts/run_replay_eval.py). The
-artifacts under data/replay/ are committed so the demo works before the first
-collector cycle finishes.
+The archived scorer includes features derived from the current gap. Its
+measurements are historical and cannot validate the live past-only estimator.
+The labels are constructed examples, not records of MTA incidents.
 """
 from __future__ import annotations
 
@@ -29,7 +15,7 @@ from typing import Any, Sequence
 from .baselines import add_baseline_scores
 from .features import FEATURE_DESCRIPTIONS, FeatureEngine, _to_epoch
 from .metrics import evaluate_methods
-from .scoring import new_bundle, score_feature_row
+from .legacy_replay_score import new_bundle, score_feature_row
 
 
 METHOD_COLUMNS = {
@@ -104,8 +90,8 @@ def load_replay_dataset(path: str | Path) -> list[dict[str, Any]]:
 
 
 def replay_online_model(rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Replay the live scoring path over the dataset, sequentially, learning as it goes."""
-    engine = FeatureEngine()
+    """Reproduce the archived v2 arithmetic independently of the live scorer."""
+    engine = FeatureEngine(legacy_replay=True)
     bundle = new_bundle()
     out: list[dict[str, Any]] = []
 

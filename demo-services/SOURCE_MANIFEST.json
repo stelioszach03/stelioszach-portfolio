@@ -14,8 +14,8 @@
     },
     {
       "destination": "README.md",
-      "bytes": 13410,
-      "sha256": "a56f8a75dd68901ea359adf8952b30a8daf9405f2ad3747f984bf82c852f8843"
+      "bytes": 15644,
+      "sha256": "bb088893fb6dc498427674be064aca4fe41cd48c67767ab1936abb7424d87028"
     },
     {
       "destination": "deid/LICENSE.upstream",
@@ -279,18 +279,18 @@
     },
     {
       "destination": "mta-scan/mtascan/collector.py",
-      "bytes": 17476,
-      "sha256": "0424c65090bc9099107bb3193079313585031b213446d4203eb7870994066395"
+      "bytes": 17471,
+      "sha256": "afc4b3c8cc3387c84000532e7c96b2af8ed832b9c5fa7de5b1728a40a156c641"
     },
     {
       "destination": "mta-scan/mtascan/config.py",
-      "bytes": 5292,
-      "sha256": "18522ad38a34062abd641e03d8166ab5bbda26283b510e0e42c132a18a1e81aa"
+      "bytes": 5294,
+      "sha256": "79dd8b4e0b54f3f2481c5e7af6e2bdc42def84957cd5255e7969f83ef833fc45"
     },
     {
       "destination": "mta-scan/mtascan/features.py",
-      "bytes": 17236,
-      "sha256": "cfab745e80492f2ef629ebe2aed5ae00f4679f7ad2ba2a0cd7c92941a8697b78"
+      "bytes": 19376,
+      "sha256": "8f383e1dc4fa2c872ac1ae0962a78c7496c9dced2f6b4adeb88db4d5635d0c5d"
     },
     {
       "destination": "mta-scan/mtascan/metrics.py",
@@ -299,13 +299,13 @@
     },
     {
       "destination": "mta-scan/mtascan/replay.py",
-      "bytes": 20779,
-      "sha256": "759068844f315fdba03367af054403c27232ef83d026cedeca8b98bdde329652"
+      "bytes": 20121,
+      "sha256": "4eb47b41a5555b7582c701357f2a5afa61c15d2edefed7ba7bbc6d783e6180ea"
     },
     {
       "destination": "mta-scan/mtascan/scoring.py",
-      "bytes": 10420,
-      "sha256": "42692c577296176a5dbe1349cf9140a71cd79f87f4dfbf76bd9bdbd0be6c9319"
+      "bytes": 3013,
+      "sha256": "cab8c191623e10c8a3b50eb848bfc7278dee9ead93d49a261b3eeaa840a2cf2b"
     },
     {
       "destination": "mta-scan/mtascan/stops.py",
@@ -314,8 +314,8 @@
     },
     {
       "destination": "mta-scan/mtascan/store.py",
-      "bytes": 22149,
-      "sha256": "4069b5270403a5c27d854e53517b278f62edad59371538bf67598aa41ab18c58"
+      "bytes": 25437,
+      "sha256": "f7377ac4e59225352e1de4ab8495e3e8054fe7ba204e7d490065eebfffdc8be4"
     },
     {
       "destination": "mta-scan/requirements-dev.txt",
@@ -329,8 +329,8 @@
     },
     {
       "destination": "mta-scan/service.py",
-      "bytes": 38019,
-      "sha256": "207fd9e335f864a0d5f4cd623978c0815eaa6f88b5293d7c20b74b9391424fac"
+      "bytes": 36500,
+      "sha256": "b50260c5c768c12277e6dfa95112ff76e0b0466c99f15c68359eec835d7db397"
     },
     {
       "destination": "mta-scan/static/data/basemap.json",
@@ -344,8 +344,8 @@
     },
     {
       "destination": "mta-scan/static/index.html",
-      "bytes": 100249,
-      "sha256": "86d209239841a9fa5f76569b4e750a18b589794d6242167eeb58167ef4f32264"
+      "bytes": 132830,
+      "sha256": "705028c4ee94045205983dded4f59eae11d5e61f748b371c49f383d99ecb40d2"
     },
     {
       "destination": "mta-scan/static/map-config.example.json",
@@ -364,8 +364,8 @@
     },
     {
       "destination": "mta-scan/static/temporal-view.js",
-      "bytes": 6819,
-      "sha256": "fff3c08d580af78e49d7391dd26dc5c74b954a69d21dbfc161bb619b1f9fb040"
+      "bytes": 8833,
+      "sha256": "d5c6a7c4b48bf9aac5f17fbe63c65e8e6a51c22b638f26f031de14da5691b936"
     },
     {
       "destination": "mta-scan/static/vendor/LICENSE.leaflet.txt",
@@ -419,18 +419,18 @@
     },
     {
       "destination": "mta-scan/static/workspace.css",
-      "bytes": 11860,
-      "sha256": "83517b6dc0f06b36481a44be4a1d884826a8326bbf2337e88f47c055cce5940b"
+      "bytes": 28856,
+      "sha256": "8046a0f1ddb0860ebf91fcec971cc048580b77980c7f177afa08a4eb365862ba"
     },
     {
       "destination": "mta-scan/temporal_view.py",
-      "bytes": 7159,
-      "sha256": "7e3385334d3fe36b6ac220d47cb23bb0e9558f8f7dac9d31c9dadb666317931f"
+      "bytes": 7277,
+      "sha256": "64ef0921c7b16d1bc5e67756b4df535ab8085e3d97777dbd36141a3d363a17b2"
     },
     {
       "destination": "mta-scan/tests/map-native-browser.test.mjs",
-      "bytes": 9000,
-      "sha256": "fa2137dcc0eb6e154d5207986e2bb35368b8f3150afe6ff6dcfb34f684a64543"
+      "bytes": 8976,
+      "sha256": "461d7fbd9734885555257a7c8cb1f394fd81ceae87531b0b4da9c78a7df247c0"
     },
     {
       "destination": "mta-scan/tests/map-renderer.test.cjs",
@@ -439,8 +439,8 @@
     },
     {
       "destination": "mta-scan/tests/test_temporal_view.py",
-      "bytes": 5285,
-      "sha256": "0ab5c2b5176e69f28c93d521cf71379b046b91b4fd600c3d97d9060b80bb818d"
+      "bytes": 5515,
+      "sha256": "64215f3311d0c0869a19ed14aa92fee4310afd26d56e305d257587a899b2f06b"
     },
     {
       "destination": "package-lock.json",
@@ -616,6 +616,156 @@
       "destination": "tests/test_deid_structured_precedence.py",
       "bytes": 3139,
       "sha256": "b53952847861f98f38b4a348dbd8ca87199bcd9a6f99865949e40d10ebe3b989"
+    },
+    {
+      "destination": "mta-scan/mtascan/legacy_replay_score.py",
+      "bytes": 7131,
+      "sha256": "2495aceb7900bd8ba9636fe663df4a74b0049422792fe0fe552cd7348f4e14be"
+    },
+    {
+      "destination": "mta-scan/mtascan/online_score.py",
+      "bytes": 10494,
+      "sha256": "5ff87d3046248a07fab98ffe592dd19106b90878b8281f78927d97b9bf95daaf"
+    },
+    {
+      "destination": "mta-scan/static/data/graph-slices.csv",
+      "bytes": 687851,
+      "sha256": "322821d038a4ca20822c3b68c9ad265414d1473889dd29084b6467ae0dc3e2a2"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-07.json",
+      "bytes": 2332896,
+      "sha256": "fc3d9f715a5db384fb8f5b2eaafa81ac7ecb5b3d03b96e4040941e69fe598e8f"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-08.json",
+      "bytes": 2349516,
+      "sha256": "aa8ca9598c4e520376ae587193b13bc891a900c0ca37122be8d579510a496807"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-09.json",
+      "bytes": 2369088,
+      "sha256": "2233f42c5ed54bf5ca251f9f889ae702094efacc40ca2856f0aa3f7d8c9af6fc"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-10.json",
+      "bytes": 2335154,
+      "sha256": "1fddf7a44cd92b07d4190f27e3e61e62bfd667bfa190b7f39fa203d05dbd08a6"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-11.json",
+      "bytes": 2338231,
+      "sha256": "7be8f0d427c0e28d47ae919f9501ed7cf2a0af4ae09a8ae6709dd563f173ed36"
+    },
+    {
+      "destination": "mta-scan/static/data/history-2026-12-12.json",
+      "bytes": 2054628,
+      "sha256": "e0b7804ca38537eb8e093439d6a49c6a86633701ad0809e205da7b689422a9b2"
+    },
+    {
+      "destination": "mta-scan/static/data/history-results.json",
+      "bytes": 5345,
+      "sha256": "19a9f31e4bcd9c75b3876764e59e72f7015e1ff1e6e1039a6633c7a962241e90"
+    },
+    {
+      "destination": "mta-scan/static/data/history.json",
+      "bytes": 593,
+      "sha256": "b7adaecd60bfaf2a9218deb692545f15e7d078d69745b96db5497c5fd6868c98"
+    },
+    {
+      "destination": "mta-scan/static/data/issued.json",
+      "bytes": 37071,
+      "sha256": "4647ef4b4617bbd98f4b816e3de2de3f4e21879bdac4f08d09929f1a4c3e6e69"
+    },
+    {
+      "destination": "mta-scan/static/data/mta-scan-study.pdf",
+      "bytes": 284684,
+      "sha256": "0aa17754c3af634b51ca992b1d5aae15c0a9f5321d18a50a204b4b6b01cfa1c7"
+    },
+    {
+      "destination": "mta-scan/static/graph-study.js",
+      "bytes": 9388,
+      "sha256": "156397942bd9649d1bf57fa99f2c6f64addcb894b6636019a1694aa64eefbd6a"
+    },
+    {
+      "destination": "mta-scan/static/history.css",
+      "bytes": 13462,
+      "sha256": "43f3ce47b95b6ef8f2910ec60be0ce5a41bb9755863a236316d8f92362a0d23a"
+    },
+    {
+      "destination": "mta-scan/static/history.js",
+      "bytes": 27232,
+      "sha256": "9b7c478e58cab3cc669e715581dcda4a5b68245e5c64fa37c5e634016ca0b15b"
+    },
+    {
+      "destination": "mta-scan/static/results.js",
+      "bytes": 10677,
+      "sha256": "52e891a6c9c4be6c85d564c0a04256032d34cb2470ffeaeafd24d0778216e005"
+    },
+    {
+      "destination": "mta-scan/tests/test_collector_identity.py",
+      "bytes": 7320,
+      "sha256": "2631f5fcb7ef3656ae95b3357e2a7812a403513fe322d1e419eb522354266a70"
+    },
+    {
+      "destination": "mta-scan/tests/test_past_only.py",
+      "bytes": 15949,
+      "sha256": "1129b0c435ab80857debc2220e77d1d602128fdfb2fc10663c119ca3d3b329f0"
+    },
+    {
+      "destination": "tests/mta-study-views.test.mjs",
+      "bytes": 10552,
+      "sha256": "002ad581bd3491969d4192f8c82c8902581e173d9a5421c8001f6aa218babcb6"
+    },
+    {
+      "destination": "tests/ui/mta-history-ui.test.mjs",
+      "bytes": 9946,
+      "sha256": "dc188b13c95e065df8450f2c0aac0ae68f9fb35228c161eb7c637824823002e1"
+    },
+    {
+      "destination": "mta-scan/service_alerts_view.py",
+      "bytes": 3992,
+      "sha256": "ba81b2833ef80a732c694c94f2ebef2c58ca6a7019b25d76c60799764632f9b9"
+    },
+    {
+      "destination": "mta-scan/static/data/gaps-breakdown.csv",
+      "bytes": 26493,
+      "sha256": "5f7e27a2258eeb55f522c4dd23ab5e81e41893d69c23974fda8c4d52763d456c"
+    },
+    {
+      "destination": "mta-scan/static/data/gaps.json",
+      "bytes": 8145,
+      "sha256": "cbd9f6c4210d7f66682f3cdafccaac6ac92c0711627cb9fd5837b2c9d2f0077f"
+    },
+    {
+      "destination": "mta-scan/static/data/notice-study.json",
+      "bytes": 941,
+      "sha256": "f7fcc258e81ef74351244db6da87b815959dfb898a461461a31f3dd5ba8d8446"
+    },
+    {
+      "destination": "mta-scan/static/results.css",
+      "bytes": 4762,
+      "sha256": "40f56d5462ccfe4511a73c0a380dfa6e4b1adb8dd02f0a0882839a8b6c6217a4"
+    },
+    {
+      "destination": "mta-scan/static/service-alerts.js",
+      "bytes": 6019,
+      "sha256": "37ee4d9ff0e27786b9c38ae37a2805a58ebf00236b8fe2501cd1b84da129077b"
+    },
+    {
+      "destination": "mta-scan/tests/test_service_alerts_view.py",
+      "bytes": 3053,
+      "sha256": "40c2b36936f3d8d7a509dd4657b52ee0496886c841e0c6e3c6dda837a4b691a1"
+    },
+    {
+      "destination": "mta-scan/tests/test_source_freshness.py",
+      "bytes": 5402,
+      "sha256": "5d7e63d9b0c749c34317f88345afebb22336520f39993beb1d003e4baee2af40"
+    },
+    {
+      "destination": "mta-scan/tests/test_startup_history.py",
+      "bytes": 4035,
+      "sha256": "bb399a88e61296397b489d2df902b76a231e95f3652862b632dba7868eb73670"
     }
   ],
   "upstream_visibility": {

@@ -1,0 +1,183 @@
+/* Keep the same map, controls and typography across current and archived views. */
+html { background: var(--bg) }
+.snapshot { grid-template-columns: minmax(0,1fr) auto; align-items:center; gap:3px 20px }
+.snapshot #mapMode, .snapshot .source-meta { grid-column:1 }
+#viewHistory, #backlive {
+  grid-row:1/3; grid-column:2; min-height:44px; display:inline-flex; align-items:center;
+  justify-content:center; gap:8px; font-weight:550; font-size:14px; border-color:var(--line);
+  background:var(--panel); white-space:nowrap; color:var(--accent)
+}
+#viewHistory:hover, #backlive:hover { border-color:var(--accent) }
+#viewHistory svg,.history-step svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+#historyFeedback { margin:0 0 12px; font-size:14px; color:var(--warn) }
+.history-caption, .history-method p, #historyInspector p, #scoreExplanation p { color:var(--dim); font-size:13px; line-height:1.55; margin:6px 0 }
+.history-caption:empty,.history-method p:empty,#historyInspector p:empty { display:none }
+#feedScope { margin:20px 0 0; padding-top:14px; border-top:1px solid var(--line) }
+#mapStage[data-mode=history] :is(.monitor-controls,.rail > :not(#historyInspector),.routefilter,.maplegend,.score-note,.map-method,#fitFiltered,#exportSnapshot) {display:none}
+#mapStage[data-mode=history] #map { height:clamp(390px,calc(100svh - 430px),660px) }
+#mapStage[data-mode=history] .map-toolbar { margin-top:6px }
+#historyControls { display:flex; align-items:center; gap:12px 22px; margin-bottom:12px }
+#historyControls label, #historyInspector label { color:var(--dim); font-size:13px; display:flex; align-items:center; gap:8px }
+#historyControls select, #historyStop, #results .e-filter select {
+  min-height:44px; height:44px; border-radius:5px; min-width:0;
+  background-color:var(--panel); border:1px solid var(--line); font-size:14px;
+  font-family:inherit; color:var(--fg); cursor:pointer; width:auto;
+  appearance:none; padding:8px 29px 8px 10px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 15px center,right 10px center;
+  background-repeat:no-repeat; background-size:5px 5px;
+}
+#historyControls select:hover, #historyStop:hover, #results .e-filter select:hover { border-color:var(--dim) }
+#historyDownload { margin-left:auto; min-height:44px; display:inline-flex; align-items:center; font-size:13px }
+.history-text { color:var(--accent); font:inherit; font-size:14px; border:0; background:none; min-height:44px; padding:0; cursor:pointer; text-align:left; text-underline-offset:4px }
+.history-text:hover { text-decoration:underline }
+#historyTimeline { order:1; padding:12px 0; border-bottom:1px solid var(--line); min-width:0 }
+.history-track-title, .history-stop-heading { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#historySeriesTitle { font-size:14px; margin:0; font-weight:550; color:var(--fg); letter-spacing:normal; line-height:1.35; overflow-wrap:anywhere }
+#historySeriesValue { color:var(--accent); font-size:15px; font-weight:600; flex-shrink:0; font-variant-numeric:tabular-nums }
+.history-track { display:grid; grid-template-columns:86px 44px minmax(0,1fr) 44px; gap:10px; align-items:center; margin-top:6px }
+#historyPlay, .history-step { height:44px; display:grid; place-items:center; padding:0; font-size:14px }
+.history-scrubber { position:relative; min-height:54px; display:grid; align-items:center }
+.history-profile { position:absolute; inset:3px 8px 8px; display:flex; align-items:end; gap:clamp(1px,.2vw,3px); pointer-events:none; border-bottom:1px solid var(--line) }
+.history-profile i { display:block; flex:1; border-radius:1px 1px 0 0; background:var(--dim); opacity:.55 }
+.history-profile .missing { height:1px; opacity:.3 }
+.history-profile .current { opacity:1; background:var(--accent) }
+#historySlider { position:relative; width:100%; display:block; margin:0; background:transparent; appearance:none; height:54px; cursor:pointer; touch-action:pan-y }
+#historySlider::-webkit-slider-runnable-track { height:48px; background:transparent }
+#historySlider::-moz-range-track { height:48px; background:transparent }
+#historySlider::-webkit-slider-thumb { width:16px; height:48px; appearance:none; background:linear-gradient(90deg, transparent 42%,var(--accent) 42%,var(--accent) 58%,transparent 58%),radial-gradient(circle at 50% 85%,var(--accent) 0 6px,transparent 7px) }
+#historySlider::-moz-range-thumb { width:16px; height:48px; border:0; background:linear-gradient(90deg, transparent 42%,var(--accent) 42%,var(--accent) 58%,transparent 58%),radial-gradient(circle at 50% 85%,var(--accent) 0 6px,transparent 7px) }
+.history-range { display:flex; justify-content:space-between; color:var(--dim); font-size:12px; line-height:1.3; margin:0 54px 0 150px; font-variant-numeric:tabular-nums }
+.history-legend { display:flex; flex-wrap:wrap; gap:5px 14px; align-items:center; color:var(--dim); font-size:13px; margin-top:12px }
+.history-legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#3fb950 }
+.history-legend span:nth-child(3) i {background:#ff3b30}
+#historyStopCount { margin-left:auto }
+#historyInspector { min-width:0; grid-column:1/-1 }
+#historyInspector h3, #historyInspector h4 { color:var(--fg); font-size:17px; line-height:1.35; margin:0; font-weight:600; letter-spacing:-.015em }
+#historyInspector h4 { font-size:15px }
+#historyStop { width:100%; margin:6px 0 4px; text-overflow:ellipsis }
+#historyStopMeta { font-variant-numeric:tabular-nums }
+#historyInspector .history-pair { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:15px 0 6px }
+.history-pair dt { font-size:13px; color:var(--dim) }
+.history-pair dd { margin:3px 0 0; color:var(--fg); font-size:22px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.2; font-weight:600; overflow-wrap:anywhere }
+#historyInspector .history-block { padding:17px 0 12px; margin-top:12px; border-top:1px solid var(--line) }
+#historyInspector .history-block + .history-block, #historyInspector .history-method + .history-block {margin:0}
+#historyInspector #historyPrediction {color:var(--accent)}
+#historyInspector #historyError, #historyInspector #historyNotice {color:var(--fg);font-size:14px}
+.history-interval { position:relative; height:5px; margin:20px 5px 13px; background:var(--line); border-radius:2px }
+.history-interval i { position:absolute; display:block }
+#historySpan { height:100%; background:var(--dim) }
+#historyPredTick { height:20px; width:3px; background:var(--accent); top:-8px; transform:translateX(-50%) }
+#historyActualTick { background:var(--fg); width:13px; height:13px; top:-4px; border-radius:50%; transform:translateX(-50%); border:2px solid var(--navy) }
+.history-method, #scoreExplanation { border-top:1px solid var(--line); padding-block:6px; min-width:0 }
+.history-method summary, #scoreExplanation > summary {color:var(--fg);cursor:pointer;min-height:44px;font-size:14px;padding:11px 0}
+.history-method a { display:inline-flex; align-items:center; font-size:14px; min-height:44px }
+#scoreBreakdown { min-width:0; margin-block:14px; font-variant-numeric:tabular-nums; table-layout:fixed }
+#scoreBreakdown :is(td,th) { font:inherit; font-size:12px; line-height:1.4; white-space:normal; padding:8px 2px; overflow-wrap:anywhere; text-transform:none; letter-spacing:normal }
+#scoreBreakdown :is(td,th):first-child { width:37%; text-align:left }
+#scoreBreakdown :is(td,th):last-child { color:var(--accent) }
+#scoreBreakdown caption { font-size:13px; text-align:left; color:var(--dim) }
+#results :is(#graphPlot,#issuedPlot) li { grid-template-columns:minmax(124px,30%) minmax(0,1fr) 85px }
+#results .experiment-switch button { min-height:44px }
+#results .e-plot span { overflow-wrap:anywhere }
+#results .e-downloads { align-items:center }
+#graphStatus,#issuedStatus { margin-bottom:14px }
+#issuedValues .e-compare .e-delta {font-variant-numeric:tabular-nums}
+@media(max-width:1080px) {
+  #historyControls { gap:12px; flex-wrap:wrap }
+  #historyControls label { gap:3px; display:grid; flex:1; min-width:0 }
+  .history-pair dd { font-size:20px }
+  #historyControls select { width:100% }
+  #historyDownload { align-self:end }
+}
+@media(max-width:800px) {
+  .workspace-title .snapshot { display:grid; gap:1px 12px }
+  .workspace-title .snapshot .source-meta { flex-basis:auto }
+  #mapStage[data-mode=history] {gap:10px}
+  #mapStage[data-mode=history] #map {height:clamp(260px,38svh,420px)}
+  #mapStage[data-mode=history] .rail { display:block }
+  #historyControls { gap:9px; justify-content:space-between }
+  .history-controls select,#historyStop { font-size:16px }
+  #historyControls label { flex:auto; font-size:12px }
+  #historyDownload { order:3 }
+  .history-track {grid-template-columns:73px 44px minmax(0,1fr) 44px;gap:6px}
+  .history-range {margin:0 50px 0 129px;font-size:11px}
+  .history-legend { gap:4px 9px; font-size:12px }
+  .history-track-title { flex-wrap:wrap; gap:4px 10px }
+  .history-profile {gap:1px}
+  #scoreBreakdown :is(td,th) {font-size:13px}
+  #results .experiment-switch {display:grid;width:100%;grid-template-columns:1fr 1fr;gap:3px}
+  #results .e-filter select {width:100%;font-size:16px}
+  #results :is(#graphPlot,#issuedPlot) li { grid-template-columns:minmax(0,1fr) auto }
+  #results :is(#graphPlot,#issuedPlot) .e-track { grid-column:1/-1; grid-row:2 }
+}
+@media(max-width:600px) {
+  .workspace-title .snapshot {gap:1px 7px}
+  #mapMode, .snapshot .source-meta, #historyStamp {font-size:12px}
+  #viewHistory,#backlive { padding-inline:9px; min-height:44px; font-size:13px;gap:5px }
+  #historyControls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr) }
+  #historyControls select { padding-left:8px; padding-right:22px; background-position:right 13px center,right 8px center }
+  #mapStage[data-mode=history] .map-toolbar {flex-wrap:wrap;gap:7px}
+  #mapStage[data-mode=history] #mapProviderStatus {font-size:12px}
+  #historyTimeline { padding-block:9px }
+  .history-range span:nth-child(2){display:none}
+  #historyStopCount {margin:0}
+  #historySeriesTitle {max-width:75%;font-size:13px}
+  #historySeriesValue {font-size:14px}
+  #historyInspector .history-pair {margin-top:11px}
+  #historyInspector .history-block {padding:14px 0 10px}
+  #issuedValues .e-filter {grid-template-columns:1.3fr 1fr}
+  #issuedValues .e-filter label:last-child {grid-column:1/-1}
+  #graphResults .e-filter {grid-template-columns:minmax(0,1fr)}
+  #graphResults .e-filter label {min-width:0}
+  #results .experiment-switch button {font-size:13px}
+}
+@media(max-width:360px){
+  #historyControls select {font-size:14px!important}
+  #historyControls {gap:6px}
+  #viewHistory svg {display:none}
+  #viewHistory, #backlive {padding-inline:7px}
+  .history-track {gap:5px;grid-template-columns:69px 44px minmax(0,1fr) 44px}
+  .history-range {margin:0 49px 0 123px}
+  .history-legend {font-size:11px}
+}
+.history-profile { overflow:visible }
+.history-profile .notice-window::before {
+  content:""; display:block; width:4px; height:4px; background:var(--warn);
+  border-radius:50%; margin:-8px auto 0; opacity:1
+}
+.history-profile .notice-window { opacity:1; background:color-mix(in srgb,var(--dim) 55%,var(--bg)) }
+.history-profile .notice-window.current { background:var(--accent) }
+#historyFindNotice { color:var(--warn); min-height:44px; display:flex; align-items:center; gap:6px }
+#historyFindNotice::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+#historyStopCount { margin-left:0 }
+.history-legend { margin-top:5px }
+.history-legend #historyFindNotice { margin-left:auto }
+#historyTimeline { padding-bottom:4px }
+.history-method p { overflow-wrap:anywhere }
+#historyNoticeLabel:empty {display:none}
+.history-method p:empty {display:none}
+@media (max-width:600px) {
+  #historyFindNotice {font-size:13px}
+  #historyStopCount {display:none}
+  #historyDownload {min-height:44px}
+  #historyControls { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.75fr) }
+  #historyTimeline .history-legend { margin-top:3px }
+}
+#historyReturn {display:none}
+#historyInspector .history-block dt {display:flex;align-items:center;gap:6px}
+#historyInspector .history-block dt::before {content:"";width:3px;height:13px;background:var(--accent)}
+#historyInspector .history-block .history-pair div + div dt::before {background:var(--fg);border-radius:50%;width:9px;height:9px}
+@media(max-width:800px) {
+  #historyReturn { display:inline-flex; align-items:center }
+}
+#monitorLede { max-width:78ch; font-size:14px; color:var(--dim); line-height:1.45 }
+@media(max-width:600px) { #monitorLede { font-size:13px } }
+@media(max-width:355px) { #monitorLede { font-size:12px } }
+#stationDetail #platformExtent, #platformEvalRows strong, #singleNoticePilot strong { color:var(--fg);font-weight:550 }
+#platformEvaluation { border-block:1px solid var(--line); margin-top:12px; padding:0 0 4px }
+#platformEvaluation summary { font-size:14px; min-height:44px; padding-block:11px; color:var(--accent) }
+#platformEvalRows > div {padding:10px 0; border-block-start:1px solid var(--line); font-size:13px; font-variant-numeric:tabular-nums}
+#platformEvalRows p:last-child { margin-bottom:0 }
+#singleNoticePilot { margin:14px 0 0; max-width:90ch }
+#graphStability[data-mixed=true] {color:var(--warn)}

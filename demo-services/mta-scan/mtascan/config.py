@@ -60,7 +60,7 @@ def _state_dir() -> Path:
 
 @dataclass(frozen=True)
 class Settings:
-    version: str = "2.1.1"
+    version: str = "2.2.1"
 
     # --- paths -----------------------------------------------------------
     state_dir: Path = _state_dir()
@@ -100,7 +100,7 @@ class Settings:
 
     @property
     def model_path(self) -> Path:
-        return self.state_dir / "model-arrival-gaps-v2.pkl"
+        return self.state_dir / "model-arrival-gaps-v3.1.pkl"
 
     @property
     def stops_path(self) -> Path:

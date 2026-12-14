@@ -37,13 +37,8 @@ class CollectorIdentityTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.store = Store(Path(self.tmp.name) / "mta.db")
         self.collector = Collector(settings=Settings(state_dir=Path(self.tmp.name)), store=self.store, bundle=new_bundle())
-        self.scorer = patch("mtascan.collector.score_feature_row", return_value={
-            "predicted_headway_sec": 200, "anomaly_score": 0.1, "reasons": []
-        })
-        self.scorer.start()
 
     def tearDown(self):
-        self.scorer.stop()
         self.store.close()
         self.tmp.cleanup()
 
@@ -147,7 +142,7 @@ class CollectorIdentityTests(unittest.TestCase):
     def test_previous_measurements_and_checkpoint_have_separate_namespace(self):
         settings = self.collector.settings
         self.assertEqual(settings.db_path.name, "mta-arrival-gaps-v2.db")
-        self.assertEqual(settings.model_path.name, "model-arrival-gaps-v2.pkl")
+        self.assertEqual(settings.model_path.name, "model-arrival-gaps-v3.1.pkl")
 
 
 if __name__ == "__main__":

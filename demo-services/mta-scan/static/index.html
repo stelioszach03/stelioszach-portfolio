@@ -281,6 +281,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </style>
 <link rel="stylesheet" href="workspace.css?v=6">
 <link rel="stylesheet" href="results.css?v=1">
+<link rel="stylesheet" href="history.css?v=2">
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to subway workspace</a>
@@ -291,7 +292,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
       <a href="#serviceAlertsPanel">Alerts</a>
       <a href="#results">Results</a>
       <a href="#temporalPanel">Forecasts</a>
-      <a href="#replayHeading">Replay</a>
+      <a href="#replayHeading">Scenario</a>
       <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection">Source ↗</a>
     </nav>
     <a class="portfolio-back" href="https://stelioszach.com/">← Portfolio</a>
@@ -301,17 +302,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
   <div class="workspace-title">
     <div>
       <h1>NYC subway monitor</h1>
-      <p class="lede">Compare predicted gaps between trains by station and line.</p>
+      <p class="lede" id="monitorLede">MTA arrival estimates may be delayed and may not reflect current service. This independent project is not endorsed by the MTA.</p>
     </div>
     <div class="snapshot">
       <strong class="mode-label" id="mapMode" data-mode="wait">Connecting…</strong>
       <span class="source-meta" id="freshness" aria-live="polite">Waiting for the first feed update…</span>
-      <button class="ghost" id="backlive" hidden>Back to live</button>
+      <span id="historyStamp" class="source-meta" hidden></span>
+      <button id="viewHistory" class="ghost" type="button" aria-controls="historyControls" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>History
+      </button>
+      <button class="ghost" id="backlive" type="button" hidden>Back to live</button>
     </div>
   </div>
-  <div class="stage">
+  <p id="historyFeedback" role="status" hidden></p>
+  <div class="stage" id="mapStage" data-mode="live">
     <h2 class="sr-only">Subway observations</h2>
     <div class="map-column">
+      <div id="historyControls" class="history-controls" hidden>
+        <label>Day<select id="historyDay"></select></label>
+        <label>Time (ET)<select id="historyTime"></select></label>
+        <label>Line<select id="historyLine"></select></label>
+      </div>
       <div class="monitor-controls">
         <label class="station-search" for="stationSearch"><span class="sr-only">Find a station or line</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15 15 5 5"></path></svg>
@@ -351,7 +362,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
         <div class="maphint" id="maphint" role="button" tabindex="0" hidden><span>Enable panning</span></div>
       </div>
 
-      <div class="map-toolbar"><div class="map-style-control"><label for="mapStyle">Map style</label><select id="mapStyle" aria-label="Map style" disabled><option value="night">Night</option><option value="streets">Streets</option></select></div><span id="mapProviderStatus" role="status">Loading map…</span><button class="ghost" id="fitFiltered">Fit results</button><button class="ghost" id="exportSnapshot" disabled>Export JSON</button></div>
+      <section id="historyTimeline" aria-label="Recorded feed timeline" hidden>
+        <div class="history-track-title">
+          <h3 id="historySeriesTitle">Recorded gaps</h3>
+          <span id="historySeriesValue"></span>
+        </div>
+        <div class="history-track">
+          <button class="go" id="historyPlay" type="button">Play</button>
+          <button class="ghost history-step" id="historyPrevious" aria-label="Previous time" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="history-scrubber">
+            <div class="history-profile" id="historyBars" aria-hidden="true"></div>
+            <input id="historySlider" type="range" value="0" min="0" max="0" step="1" aria-label="Time of recorded feed observation" />
+          </div>
+          <button class="ghost history-step" id="historyNext" aria-label="Next time" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="history-range" aria-hidden="true"><span id="historyFirstTime"></span><span id="historyMiddleTime"></span><span id="historyLastTime"></span></div>
+        <div class="history-legend"><span>Map deviation</span><span><i></i>Low</span><span><i></i>High</span><span id="historyStopCount"></span>
+          <button id="historyFindNotice" class="history-text" type="button" hidden>Next notice →</button>
+        </div>
+      </section>
+      <div class="map-toolbar"><div class="map-style-control"><label for="mapStyle">Map style</label><select id="mapStyle" aria-label="Map style" disabled><option value="night">Night</option><option value="streets">Streets</option></select></div><span id="mapProviderStatus" role="status">Loading map…</span><button class="ghost" id="fitFiltered">Fit results</button><button class="ghost" id="exportSnapshot" disabled>Export JSON</button><a id="historyDownload" download hidden>Day data ↓ JSON</a></div>
       <div class="routefilter" id="routefilter" role="group" tabindex="0" aria-label="Filter the map by subway line">
         <span class="rflab">Lines</span>
       </div>
@@ -372,6 +402,57 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     </div>
 
     <div class="rail">
+      <section id="historyInspector" aria-labelledby="historyInspectorTitle" hidden>
+        <div class="history-stop-heading">
+          <h3 id="historyInspectorTitle">Recorded stop</h3>
+          <button id="historyCenter" type="button" class="history-text">Zoom to stop</button>
+        </div>
+        <label class="sr-only" for="historyStop">Recorded line and stop</label>
+        <select id="historyStop"></select>
+        <p id="historyStopMeta" class="history-caption"></p>
+        <p id="historyMissing" class="history-caption" hidden></p>
+        <div id="historyEvidence">
+          <dl class="history-pair">
+            <div><dt>Feed gap</dt><dd id="historyGap"></dd></div>
+            <div><dt>Prior hour median</dt><dd id="historyMedian"></dd></div>
+          </dl>
+          <p id="historyDeviation" class="history-caption"></p>
+          <section class="history-block" aria-labelledby="historyTargetTitle">
+            <h4 id="historyTargetTitle">30 minutes later</h4>
+            <dl class="history-pair">
+              <div><dt>Offline forecast</dt><dd id="historyPrediction"></dd></div>
+              <div><dt>Later feed</dt><dd id="historyObserved"></dd></div>
+            </dl>
+            <p id="historyError"></p>
+            <div id="historyBand" hidden>
+              <div class="history-interval" aria-hidden="true"><i id="historySpan"></i><i id="historyPredTick"></i><i id="historyActualTick"></i></div>
+              <p id="historyInterval" class="history-caption"></p>
+            </div>
+          </section>
+          <details id="historyRisk" class="history-method" hidden>
+            <summary>Large gaps and recovery</summary>
+            <p id="historyRiskValue"></p>
+            <p id="historyRiskNote"></p>
+            <p id="historyThreshold"></p>
+            <p id="historyRecovery"></p>
+          </details>
+          <section class="history-block" aria-labelledby="historyNoticeTitle">
+            <h4 id="historyNoticeTitle">New service notice</h4>
+            <p id="historyNotice"></p>
+            <p id="historyNoticeLabel" class="history-caption"></p>
+          </section>
+        </div>
+        <details class="history-method">
+          <summary>How to read this replay</summary>
+          <p id="historyScope"></p><p id="historyModel"></p>
+          <p>Each bar is a half-hour snapshot at the selected stop. Blank positions have no observation. Orange dots mark line notice windows for the active line filter.</p>
+          <p>Map colors show differences from earlier gap estimates. The live anomaly model uses a different score.</p>
+          <p>The forecast and its range were reconstructed offline. The later value is another feed estimate. It cannot establish a passenger wait or a train passage.</p>
+          <p>Notices refer to the whole line. Their receipt times do not establish when or where an incident began.</p>
+          <a href="#replayHeading">Compare the constructed scenario ↓</a>
+        </details>
+        <button type="button" class="history-text" id="historyReturn">Back to live map ↑</button>
+      </section>
       <div id="stopExplorer">
         <button id="stationGuide" type="button" disabled>
           <span id="guideBullet" aria-hidden="true"></span>
@@ -399,6 +480,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           </div>
           <p class="gap-note">The gap compares two predicted arrivals. A larger gap does not confirm a delay.</p>
           <p id="stationSignal"></p>
+          <details id="scoreExplanation" hidden>
+            <summary>How the score adds up</summary>
+            <p id="scoreContext"></p>
+            <table id="scoreBreakdown">
+              <caption>Signals and their contributions</caption>
+              <thead><tr><th scope="col">Signal</th><th scope="col">Value</th><th scope="col">Weight</th><th scope="col">Points</th></tr></thead>
+              <tbody id="scoreSignals"></tbody>
+            </table>
+            <p id="scoreMethod"></p>
+          </details>
+          <details id="platformOutlook" class="history-method" hidden>
+            <summary>Experimental 30-minute forecast</summary>
+            <p id="platformForecast"></p>
+            <p id="platformBand"></p>
+            <p id="platformRisk"></p>
+            <p id="platformExtent"></p>
+            <p id="platformRiskNote"></p>
+            <p id="platformRecovery"></p>
+            <p id="platformTime"></p>
+            <details id="platformEvaluation" hidden>
+              <summary>Live forecast results</summary>
+              <p id="platformEvalTime"></p>
+              <div id="platformEvalRows"></div>
+              <p>Only pairs with a later feed reading enter the comparison. The reference simply repeats the last gap.</p>
+            </details>
+            <button id="platformHistory" class="history-text" type="button">Explore recorded observations →</button>
+          </details>
           <div class="guide-actions">
             <button type="button" class="ghost" id="stationForecast"></button>
             <button type="button" id="nextStation">Next stop →</button>
@@ -431,6 +539,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     </div>
   </div>
 
+  <p id="feedScope" class="history-caption">Source · <a href="https://www.mta.info/developers">MTA GTFS Realtime</a>. We store the public feed on our server. Live updates can lag by more than a minute.</p>
   <section id="serviceAlertsPanel" class="temporal-panel" aria-labelledby="serviceAlertsHeading">
     <div class="temporal-title"><div><h2 id="serviceAlertsHeading">MTA service alerts</h2></div><button class="ghost" id="serviceAlertsRefresh">Refresh alerts</button></div>
     <div class="source-band"><strong id="serviceAlertsStatus" role="status">Loading official context...</strong><span class="source-meta" id="serviceAlertsUpdated">Waiting for the independent collector</span></div>
@@ -445,8 +554,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
   <section id="results" class="temporal-panel evidence" aria-labelledby="resultsTitle">
     <div class="temporal-title">
       <h2 id="resultsTitle">Model results</h2>
-      <div class="e-switch" role="group" aria-label="Experiment">
+      <div class="e-switch experiment-switch" role="group" aria-label="Experiment">
         <button type="button" aria-pressed="true" id="gapExperiment">Arrival gaps</button>
+        <button type="button" aria-pressed="false" id="graphExperiment">Station models</button>
+        <button type="button" aria-pressed="false" id="issuedExperiment">Recorded forecasts</button>
         <button type="button" aria-pressed="false" id="noticeExperiment">Service notices</button>
       </div>
     </div>
@@ -486,6 +597,80 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
         <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/gap-comparison">Method &amp; code ↗</a>
       </div>
     </section>
+    <section id="graphResults" aria-label="Historical station graph comparison" hidden>
+      <p class="e-question">How well do station models forecast the gaps that the feed will report later?</p>
+      <div class="e-filter">
+        <div class="e-switch" role="group" aria-label="Station model horizon">
+          <button type="button" id="graph15" aria-pressed="false">15 min</button>
+          <button type="button" id="graph30" aria-pressed="true">30 min</button>
+        </div>
+        <label>Error measure
+          <select id="graphMetric">
+            <option value="mae_sec">Mean absolute error</option>
+            <option value="rmse_sec">Root mean square error</option>
+          </select>
+        </label>
+      </div>
+      <p class="history-caption" id="graphStatus" role="status">Loading measured results…</p>
+      <button type="button" class="ghost" id="graphRetry" hidden>Retry</button>
+      <div class="e-columns" id="graphValues" hidden>
+        <div>
+          <h3 id="graphPlotTitle">Error in seconds <span>Lower is better</span></h3>
+          <ol id="graphPlot" class="e-plot" aria-labelledby="graphPlotTitle"></ol>
+          <p id="graphN" class="e-note"></p>
+        </div>
+        <div class="e-compare">
+          <h3>Validation choice vs. simple reference</h3>
+          <p class="e-delta" id="graphDelta" role="status"></p>
+          <p id="graphCompare" class="e-body"></p>
+          <p id="graphStability" class="e-note"></p>
+          <p id="graphCoverage" class="e-note"></p>
+          <button type="button" id="graphHistory" disabled class="history-text">Explore the recorded map ↑</button>
+        </div>
+      </div>
+      <details class="e-more">
+        <summary>What these results measure</summary>
+        <p id="graphScope"></p>
+        <p>Each method forecasts the gap between arrival estimates at a platform. The neural models are compact variants. The diffusion GRU uses a direct forecast head inspired by DCRNN. The reference method was chosen among simple alternatives using validation data. The test period measures error on later estimates.</p>
+        <p>Mean absolute error gives every second of error equal weight. Root mean square error puts more weight on large misses. The two rankings can differ.</p>
+      </details>
+      <div class="e-downloads">
+        <a id="graphPaper" hidden>Read the study ↗ PDF</a>
+        <a id="graphDownload" hidden download>Download results ↓ CSV</a>
+        <a href="data/history-results.json" download>Model comparison ↓ JSON</a>
+      </div>
+    </section>
+    <section id="issuedResults" aria-label="Forecasts recorded before the target time" hidden>
+      <p class="e-question">Compare the forecasts saved before their target times with the later MTA estimates.</p>
+      <p class="history-caption" id="issuedStatus" role="status">Loading recorded forecasts…</p>
+      <button type="button" class="ghost" id="issuedRetry" hidden>Retry</button>
+      <div id="issuedValues" hidden>
+        <div class="e-filter">
+          <label>Line &amp; direction <select id="issuedLine"></select></label>
+          <label>Horizon <select id="issuedHorizon"></select></label>
+          <label>Issued (ET) <select id="issuedTime"></select></label>
+        </div>
+        <div class="e-columns">
+          <div>
+            <h3>Arrival gap <span id="issuedTarget"></span></h3>
+            <ol id="issuedPlot" class="e-plot" aria-label="Forecast and outcome"></ol>
+            <p id="issuedTimes" class="e-note"></p>
+          </div>
+          <div class="e-compare">
+            <h3>Absolute error</h3>
+            <p id="issuedDelta" class="e-delta" role="status"></p>
+            <p id="issuedDescription" class="e-body"></p>
+            <p id="issuedBlend" class="e-note"></p>
+          </div>
+        </div>
+        <details class="e-more">
+          <summary>How to interpret the timestamps</summary>
+          <p>The horizon starts at the observation time. The service then saved both forecasts before the target time. Each outcome uses the later feed estimate for the selected line and platform direction. N and S are platform codes.</p>
+          <p>This is a sample of recorded forecasts, separate from the retrospective station experiment. Neither measures actual train passages or passenger waiting time.</p>
+        </details>
+      </div>
+      <div class="e-downloads"><a href="data/issued.json" download>Recorded forecasts ↓ JSON</a></div>
+    </section>
     <section id="noticeResults" aria-label="Service notice experiment" hidden>
       <p class="e-question">Can a ranking of three subway lines anticipate new MTA service notices in the next 30 minutes?</p>
       <div class="e-columns">
@@ -501,6 +686,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           <a class="e-link" href="#serviceAlertsPanel">Check service alerts ↑</a>
         </div>
       </div>
+      <p id="singleNoticePilot" class="e-note"><strong>Separate one-line pilot.</strong> Picking the line with the highest mean large-gap risk matched a new notice in 1 of 31 eligible half hours. Picking by past notice rate matched 6 of 31. Gaps in alert receipts excluded 69 other intervals.</p>
       <details class="e-more">
         <summary>Training, coverage and false alarms</summary>
         <p>The model ranks lines using the distribution of predicted gaps across platforms and a learned offset per line. The reference ranks by each line’s historical notice rate. Both choose three lines from the same eligible set. The first 70% of the timeline trains both rules, and the remaining 30% tests them.</p>
@@ -539,8 +725,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     </details>
   </section>
 
-  <h2 id="replayHeading">Incident replay</h2>
-  <p class="temporal-intro">Play a constructed scenario from the recorded test dataset. The map switches from live observations to six replay stations.</p>
+  <h2 id="replayHeading">Constructed incident scenario</h2>
+  <p class="temporal-intro">This constructed scenario uses the earlier scorer, which included features derived from the current gap. Its results cannot validate the live scorer or establish incident detection. For recorded MTA estimates, open <button id="historyFromScenario" class="history-text" type="button" disabled>map history ↑</button>.</p>
   <p class="headline" id="headline">
     <b>Measured on the constructed replay fixture</b> <span class="n">(216 rows, 16 labelled, 3 incidents, 6 stations)</span>:
     recall@20 <b>1.00</b> vs <b>0.625</b> for the best of three baselines, <b>3/3</b> incidents caught,
@@ -557,7 +743,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
   </div>
   <div class="replaybox">
     <div class="serieskey">
-      <span><i style="background:#64ffda"></i>online model (River)</span>
+      <span><i style="background:#64ffda"></i>Legacy scorer (River)</span>
       <span><i style="background:#7f8b99"></i>rolling z-score</span>
       <span><i style="background:#4fae86"></i>EWMA</span>
       <span><i style="background:#c9a227"></i>fixed threshold</span>
@@ -565,7 +751,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
       <span><i style="background:var(--dim);height:0;border-top:2px dashed var(--dim)"></i>alert threshold 0.60</span>
     </div>
     <svg id="chart" viewBox="0 0 900 190" preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="Per-step peak anomaly score for the online model and three baselines across the 36-step replay"></svg>
+         aria-label="Per-step peak anomaly score for the legacy scorer and three baselines across the 36-step replay"></svg>
     <p class="cap" id="cap"></p>
     <div class="replay-controls"><label for="timeline">Replay timeline</label><input id="timeline" type="range" min="0" max="0" value="0" disabled aria-describedby="replayHeading"><output id="replayTime" for="timeline">Artifact loading…</output></div>
   </div>
@@ -586,14 +772,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     <p><b>What is live and what is not.</b> The map, the counters and the station list are read from
        this deployment&rsquo;s own database, filled by the collector from the public MTA GTFS-Realtime
        feeds. If the feeds are unreachable or the model has not accumulated enough history yet, this
-       page says so rather than showing anything invented. The replay section is <em>not</em> live: it
-       is a frozen artifact, shipped with this demo under <code>data/replay/</code> and produced by
+       page says so rather than showing anything invented. This constructed replay is separate from the map history. It
+       is a frozen artifact, shipped with this demo under <code>data/replay.json</code> and produced by
        the project repository's <code>scripts/run_replay_eval.py</code>. The same numbers are served
        by <code>GET api/replay</code>; the page reads the static copy so the measured result is on
        screen before the first API call returns.</p>
     <p><b>Honesty about the evaluation.</b> 216 rows, 16 labelled positives, 3 incidents, 6 stations.
        That is a sanity check on a representative labelled scenario, not a benchmark, and the incident
-       labels are not official MTA annotations. The online model wins on recall and on lead time and
+       labels are not official MTA annotations. The legacy scorer ranks first on recall and lead time and
        loses on false alarms. Both directions are in the table. The replay CSV&rsquo;s
        <code>stop_id</code> column is synthetic, so station positions here are resolved from the real
        MTA GTFS by station <em>name</em>. The regressor is linear, so during a sharp change it can
@@ -607,13 +793,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </nav>
 </main>
 
-<script defer src="results.js?v=1"></script>
+<script defer src="graph-study.js?v=3"></script>
+<script defer src="results.js?v=3"></script>
 <script src="temporal-view.js?v=3"></script>
 <script src="service-alerts.js?v=2"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/mapbox-gl-csp.js?v=3.30.0"></script>
 <script src="map-provider.js?v=3"></script>
 <script src="map-renderer.js?v=1"></script>
+<script src="history.js?v=2"></script>
 <script>
 (async function(){
 "use strict";
@@ -954,7 +1142,7 @@ window.addEventListener('load', function(){ map.invalidateSize({pan:false}); });
 /* One place decides whether an unscored station dot is visible, so the route
    filter, the live redraw and a theme switch cannot fight each other over it. */
 function styleBaseDot(d){
-  if (mode === 'replay'){d.m.setStyle({opacity:.18,fillOpacity:.18});d.m.options.interactive=false;return;}
+  if (mode !== 'live'){d.m.setStyle({opacity:.18,fillOpacity:.18});d.m.options.interactive=false;return;}
   var on = !d.covered && anyVisible(d.routes);
   d.m.setStyle({opacity: on ? .5 : (d.covered ? 0 : .04),
                 fillOpacity: on ? .55 : (d.covered ? 0 : .03)});
@@ -962,7 +1150,7 @@ function styleBaseDot(d){
 }
 
 function applyFilter(){
-  if (mode === 'replay') return;
+  if (mode !== 'live') return;
   var t0 = performance.now();
   lineShapes.forEach(function(l){
     var on = routeVisible(l.rid);
@@ -973,6 +1161,7 @@ function applyFilter(){
   liveMarkers.forEach(function(o){
     var on = livePointVisible(o.p, o.s);
     o.m.setStyle(liveStyle(o.s, on));
+    if(pIsCold(o.p)) o.m.setStyle({color:'#9aabc0',fillColor:'#9aabc0',opacity:on ? .55:.05,fillOpacity:on ? .2:.03});
     o.m.options.interactive = on;
   });
   $('routefilter').classList.toggle('filtering', filtering);
@@ -1070,6 +1259,11 @@ fetch('data/basemap.json?v=3', {cache:'force-cache'})
     if (bm.routes) Object.keys(bm.routes).forEach(function(k){ ROUTES[k] = bm.routes[k]; });
     drawBase(bm);
     buildRouteFilter(bm);
+    if (mode !== 'live') {
+      baseDots.forEach(styleBaseDot);
+      if (mode === 'history') archive?.repaint();
+      modeLabel();
+    }
     perf.feed_version = bm.feed_version;
     if (window.console && console.info){
       console.info('[mta-scan] base map: ' + perf.lines + ' polylines + ' + perf.stations +
@@ -1094,7 +1288,9 @@ buildLegend();
 var POLL_MS = 30000, timer = null, mode = 'live';
 var liveFeatures = [], liveItems = [];
 var lastPoll = 0, lastSnapshot = null, lastSnapshotWindow=null, lastResponseAt = 0, pausedByUser = false, pollRevision = 0, pollController = null, selectedStation = null;
+function pIsCold(p){return p.score_details?.status==='cold';}
 function livePointVisible(p, score){
+  if (pIsCold(p) && Number($('scoreFloor').value)>0) return false;
   if (!routeVisible(p.route_id) || score<Number($('scoreFloor').value)) return false;
   var query=$('stationSearch').value.trim().toLowerCase();
   if (!query) return true;
@@ -1105,10 +1301,10 @@ function livePointVisible(p, score){
 function updateFilterSummary(){
   var active=Object.keys(activeRoutes).length+Number($('scoreFloor').value!=='0')+Number(!!$('stationSearch').value.trim());
   $('activeFilters').textContent=active?' ('+active+')':'';
-  $('resetFilters').disabled=!active || mode==='replay';
+  $('resetFilters').disabled=!active || mode!=='live';
   $('windowName').textContent=$('win').selectedOptions[0].textContent;
-  $('filterSummary').hidden=!active||mode==='replay';
-  if(mode==='replay'){$('fitFiltered').disabled=true;return;}
+  $('filterSummary').hidden=!active||mode!=='live';
+  if(mode!=='live'){$('fitFiltered').disabled=true;return;}
   var visible=liveFeatures.filter(function(f){var p=f.properties||{};return livePointVisible(p,Number(p.anomaly_score)||0);}).length;
   var list=liveItems.filter(function(p){return livePointVisible(p,Number(p.anomaly_score)||0);}).length;
   $('fitFiltered').disabled=!visible;
@@ -1116,15 +1312,28 @@ function updateFilterSummary(){
 }
 function modeLabel(){
   var state=lastSnapshot && lastSnapshot.live.state;
-  $('mapMode').dataset.mode=mode==='replay'?'replay':pausedByUser?'paused':state||'wait';
-  $('mapMode').textContent=mode==='replay'?'Frozen replay':pausedByUser?'Updates paused':
+  if ($('mapStage').dataset.mode !== mode) {
+    $('monitorLede').textContent = mode==='history' ?
+      'Recorded MTA estimates on lines 1, 4, 7 and L. Station forecasts were reconstructed offline.' :
+      mode==='replay' ? 'Constructed six-station scenario using the legacy scorer. These are not live observations.' :
+      'MTA arrival estimates may be delayed and may not reflect current service. This independent project is not endorsed by the MTA.';
+  }
+  $('mapStage').dataset.mode=mode;
+  $('freshness').hidden=mode==='history';
+  $('historyStamp').hidden=mode!=='history';
+  $('viewHistory').hidden=mode!=='live';
+  $('mapMode').dataset.mode=mode==='history'?'history':mode!=='live'?'replay':pausedByUser?'paused':state||'wait';
+  $('mapMode').textContent=mode==='history'?'Historical map':mode!=='live'?'Frozen replay':pausedByUser?'Updates paused':
     state==='live'?'Live map':state?STATE_TEXT[state]||state:lastResponseAt?'Feed unavailable':'Connecting…';
   var scope = Array.from($('win').options).find(function(option){return option.value===lastSnapshotWindow;});
-  $('counterScope').textContent=mode==='replay'?'Totals reflect the background live-source window during replay.':
+  $('counterScope').textContent=mode!=='live'?'Totals reflect the background live-source window during replay.':
     lastSnapshot && scope?'All lines · '+scope.textContent+' · Unfiltered':'Awaiting live measurements';
-  $('map').setAttribute('aria-label',mode==='replay'?'Map of the frozen subway replay':'Map of current subway anomaly observations');
-  ['stationSearch','scoreFloor','resetFilters'].forEach(function(id){$(id).disabled=mode==='replay';});
-  $('routefilter').querySelectorAll('button').forEach(function(b){b.disabled=mode==='replay';});
+  if(mode==='live' && lastSnapshot?.window?.effective_since_utc && lastSnapshot?.counters?.cold_rows>0){
+    $('counterScope').textContent+=' · '+fmtInt(lastSnapshot.counters.cold_rows)+' early gaps excluded';
+  }
+  $('map').setAttribute('aria-label',mode==='history'?'Recorded NYC subway arrival gap estimates':mode!=='live'?'Map of the frozen subway replay':'Map of current subway anomaly observations');
+  ['stationSearch','scoreFloor','resetFilters'].forEach(function(id){$(id).disabled=mode!=='live';});
+  $('routefilter').querySelectorAll('button').forEach(function(b){b.disabled=mode!=='live';});
   updateFilterSummary();
   $('exportSnapshot').disabled=mode!=='live'||!lastSnapshot||!liveFeatures.length;
 
@@ -1162,12 +1371,27 @@ mobileLayout.addEventListener('change',positionExplorer);
 function updateGuide(items){
   var platforms = new Set();
   guidedStops = items.filter(function(p){
-    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon) ||
+    if (pIsCold(p) || !Number.isFinite(p.lat) || !Number.isFinite(p.lon) ||
         !Number.isFinite(p.headway_sec) || !Number.isFinite(p.predicted_headway_sec)) return false;
     if(platforms.has(p.stop_id)) return false;
     platforms.add(p.stop_id);
     return true;
   });
+  // Prefer a line covered by the optional station study. Never reorder the ranked list.
+  var preferred = guidedStops.findIndex(function(p){
+    return ['1','4','7','L'].includes(String(p.route_id)) && !pIsCold(p);
+  });
+  if(preferred>0) guidedStops.unshift(guidedStops.splice(preferred,1)[0]);
+  if(preferred<0 && !filtering && !$('stationSearch').value.trim() && $('scoreFloor').value==='0'){
+    var matched = liveFeatures.find(function(f){
+      return ['1','4','7','L'].includes(String(f.properties?.route_id)) &&
+        f.geometry?.coordinates?.every(Number.isFinite) && !pIsCold(f.properties);
+    });
+    if(matched){
+      var coords=matched.geometry.coordinates;
+      guidedStops.unshift(Object.assign({},matched.properties,{lat:coords[1],lon:coords[0]}));
+    }
+  }
   var candidate = guidedStops[0];
   $('stationGuide').hidden = !!selectedStation || !candidate;
   if (candidate) {
@@ -1234,6 +1458,8 @@ function inspectStation(p,source){
   $('baseBar').style.width = (comparable ? baseline*100/maximum : 0) + '%';
   var score=Number.isFinite(p.anomaly_score) ? p.anomaly_score.toFixed(3) : 'unavailable';
   $('stationSignal').textContent = 'Anomaly score '+score + (p.reasons && p.reasons.length?' · '+p.reasons.join(' · '):'');
+  window.MtaHistory?.explain(p);
+  window.MtaHistory?.platformForecast(p,gapText);
   $('anoms').querySelectorAll('button').forEach(function(b){
     if (b.dataset.observation===observationKey(p)) b.setAttribute('aria-current','true');
     else b.removeAttribute('aria-current');
@@ -1245,6 +1471,7 @@ function inspectStation(p,source){
   showStation();
 }
 function closeStation(restore){
+  window.MtaHistory?.resetForecast();
   var origin = selectionOrigin;
   var trigger = $('anoms').querySelector('button[aria-current]');
   if(trigger)trigger.removeAttribute('aria-current');
@@ -1366,6 +1593,7 @@ function drawLive(features){
     if (st) covered[gridKey(st[1], st[2])] = 1;
     var m = L.circleMarker([lat, lon], L.extend({pane:'scores', radius: radiusFor(s)},
                                                 liveStyle(s, livePointVisible(p, s))));
+    if(pIsCold(p)) m.setStyle({color:'#9aabc0',fillColor:'#9aabc0',opacity:livePointVisible(p,s) ? .55 : .05,fillOpacity:livePointVisible(p,s) ? .2 : .03});
     if (!COARSE) m.bindTooltip(esc(p.stop_name || p.stop_id), {direction:'top'});
     m.addTo(liveLayer);
     m.options.interactive=livePointVisible(p,s);
@@ -1395,14 +1623,15 @@ function drawList(items){
   items.forEach(function(a){
     var s = Number(a.anomaly_score) || 0;
     var li = document.createElement('li');
+    var cold = pIsCold(a);
     var button = document.createElement('button');
     button.type = 'button';
     button.innerHTML =
       '<span class="st">' + bullet(a.route_id, true) + ' ' +
         esc(a.stop_name || a.stop_id) + '</span>' +
-      '<span class="sc" style="color:' + scoreTextColor(s) + '">' + s.toFixed(2) + '</span>' +
+      '<span class="sc" style="color:' + (cold?'var(--dim)':scoreTextColor(s)) + '">' + (cold?'New':s.toFixed(2)) + '</span>' +
       '<span class="sub">' + esc(observationTime(a)) + ' · Gap ' + esc(gapText(a.headway_sec)) +
-        ' · Baseline ' + esc(gapText(a.predicted_headway_sec)) + '</span>';
+        (cold?' · Insufficient local history':' · Baseline ' + esc(gapText(a.predicted_headway_sec))) + '</span>';
     button.dataset.observation = observationKey(a);
     button.onclick = function(){ inspectStation(a, 'list'); };
     if (selectedStation && observationKey(selectedStation)===observationKey(a)) button.setAttribute('aria-current','true');
@@ -1713,6 +1942,7 @@ function renderReplayRail(st){
 var replayBounds = null;
 function enterReplay(){
   if (mode === 'replay') return;
+  archive?.dismiss();
   mode = 'replay';
   closeStation(false); $('stopExplorer').hidden=true; modeLabel();
   map.removeLayer(liveLayer);
@@ -1734,6 +1964,7 @@ function enterReplay(){
   if (replayBounds) map.fitBounds(replayBounds, {animate:false});
 }
 function backToLive(){
+  if (mode === 'history') { archive?.dismiss(true); return; }
   mode = 'live';
   $('stopExplorer').hidden=false;
   stopReplay();
@@ -1841,7 +2072,7 @@ function renderEval(RP){
     var tr = document.createElement('tr');
     if (key === 'online_model') tr.className = 'me';
     tr.innerHTML =
-      '<td>' + esc(RP.labels[key] || key) + '</td>' +
+      '<td>' + esc(key==='online_model' ? 'Legacy scorer' : RP.labels[key] || key) + '</td>' +
       '<td' + (far[i] === maxFar ? ' class="worst"' : '') + '>' + x.false_alarm_rate.toFixed(3) + '</td>' +
       '<td>' + x.precision_at_k['p@20'].toFixed(3) + '</td>' +
       '<td' + (r20[i] === maxR20 ? ' class="best"' : '') + '>' + x.recall_at_k['r@20'].toFixed(3) + '</td>' +
@@ -1856,7 +2087,7 @@ function renderEval(RP){
     'Dataset: <code>' + esc(RP.dataset_path) + '</code> · <b>' + ds.rows + ' rows</b>, ' +
     ds.positive_rows + ' labelled positive, ' + ds.routes + ' routes, ' + ds.stops + ' stations, ' +
     ds.incidents + ' incidents. Alert threshold 0.60. Green marks the best recall@20, amber the ' +
-    'worst false-alarm rate · both are the online model, which is the whole trade-off. ' +
+    'worst false-alarm rate · both correspond to the legacy scorer. ' +
     (biggestTie > 1
       ? 'Ranking metrics are tie-aware (averaged across equal-score blocks); the baselines produce ' +
         'large ties · up to ' + biggestTie + ' rows on one score · so ignoring that ' +
@@ -1913,7 +2144,7 @@ fetch('data/replay.json')
     renderEval(d);
     drawChart();
     $('cap').innerHTML =
-      'Three labelled incidents, shaded. The teal line is the online model; it crosses 0.60 before ' +
+      'Three labelled incidents, shaded. The teal legacy score crosses 0.60 before ' +
       'each window opens. Press <b>Play incident</b>, or drag across the chart to scrub.';
   })
   .catch(function(){
@@ -1925,7 +2156,42 @@ fetch('data/replay.json')
     $('timeline').disabled=true;$('replayTime').textContent='Artifact unavailable';
   });
 
+/* The recorded feed, constructed scenario and live client use separate layers. */
+var archive = window.MtaHistory?.mount({
+  map, L, gapText, esc, scoreColor, filterKey,
+  enter(){
+    if (mode === 'replay') backToLive();
+    closeStation(false);
+    mode='history';
+    $('stopExplorer').hidden=true;
+    $('backlive').hidden=false;
+    map.removeLayer(liveLayer);
+    baseDots.forEach(styleBaseDot);
+    modeLabel();
+  },
+  routes(routes) {
+    lineShapes.forEach(function(shape){
+      var shown=routes.has(filterKey(shape.rid));
+      shape.poly.setStyle({opacity:shown ? .92 : .07});
+      shape.casing.setStyle({opacity:shown ? .55 : .04});
+    });
+  },
+  leave(){
+    mode='live';
+    $('stopExplorer').hidden=false;
+    $('backlive').hidden=true;
+    liveLayer.addTo(map);
+    drawLive(liveFeatures);
+    applyFilter();
+    railNote(lastRail[0],lastRail[1]);
+    modeLabel();
+  }
+});
+
 startPolling();
+if (archive && new URLSearchParams(window.location.search).get('view') === 'history') {
+  $('viewHistory').click();
+}
 })();
 </script>
 </body>

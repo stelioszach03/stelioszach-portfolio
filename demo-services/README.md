@@ -7,9 +7,9 @@ Inspectable runtime adapters for the four [live portfolio demos](https://stelios
 | `smt-verify` | A bounded Z3 verifier for structured constraints and candidate answers. No paid language-model generation. | [LLM + SMT](https://github.com/stelioszach03/llm-smt-verifiable-reasoning) |
 | `deid` | English entity detection with spaCy and regex rules, followed by explicit transformation policies. Detection can miss identifiers. | [De-identification studio](https://github.com/stelioszach03/deid-privacy-studio) |
 | `fraud-graph` | Transaction graph features, heuristic scoring and a small CPU PyTorch model. The stream and training labels are synthetic. | [Public deployed implementation](fraud-graph/) |
-| `mta-scan` | Public MTA feed collection, streaming features and anomaly scoring, plus a separately labelled frozen replay. | [NYC subway anomaly detection](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) |
+| `mta-scan` | Live gap scoring, station forecasts, a six-day historical map and a separate constructed scenario replay. | [NYC subway anomaly detection](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) |
 
-Use fabricated examples only. The text demo does not guarantee anonymization. Fraud scores are not fraud probabilities, and successive graph runs change their shared synthetic history. The subway replay is a small sanity evaluation, not a benchmark or official MTA incident annotation.
+Use fabricated examples only. The text demo does not guarantee anonymization. Fraud scores are not fraud probabilities, and successive graph runs change their shared synthetic history. The constructed subway scenario is a small sanity check. The historical map and station benchmark use separate archived estimates.
 
 ## Workspace controls
 
@@ -41,11 +41,17 @@ Additional setup:
 - **Fraud graph:** on Linux, install the CPU PyTorch wheel before the remaining requirements: `.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1`. Then install `requirements.txt`. The included 8,806-byte checkpoint is trained on synthetic rule-generated labels; it is not an external fraud benchmark. `train_model.py` is included for inspection; no training is run by the tests or CI. Load only trusted model files.
 - **Subway monitor:** to inspect the UI/replay without collecting external feeds, start with `MTA_COLLECTOR_ENABLED=0 .venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8000`. The live view will correctly remain unavailable. Normal collector startup uses public MTA feeds. Runtime SQLite/model state defaults to a local `var/` directory, which is not source-controlled. Basemap providers may receive browser tile requests; map/data attribution is retained.
 
-### MTA measurement correction (adapter 2.1.1)
+### MTA platform forecasts and past-only scoring (adapter 2.2.1)
+
+The [case study](../case-studies/mta-scan.md) describes the live and reconstructed views, forecast cutoffs and negative results. The [research repository](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/research/monitor) supplies an independent forecast worker. The platform panel is optional when its separately published JSON is unavailable. Use the History button, or append `?view=history`, `?view=stations#results` or `?view=recorded#results` to the demo URL for the recorded views.
+
+The current-gap scorer keeps the v2 SQLite observation history and uses a separate `model-arrival-gaps-v3.1.pkl` checkpoint. It starts with an average of previous gaps. The bounded regression blend is used only if it beats that reference on the preceding 250 paired errors. A cold observation has no anomaly ranking until the platform has at least three earlier gaps. The archived scenario still uses the legacy scorer to keep its original results reproducible.
+
+### Earlier MTA measurement correction (adapter 2.1.1)
 
 Live `headway_sec` now means the estimated arrival gap between the nearest two distinct upcoming trips at the same route, exact stop and direction. Only the first snapshot for a trip pair is scored during a collector process (a bounded four-hour deduplication window); ETA revisions and reordered predictions do not create additional train observations. Restarting clears this in-memory pair cache and feature history. This is not observed train-passage ground truth. Missing trip IDs, canceled/deleted trips, skipped/no-data stops, vehicle timestamps, stale/missing feed timestamps and differential feeds are excluded.
 
-The earlier algorithm subtracted changes in the earliest ETA, which could mistake a revision for a train passage. Its data and checkpoint are preserved separately: the corrected defaults use `mta-arrival-gaps-v2.db` and `model-arrival-gaps-v2.pkl`. Do not override `MTA_DB_PATH` to the old database. The constructed 216-row replay remains unchanged and does not validate this new live measurement. [GTFS-Realtime field semantics](https://gtfs.org/documentation/realtime/reference/) distinguish trip predictions from vehicle observation timestamps.
+The earlier algorithm subtracted changes in the earliest ETA, which could mistake a revision for a train passage. Its data and checkpoint are preserved separately: the 2.1.1 defaults used `mta-arrival-gaps-v2.db` and `model-arrival-gaps-v2.pkl`. Do not override `MTA_DB_PATH` to the old database. The constructed 216-row replay remains unchanged and does not validate this new live measurement. [GTFS-Realtime field semantics](https://gtfs.org/documentation/realtime/reference/) distinguish trip predictions from vehicle observation timestamps.
 
 Departure-only predictions are excluded rather than mixed with arrival estimates. HTTP responses have a 4 MiB decoded-body limit and bounded phase/deadline checks. Live/stale status follows current source and collection-cycle freshness; the age of the last newly scored pair is reported separately, so an unchanged pair does not falsely mark fresh feeds stale. Partial feed coverage is explicit.
 

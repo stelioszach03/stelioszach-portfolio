@@ -127,7 +127,7 @@
           <a href="#asklepios"><span>Production engineering</span><strong>AsklepiosMed</strong><small>Architecture · deployment · operations</small></a>
           <a href="#forgerl"><span>AI agents &amp; reinforcement learning</span><strong>162 evaluation episodes</strong><small>Learned routing · isolated execution · six policies</small></a>
           <a href="#inference-systems"><span>Speculative decoding</span><strong>288 timed generations</strong><small>Latency and token agreement</small></a>
-          <a href="#mta-scan"><span>Live data pipelines</span><strong>44 verified daily exports</strong><small>28-day evaluation · monitored feed freshness</small></a>
+          <a href="#mta-scan"><span>Live data pipelines</span><strong>214 platforms</strong><small>Ten forecasting methods · 14 test days</small></a>
         </nav>
         <span id="experience" class="anchor-alias" aria-hidden="true"></span>
         <article id="asklepios" class="case-study">
@@ -443,41 +443,39 @@
             <p>MTA-Scan <br />Live data · Evaluation</p>
           </div>
           <div class="case-body">
-            <p class="eyebrow">Data engineering · FastAPI · Interactive maps</p>
-            <h3>From subway observations <br />to an inspectable signal.</h3>
+            <h3>Forecasting gaps in subway arrival estimates.</h3>
             <p class="case-lead">
-              A live subway data pipeline with an interactive map, arrival-spacing
-              proxy forecasts and inspectable baseline comparisons.
+              Pick a platform, replay an earlier forecast and compare it with
+              the arrival estimates the MTA published 30 minutes later.
             </p>
             <figure class="project-preview">
-              <a href="/demos/mta-scan/" aria-label="Open mta-scan interactive demo"><img src="/assets/mta-workspace.png" alt="MTA Scan live subway map, feed freshness and observation queue." width="1280" height="720" loading="lazy" /></a>
-              <figcaption>Workspace snapshot · October 9, 2026. Counts change as feeds update. Map © Mapbox © OpenStreetMap contributors.</figcaption>
+              <a href="/demos/mta-scan/?view=history" aria-label="Open the historical subway map"><img src="/assets/mta-history-20261213.jpg" alt="Recorded map at Fulton Street with a 7 minute 37 second forecast and a 7 minute 42 second gap in the later feed." width="1440" height="900" loading="lazy" /></a>
+              <figcaption>Line 4 at Fulton St · December 12, 2026 · Reconstructed forecast. Map © Mapbox © OpenStreetMap contributors.</figcaption>
             </figure>
             <p>
-              I built the ingestion workers, FastAPI service and Mapbox workspace,
-              with bounded storage, freshness checks and exportable snapshots.
-              Independent workers maintain historical features, compare 15/30-minute
-              proxy forecasts against baselines, and archive official MTA service-alert
-              revisions. Model scores, official messages and constructed replay stay
-              explicitly separate.
+              I built the feed collectors, forecast models and interactive map.
+              The system saves each live forecast before the next measurement
+              arrives and tracks its error against a simple baseline.
             </p>
             <dl class="system-list">
               <div>
-                <dt>Live observations</dt>
-                <dd>Inspect the network, filter a line or station and export
-                  the successful snapshot with its selected time window.</dd>
+                <dt>214 platforms on four lines</dt>
+                <dd>Ten methods used the same 14 test days. At 15 minutes,
+                  Graph WaveNet averaged 97.53 seconds of absolute error, compared
+                  with 116.76 for the historical median.
+                  <a href="/demos/mta-scan/?view=stations#results">Compare all ten methods</a>.</dd>
               </div>
               <div>
-                <dt>Visible failure states</dt>
-                <dd>Feed failures and expired forecasts are visible. Models older than
-                  six hours are withheld; a labelled map fallback preserves review.</dd>
+                <dt>Where the model struggled</dt>
+                <dd>At 30 minutes the historical median did better on seven
+                  of the 14 days. I published the daily results, model weights
+                  and code for reproducing the comparison on a CPU.</dd>
               </div>
               <div>
-                <dt>History &amp; forecasting evidence</dt>
-                <dd>Inspect collection health, held-out errors and readiness.
-                  The November 7 audit spans 28 evaluated days and 44 verified
-                  daily exports. Official service alerts are archived separately
-                  with revision hashes and response-availability timestamps.</dd>
+                <dt>Forecasts recorded in advance</dt>
+                <dd>Browse <a href="/demos/mta-scan/?view=recorded#results">189 saved forecasts</a>
+                  from the separate line and direction model. Each record shows
+                  when the forecast was made and how far it missed.</dd>
               </div>
             </dl>
             <details class="study-detail">
@@ -489,23 +487,19 @@
               </summary>
               <div class="detail-body">
                 <div>
-                  <h4>What the live system establishes</h4>
+                  <h4>What the model measures</h4>
                   <p>
-                    Public-feed integration, bounded historical storage and
-                    automatic temporal evaluation. Forecasts require at least
-                    14 days plus coverage and freshness checks. The target is a
-                    later arrival-estimate proxy, not actual train passages,
-                    passenger waiting time or validated incident prediction.
+                    The target is the gap between two predicted arrival times
+                    in a later feed snapshot. Actual passages and passenger
+                    waiting times can differ. Missing outcomes stay unscored.
                   </p>
                 </div>
                 <div>
-                  <h4>What the replay does not establish</h4>
+                  <h4>How to read the map</h4>
                   <p>
-                    The small replay contains three constructed scenarios,
-                    not official MTA incident ground truth or an independent
-                    benchmark. Higher recall in this fixture comes with more
-                    false alarms than the baselines. Neither the replay nor a
-                    working live map establishes validated incident prediction.
+                    Historical mode pairs archived feed data with forecasts reconstructed
+                    offline. The separate scenario player uses three constructed scenarios.
+                    Its labels are not official MTA incident ground truth.
                   </p>
                 </div>
               </div>
@@ -513,12 +507,9 @@
             <div class="case-links">
               <a class="text-link" href="/demos/mta-scan/"
                 >Explore MTA-Scan <span aria-hidden="true">↗</span></a>
-              <a class="text-link"
-                href="https://github.com/stelioszach03/stelioszach-portfolio/tree/main/demo-services/mta-scan"
-                >Inspect the deployed source <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/demos/mta-scan/data/mta-scan-study.pdf">Read the study (PDF) <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection">Code, data &amp; models <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/stelioszach03/stelioszach-portfolio/blob/main/case-studies/mta-scan.md">Engineering decisions &amp; validation <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/blob/main/docs/COLLECTION_COVERAGE.md"
-                >Collection &amp; forecasting evidence <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -707,14 +698,14 @@
                 >
               </h3>
               <p>
-                Explore live subway observations on a Mapbox vector map, filter
-                the network and inspect a separate constructed replay.
+                Replay a day of New York subway estimates, inspect individual
+                platforms and compare ten forecasting methods.
               </p>
               <p class="demo-limit">
-                The small constructed replay reports both recall and false alarms.
-                Model scores are separate from official incident reports.
+                The model forecasts arrival estimates. Official service notices
+                appear separately.
               </p>
-              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Filter a subway line, inspect a station and export its current snapshot. Use the separate replay timeline to examine a constructed scenario.</p></details>
+              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Open History and select a stop. Compare the 30-minute forecast with the later feed, then try Next notice. Under Results, choose Station models to see the 15-minute comparison.</p></details>
             </div>
             <a
               class="source-link"

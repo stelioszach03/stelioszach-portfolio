@@ -46,7 +46,24 @@ from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
 
 
-SCHEMA_VERSION = 1
+from .online_score import SCORE_VERSION, SCORE_REVISION, components
+
+
+SCHEMA_VERSION = 2
+SCORE_CUTOFF = "first_score_" + SCORE_REVISION
+
+
+def _pack(row):
+    details = row.get("score_details")
+    if details is None:
+        return None
+    if row.get("score_version") != SCORE_VERSION or details.get("revision") != SCORE_REVISION:
+        raise ValueError("Unknown scoring rule")
+    # Retain values but avoid duplicating labels and fixed weights in every row.
+    factors = {term["key"]: term["value"] for term in details["components"]}
+    return json.dumps([SCORE_REVISION, details["history_count"], details["status"],
+                       details["baseline"], factors], separators=(",", ":"), allow_nan=False)
+
 
 _DDL = """
 CREATE TABLE IF NOT EXISTS observations (
@@ -141,6 +158,14 @@ class Store:
         conn.execute("PRAGMA journal_size_limit = 16777216")
 
         conn.executescript(_DDL)
+        # Additive migration. Old rows, IDs, measurements and the legacy
+        # checkpoint are left untouched. Old binaries can still read the DB.
+        columns = {r["name"] for r in conn.execute("PRAGMA table_info(observations)")}
+        with self._write() as writer:
+            if "score_details" not in columns:
+                writer.execute("ALTER TABLE observations ADD COLUMN score_details TEXT")
+            if "is_scored" not in columns:
+                writer.execute("ALTER TABLE observations ADD COLUMN is_scored INTEGER NOT NULL DEFAULT 1")
         self.set_meta("schema_version", SCHEMA_VERSION)
         self.set_meta("auto_vacuum_mode", self._auto_vacuum_mode())
 
@@ -188,6 +213,13 @@ class Store:
         except (TypeError, ValueError):
             return default
 
+    def live_since(self, requested: int) -> int:
+        """Prevent a legacy score from outranking unrelated new scores after cutover."""
+        since = self.get_meta(SCORE_CUTOFF)
+        if since is None:
+            since = self.get_meta("first_score_" + SCORE_VERSION, 0)
+        return max(int(requested), int(since))
+
     # -- writes -----------------------------------------------------------
     def insert_observations(self, rows: Sequence[dict[str, Any]]) -> int:
         if not rows:
@@ -203,6 +235,8 @@ class Store:
                 None if r.get("residual") is None else float(r["residual"]),
                 float(r.get("anomaly_score") or 0.0),
                 json.dumps(r.get("reasons") or []),
+                _pack(r),
+                int((r.get("score_details") or {}).get("status") != "cold"),
             )
             for r in rows
         ]
@@ -210,10 +244,14 @@ class Store:
             conn.executemany(
                 "INSERT INTO observations("
                 " observed_ts, event_ts, route_id, stop_id, headway_sec,"
-                " predicted_headway_sec, residual, anomaly_score, reasons)"
-                " VALUES(?,?,?,?,?,?,?,?,?)",
+                " predicted_headway_sec, residual, anomaly_score, reasons, score_details, is_scored)"
+                " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                 payload,
             )
+            current = [r[0] for r in payload if r[9] is not None]
+            if current:
+                conn.execute("INSERT OR IGNORE INTO meta(key,value) VALUES(?,?)",
+                             (SCORE_CUTOFF, str(min(current))))
         return len(payload)
 
     # -- size accounting --------------------------------------------------
@@ -402,7 +440,7 @@ class Store:
     ) -> list[dict[str, Any]]:
         sql = [
             "SELECT observed_ts, event_ts, route_id, stop_id, headway_sec,",
-            "       predicted_headway_sec, residual, anomaly_score, reasons",
+            "       predicted_headway_sec, residual, anomaly_score, reasons, score_details",
             "  FROM observations",
             " WHERE observed_ts >= ?",
         ]
@@ -427,7 +465,7 @@ class Store:
         """Highest-scoring observation per stop in the window — the map layer."""
         sql = [
             "SELECT stop_id, route_id, observed_ts, event_ts, headway_sec,",
-            "       predicted_headway_sec, residual, anomaly_score, reasons FROM (",
+            "       predicted_headway_sec, residual, anomaly_score, reasons, score_details FROM (",
             "  SELECT *, row_number() OVER (",
             "      PARTITION BY stop_id ORDER BY anomaly_score DESC, observed_ts DESC",
             "  ) AS rn",
@@ -445,7 +483,8 @@ class Store:
 
     def window_stats(self, *, since_epoch: int) -> dict[str, Any]:
         row = self._read.execute(
-            "SELECT count(*) AS scored_rows,"
+            "SELECT sum(is_scored) AS scored_rows,"
+            "       count(*) - sum(is_scored) AS cold_rows,"
             "       count(DISTINCT stop_id) AS stations,"
             "       count(DISTINCT route_id || ':' || stop_id) AS route_stops,"
             "       sum(CASE WHEN anomaly_score >= 0.6  THEN 1 ELSE 0 END) AS anomalies,"
@@ -459,6 +498,7 @@ class Store:
         anomalies = int(row["anomalies"] or 0)
         return {
             "scored_rows": scored,
+            "cold_rows": int(row["cold_rows"] or 0),
             "stations": int(row["stations"] or 0),
             "route_stops": int(row["route_stops"] or 0),
             "anomalies": anomalies,
@@ -478,7 +518,7 @@ class Store:
     def score_histogram(self, *, since_epoch: int, buckets: int = 10) -> list[int]:
         counts = [0] * buckets
         rows = self._read.execute(
-            "SELECT anomaly_score FROM observations WHERE observed_ts >= ?", (int(since_epoch),)
+            "SELECT anomaly_score FROM observations WHERE is_scored = 1 AND observed_ts >= ?", (int(since_epoch),)
         ).fetchall()
         for row in rows:
             score = float(row["anomaly_score"] or 0.0)
@@ -493,7 +533,7 @@ class Store:
             "       max(anomaly_score) AS peak_score,"
             "       avg(anomaly_score) AS mean_score,"
             "       sum(CASE WHEN anomaly_score >= 0.6 THEN 1 ELSE 0 END) AS anomalies"
-            "  FROM observations WHERE observed_ts >= ?"
+            "  FROM observations WHERE is_scored = 1 AND observed_ts >= ?"
             " GROUP BY bucket ORDER BY bucket ASC",
             (int(bucket_sec), int(bucket_sec), int(since_epoch)),
         ).fetchall()
@@ -524,6 +564,15 @@ class Store:
 
 def _row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
     out = dict(row)
+    details = out.pop("score_details", None)
+    out.update(score_version="legacy-v2", score_details=None)
+    if details:
+        version, count, status, baseline, factors = json.loads(details)
+        if version in (SCORE_VERSION, SCORE_REVISION):
+            out.update(score_version=SCORE_VERSION, score_details=dict(
+                revision=version, history_count=count, status=status, baseline=baseline, components=components(factors)))
+        else:
+            out["score_version"] = "unknown"
     raw = out.pop("reasons", None)
     if raw:
         try:
