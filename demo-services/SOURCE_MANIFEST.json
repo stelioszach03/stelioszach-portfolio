@@ -344,8 +344,8 @@
     },
     {
       "destination": "mta-scan/static/index.html",
-      "bytes": 132830,
-      "sha256": "705028c4ee94045205983dded4f59eae11d5e61f748b371c49f383d99ecb40d2"
+      "bytes": 132928,
+      "sha256": "2b6d17bc5448d9cb51b587121913e53b09daf10cfebaaa5071358817b31ea9e6"
     },
     {
       "destination": "mta-scan/static/map-config.example.json",
@@ -719,8 +719,8 @@
     },
     {
       "destination": "tests/ui/mta-history-ui.test.mjs",
-      "bytes": 9946,
-      "sha256": "dc188b13c95e065df8450f2c0aac0ae68f9fb35228c161eb7c637824823002e1"
+      "bytes": 12325,
+      "sha256": "03e4443b48dd53093a372e139b20a2216e6f4b1cc2fca370c3675f0d1a269577"
     },
     {
       "destination": "mta-scan/service_alerts_view.py",

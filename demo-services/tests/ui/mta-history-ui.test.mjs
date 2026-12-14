@@ -185,3 +185,43 @@ test('portfolio links choose the correct experiment and temporal scope',async t=
   assert.ok(await noOverflow());
   assert.deepEqual(errors,[]);
 });
+
+for (const width of [375, 1440]) {
+  test('dense forecasts scroll inside the table and leave the footer at the page end at '+width+'px', async t => {
+    const {page, el, click, errors, noOverflow} = await open(t, width);
+    const now = Math.floor(Date.now() / 1000);
+    const forecasts = Array.from({length: 96}, (_, i) => ({
+      route_id: String(1 + Math.floor(i / 4)), direction: i % 2 ? 'platform:N' : 'platform:S',
+      predicted_proxy_seconds: 135 + i, algorithm: 'persistence',
+      origin_ts: now - 10, horizon_seconds: i % 4 < 2 ? 900 : 1800, target_ts: now + (i % 4 < 2 ? 890 : 1790)
+    }));
+    await page.route('**/api/temporal', route => route.fulfill({json: {
+      schema: 'mta-temporal-evaluation-v1', generated_ts: now, evaluation_cutoff_ts: now - 60,
+      valid_until_ts: now + 300, readiness: {status: 'ready', public_forecasts_ready: true}, forecasts
+    }}));
+    await click('temporalRefresh');
+    const table = el('temporalForecastTable');
+    const rows = el('temporalForecastRows').locator('tr');
+    await rows.last().waitFor({state: 'attached'});
+    assert.equal(await rows.count(), 96);
+    assert.match(await rows.last().locator('.sr-only').textContent(), /230 s/);
+    assert.ok(await table.evaluate(e => e.scrollHeight > e.clientHeight));
+    await table.press('PageDown');
+    await page.waitForFunction(() => document.querySelector('#temporalForecastTable').scrollTop > 0);
+    await el('forecastLine').selectOption('1');
+    assert.equal(await rows.count(), 4);
+    await el('forecastLine').selectOption('');
+    assert.equal(await rows.count(), 96);
+    assert.ok(await noOverflow());
+    // Mobile WebKit has no wheel input. Measure the document's true final
+    // scroll position independently of whichever nested scroller has focus.
+    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+    await page.waitForFunction(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+    const tail = await page.locator('.monitor-footer').evaluate(footer => {
+      const bounds = footer.getBoundingClientRect();
+      return {gap: innerHeight - bounds.bottom, top: bounds.top, height: bounds.height};
+    });
+    assert.ok(tail.height > 0 && tail.top >= 0 && tail.gap >= -1 && tail.gap <= 64, JSON.stringify(tail));
+    assert.deepEqual(errors, []);
+  });
+}

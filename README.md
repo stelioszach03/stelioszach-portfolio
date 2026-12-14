@@ -1,8 +1,10 @@
-# Stelios Zacharioudakis — portfolio
+# Stelios Zacharioudakis | Engineering portfolio
+
+[Visit the site](https://stelioszach.com/) · [All project timelines](https://stelioszach.com/projects/) · [Site history](TIMELINE.md) · [GitHub profile](https://github.com/stelioszach03)
 
 Source for [stelioszach.com](https://stelioszach.com): a static portfolio for Applied AI and ML Systems, led by production engineering, coding-agent evaluation and speculative decoding research.
 
-The site retains its original visual template. Its content leads with production ownership in AsklepiosMed, followed by ForgeRL, speculative decoding, MTA-Scan and the MRI implementation. A compact section describes ongoing, unpublished research in verifier-guided self-improvement, continual learning and world models. Three selected live demos—ForgeRL, MTA-Scan and the secondary DeID review tool—keep their methods, evidence and limitations alongside the interface. Five demo services remain available; selection does not remove their routes or source.
+Its content leads with production ownership in AsklepiosMed, followed by ForgeRL, speculative decoding, MTA-Scan and the MRI implementation. A compact section describes ongoing, unpublished research in verifier-guided self-improvement, continual learning and world models. Three selected live demos—ForgeRL, MTA-Scan and the secondary DeID review tool—keep their methods, evidence and limitations alongside the interface. Five demo services remain available; selection does not remove their routes or source.
 
 ## Selected projects
 
@@ -11,10 +13,12 @@ The site retains its original visual template. Its content leads with production
 | MRI reconstruction | [Thesis and methods](https://stelioszach.com/#mri) | [Public BSc thesis](public/documents/zacharioudakis-bsc-thesis-2026.pdf) |
 | ForgeRL | [ForgeBench evidence dashboard](https://stelioszach.com/demos/forgerl/) | [Standalone source](https://github.com/stelioszach03/forgerl) · [Engineering case study](case-studies/forgerl.md) |
 | AsklepiosMed | [Public association website](https://asklepiosmed.org/) | [Engineering case study](case-studies/asklepiosmed.md) |
-| MTA-Scan | [Live subway monitor](https://stelioszach.com/demos/mta-scan/) | [Deployed adapter and UI](demo-services/mta-scan) |
+| MTA-Scan | [Live subway monitor](https://stelioszach.com/demos/mta-scan/) | [Station benchmark](https://stelioszach.com/demos/mta-scan/?view=stations#results) · [Code and data](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) · [Adapter](demo-services/mta-scan) |
 | Speculative decoding | [Research preprint](public/documents/speculative-decoding-in-practice.pdf) | [288 timed generations, output agreement and verification counts](https://github.com/stelioszach03/speculative-decoding-benchmarks/tree/main/artifacts/paired-decoding-v2) |
 | Prefix caching | [Controlled prefix caching study](https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/RESULTS.md) | [Code and offline verification](https://github.com/stelioszach03/speculative-decoding-benchmarks) |
-| DeID — secondary tool | [Text review interface](https://stelioszach.com/demos/deid/) | [Review workflow case study](case-studies/deid-review.md) |
+| TrustQueryNet | [Label repair pilot](https://github.com/stelioszach03/TrustQueryNet/blob/main/artifacts/feature-repair-pilot/v1-2026-09-24/REPORT.md) | [Source and data audit](https://github.com/stelioszach03/TrustQueryNet) |
+| LLM verification with Z3 | [Verify a candidate](https://stelioszach.com/demos/smt-verify/) | [Study and source](https://github.com/stelioszach03/llm-smt-verifiable-reasoning) |
+| DeID Privacy Studio | [Text review interface](https://stelioszach.com/demos/deid/) | [Source](https://github.com/stelioszach03/deid-privacy-studio) · [Review workflow](case-studies/deid-review.md) |
 
 The demos expose bounded interfaces. ForgeRL now includes ForgeBench: 50 authored scenarios across 10 miniature Python repository families and five routing policies. Its public dashboard now opens the separately frozen v0.3 pilot (162 episodes, six policies) and preserves v0.2. Browsing/replay makes no inference calls. An optional explicit live trial submits one fixed task to GPT-OSS20B through a private broker, with $0.05/day and $1/month caps plus the unchanged lifetime ledger; it is not a benchmark result. Private operator-run research compares GPT-OSS 20B and 120B through a fixed-provider OpenRouter profile. A finite fitted-Q controller learns routing actions; language-model weights remain unchanged. Recorded prompts, supplied files, patches, tests, retries, model switches and provider accounting remain inspectable. Catalog size and actual evaluation coverage are distinct. Use synthetic text inputs in DeID. MTA's constructed replay is separate from public-feed observations and autonomous temporal evaluation. The latter measures future feed-predicted arrival-spacing proxies with chronological holdouts; gated forecasts are active when history, freshness and coverage permit. The dated November 7 audit is linked in the evidence index; this does not validate incident prediction. AsklepiosMed application source and member records remain private.
 

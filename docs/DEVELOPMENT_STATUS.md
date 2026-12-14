@@ -1,6 +1,8 @@
 # Engineering and profile status
 
-Updated 2026-11-08 UTC. Measured experiments, software checks and live integration
+[All project timelines](https://stelioszach.com/projects/) · [Portfolio source](../README.md)
+
+Project index updated December 13, 2026. Measured experiments, software checks and live integration
 checks are different evidence. The [evidence index](EVIDENCE_INDEX.md) links the
 primary artifacts and their limitations.
 
@@ -12,7 +14,7 @@ primary artifacts and their limitations.
 | ForgeRL / ForgeBench | Prospective 162-episode, six-policy transfer pilot; separate 1,296-attempt exposed-catalog follow-up. The native explorer exposes recorded patches, tests, costs and policy comparisons. The learned router has no demonstrated general advantage. |
 | Speculative decoding | [Latency and token agreement in Transformers and vLLM](../public/documents/speculative-decoding-in-practice.pdf). The preprint covers 288 timed generations in four paired repeats. |
 | Prefix caching | Separate 16,384-request factorial study on RTX 4090 and A100, two model sizes and four repeats, following the original 1,536-request pilot. Shared-prefix caching produced 1.23–1.47× throughput at concurrency 32 in these synthetic workloads. Output parity failed; semantic quality was not evaluated. |
-| MTA-Scan | Monitored public-feed pipeline, retained daily exports, official-alert revision history and gated temporal proxy forecasts. The November 7 audit verified 44 daily exports and a 28-day evaluation window. Forecasts estimate future feed-predicted spacing, not observed passenger wait or official disruptions. |
+| MTA-Scan | Ten methods on 214 directional platforms. The selected model achieved 97.53 s MAE at 15 minutes and 112.67 s at 30 minutes. The historical median won seven of 14 days at 30 minutes. [Replay and results](https://stelioszach.com/demos/mta-scan/?view=stations#results) |
 | MRI reconstruction | Thesis and public evidence companion. Historical aggregate tables and plots are reproducible; independent CPU ensemble diagnostics are separate from the original reconstruction solver. |
 
 ## Completed verification in this pass

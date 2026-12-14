@@ -1,0 +1,172 @@
+:root {
+  --navy: #0a192f;
+  --deep: #020c1b;
+  --surface: #112240;
+  --line: #233554;
+  --heading: #ccd6f6;
+  --text: #a8b2d1;
+  --white: #e6f1ff;
+  --accent: #64ffda;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  scroll-padding-top: 84px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--navy); line-height: 1.6; }
+::selection { background: var(--accent); color: var(--navy); }
+h1, h2, h3, ul, ol, p { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { text-decoration: none; color: var(--accent); transition: color 160ms ease; }
+a:hover { color: var(--white); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+main:focus, article:focus { outline: none; }
+main, footer { max-width: 1160px; margin-inline: auto; padding-inline: 32px; }
+.sr-only, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: fixed; left: 14px; top: 10px; z-index: 3; background: var(--accent); color: var(--navy); padding: 10px; }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 2; height: 64px;
+  padding-inline: max(32px, calc((100vw - 1280px) / 2));
+  background: var(--navy); border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+}
+header a, footer a, .links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.brand { color: var(--heading); letter-spacing: 0.005em; font-weight: 500; gap: 10px; }
+header nav { display: flex; gap: 26px; font-size: 14px; }
+header nav a:last-child { color: var(--text); }
+header nav a:last-child:hover { color: var(--accent); }
+
+main { padding-top: clamp(32px, 4vw, 60px); }
+h1, h2, h3 { color: var(--heading); letter-spacing: -0.035em; line-height: 1.17; font-weight: 600; }
+h1 { font-size: clamp(38px, 5vw, 64px); }
+.lede { margin-top: 12px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; }
+
+.calendar { --labels: 230px; --tail: 44px; margin-top: 32px; }
+.axis, .calendar li a { display: grid; grid-template-columns: var(--labels) minmax(0, 1fr) var(--tail); align-items: center; }
+.years, .months, .track {
+  display: grid; align-items: center; grid-column: 2; grid-template-columns: repeat(21,minmax(0,1fr));
+  background: linear-gradient(to right,transparent calc(42.857% - 1px),var(--line) calc(42.857% - 1px),var(--line) 42.857%,transparent 42.857%);
+}
+.years { color: var(--accent); font: 500 14px/1.6 var(--mono); }
+.years span { display: flex; align-items: center; gap: 14px; padding: 0 12px; }
+.years span::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.years span:first-child { grid-column: 1 / 10; }
+.years span:last-child { grid-column: 10 / 22; }
+.months { font: 12px/1 var(--mono); text-align: center; padding-block: 9px 13px; }
+.calendar li a { color: var(--heading); border-top: 1px solid var(--line); }
+.calendar li:last-child { border-bottom: 1px solid var(--line); }
+.calendar li:nth-child(7) { margin-top: 12px; }
+.calendar li a:is(:hover,:focus-visible) { color: var(--accent); background-color: rgba(100,255,218,0.045); }
+.name { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+.jump { justify-self: end; color: var(--text); padding-inline: 4px; transition: transform 180ms ease, color 180ms; }
+.calendar a:is(:hover,:focus-visible) .jump { color: var(--accent); transform: translateY(3px); }
+.track { min-height: 48px; align-self: stretch; justify-items: center; }
+.calendar i {
+  grid-row: 1; width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+  background: var(--accent);
+}
+.calendar i.first { width: 12px; height: 12px; border: 2px solid var(--accent); background: var(--navy); }
+.track .m1 { grid-column: 1; }
+.track .m2 { grid-column: 2; }
+.track .m3 { grid-column: 3; }
+.track .m4 { grid-column: 4; }
+.track .m5 { grid-column: 5; }
+.track .m6 { grid-column: 6; }
+.track .m7 { grid-column: 7; }
+.track .m8 { grid-column: 8; }
+.track .m9 { grid-column: 9; }
+.track .m10 { grid-column: 10; }
+.track .m11 { grid-column: 11; }
+.track .m12 { grid-column: 12; }
+.track .m13 { grid-column: 13; }
+.track .m14 { grid-column: 14; }
+.track .m15 { grid-column: 15; }
+.track .m16 { grid-column: 16; }
+.track .m17 { grid-column: 17; }
+.track .m18 { grid-column: 18; }
+.track .m19 { grid-column: 19; }
+.track .m20 { grid-column: 20; }
+.track .m21 { grid-column: 21; }
+.legend { margin-top: 17px; display: flex; gap: 14px 26px; flex-wrap: wrap; font-size: 14px; color: var(--heading); }
+.legend span { display: inline-flex; gap: 9px; align-items: center; }
+.note { margin-top: 10px; max-width: 88ch; font-size: 14px; }
+section { margin-top: clamp(48px, 6vw, 78px); }
+h2 { padding-bottom: 20px; font-size: clamp(26px, 3vw, 36px); }
+article {
+  display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  gap: clamp(24px,5vw,76px); border-top: 1px solid var(--line); padding-block: 33px 38px;
+}
+h3 { font-size: clamp(22px,2.2vw,28px); }
+article:target h3 { color: var(--accent); }
+.intro p { margin-top: 15px; font-size: 15px; line-height: 1.7; max-width: 53ch; }
+.links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; font-weight: 500; }
+.links a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.intro .context { font-size: 13px; border-left: 1px solid var(--line); padding-left: 14px; }
+.milestones { margin-top: -8px; }
+.milestones li { display: grid; grid-template-columns: 127px 1fr; font-size: 14px; align-items: start; }
+.milestones time { padding: 11px 0; color: var(--text); font: 13px/22px var(--mono); }
+.milestones li+li { border-top: 1px solid var(--line); }
+.milestones a {
+  display: flex; justify-content: space-between; gap: 14px; color: var(--heading);
+  min-height: 44px; padding-block: 11px; line-height: 22px;
+}
+.milestones a:hover, .milestones a:focus-visible { color: var(--accent); }
+.milestones a span { color: var(--accent); font-size: 13px; }
+.milestones a+a { border-top: 1px dashed var(--line); }
+footer { display: flex; justify-content: space-between; padding-block: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+@media (max-width: 950px) {
+  .calendar { --labels: 190px; --tail: 28px; }
+  .months { font-size: 11px; }
+  .name { font-size: 15px; }
+  article { grid-template-columns: 1fr; gap: 19px; }
+  .intro p { max-width: 66ch; }
+}
+@media (max-width: 820px) {
+  .months span { display: none; }
+  .months span:nth-child(3n+1) { display: block; grid-column-end: span 3; text-align: left; padding-left: 2px; }
+  .months span:nth-child(10) { padding-left: 6px; }
+  .track i { width: 7px; height: 7px; }
+  .track i.first { width: 9px; height: 9px; }
+}
+@media (max-width: 620px) {
+  main, footer, header { padding-inline: 20px; }
+  .brand { font-size: 14px; gap: 7px; }
+  .brand img { width: 28px; height: 28px; }
+  header nav { font-size: 13px; }
+  header nav a:last-child { display: none; }
+  .calendar { --labels: 135px; --tail: 19px; margin-top: 26px; }
+  .years span { padding-inline: 4px; gap: 6px; }
+  .years { font-size: 12px; }
+  .months { font-size: 10px; }
+  .months span:nth-child(10) { padding-left: 2px; }
+  .track { min-height: 46px; }
+  .track i { width: 6px; height: 6px; }
+  .track i.first { width: 8px; height: 8px; border-width: 1.5px; }
+  .name { font-size: 14px; line-height: 1.25; padding-right: 5px; }
+  .legend { font-size: 12px; gap: 9px 16px; }
+  .legend span { gap: 6px; }
+  .note { font-size: 13px; }
+  .milestones li { grid-template-columns: 110px 1fr; }
+  .milestones time { font-size: 12px; }
+  .links { column-gap: 16px; }
+  footer { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  main, footer, header { padding-inline: 15px; }
+  .calendar { --labels: 122px; --tail: 16px; }
+  .brand { font-size: 13px; }
+  .name { font-size: 13px; }
+  .legend { gap: 8px 10px; }
+  .milestones li { grid-template-columns: 98px 1fr; }
+  .milestones time { font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

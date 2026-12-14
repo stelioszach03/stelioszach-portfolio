@@ -266,3 +266,20 @@ test("primary branding uses the byte-exact original ICO, touch icon and embedded
   assert.match(html, /class="personal-logo" src="\/assets\/personal-logo\.png\?v=1537a439d4da"/);
   assert.doesNotMatch(html, /href="\/assets\/favicon\.svg"/);
 });
+
+test("project history has eight reachable sections and dated source links", async () => {
+  const page = await readFile(new URL("projects/index.html", publicRoot), "utf8");
+  assert.ok(html.includes('href="/projects/"'));
+  assert.ok((await readFile(new URL("sitemap.xml", publicRoot), "utf8")).includes("https://stelioszach.com/projects/"));
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ["mta-scan","forgerl","decoding","deid","smt","trustquerynet","portfolio","profile"]) {
+    assert.ok(ids.includes(id) && page.includes('href="#' + id + '"'), id);
+  }
+  for (const [, ref] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(ref), ref);
+  for (const [, path] of page.matchAll(/(?:src|href)="(\/(?:assets|projects)\/[^"#?]+)/g)) {
+    assert.ok((await stat(new URL("." + path, publicRoot))).size > 0);
+  }
+  const commits = [...page.matchAll(/\/commit\/([0-9a-f]{40})"/g)].map(m=>m[1]);
+  assert.ok(new Set(commits).size >= 38);
+});
