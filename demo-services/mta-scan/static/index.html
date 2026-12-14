@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MTA Scan · Subway signal workspace</title>
+<title>NYC subway monitor | MTA Scan</title>
 
 <link rel="icon" href="/favicon.ico?v=658c0aee6f5f" type="image/x-icon" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=17f05e49a500" sizes="180x180">
-<meta name="description" content="Explore predicted-arrival gaps from eight public MTA feeds, with source freshness, online baseline deviations and a separate constructed replay.">
+<meta name="description" content="Explore NYC subway arrival estimates on a live map. Compare six forecasting methods and inspect a pilot study of official service notices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stelioszach.com/demos/mta-scan/">
-<meta property="og:title" content="mta-scan — anomaly detection on live NYC subway feeds">
-<meta property="og:description" content="Explore predicted-arrival gaps from eight public MTA feeds, with source freshness, online baseline deviations and a separate constructed replay.">
+<meta property="og:title" content="mta-scan · anomaly detection on live NYC subway feeds">
+<meta property="og:description" content="Explore NYC subway arrival estimates on a live map. Compare six forecasting methods and inspect a pilot study of official service notices.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="mta-scan — anomaly detection on live NYC subway feeds">
-<meta name="twitter:description" content="Explore predicted-arrival gaps from eight public MTA feeds, with source freshness, online baseline deviations and a separate constructed replay.">
+<meta name="twitter:title" content="mta-scan · anomaly detection on live NYC subway feeds">
+<meta name="twitter:description" content="Explore NYC subway arrival estimates on a live map. Compare six forecasting methods and inspect a pilot study of official service notices.">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/mapbox-gl.css?v=3.30.0">
 
@@ -62,7 +62,7 @@
   @keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
   label.ctl{font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;min-width:0}
   /* A <select> sizes to its longest option and ignores max-width:100% when its
-     containing block is auto-sized — which pushed the whole document 108 px wider
+     containing block is auto-sized · which pushed the whole document 108 px wider
      than a 375 px phone. Flexing the label and the control fixes it for good. */
   label.ctl.grow{flex:1 1 230px}
   label.ctl.grow select{flex:1 1 auto;width:100%}
@@ -89,7 +89,7 @@
   /* ---------- map + rail ---------- */
   .stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px}
   /* A grid item's automatic minimum size is its min-content width, so one wide
-     non-wrapping child — the route-bullet strip — can push a track past the
+     non-wrapping child · the route-bullet strip · can push a track past the
      viewport even though the strip scrolls on its own. Measured at 375 px: a
      644 px column inside a 349 px grid, 282 px of horizontal page overflow. */
   .stage > *{min-width:0}
@@ -270,83 +270,157 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 /* Native controls retain the same accessible, navy map workspace. */
 .mapboxgl-map{font:inherit}.mapboxgl-ctrl-group{background:#112240;box-shadow:none;border:1px solid #233554}.mapboxgl-ctrl-group button{width:44px;height:44px}.mapboxgl-ctrl-icon{filter:invert(1)}.mapboxgl-ctrl-attrib{background:rgba(10,25,47,.94);color:#a8b2d1}.mapboxgl-ctrl-attrib a{color:#64ffda}.mapboxgl-ctrl-attrib-button{filter:invert(1)}.mapboxgl-ctrl-bottom-left{z-index:2}.mapboxgl-popup-content{background:#112240;color:#ccd6f6;border:1px solid #233554;border-radius:6px;padding:15px;font:13px/1.5 inherit}.mapboxgl-popup-close-button{color:#ccd6f6;width:44px;height:44px;font-size:20px}.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip{border-top-color:#112240}.mta-tooltip .mapboxgl-popup-content{padding:5px 8px;font-size:12px}.mapboxgl-ctrl.mapbtn{padding:0 10px;min-height:44px;border:1px solid #233554;border-radius:4px;background:#112240;color:#ccd6f6;cursor:pointer}.portfolio-brand img{display:block;object-fit:contain;flex-shrink:0}
 .temporal-panel{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.temporal-title{display:flex;justify-content:space-between;align-items:center;gap:20px}.temporal-title h2{margin:0}.temporal-intro{max-width:90ch;color:var(--dim);font-size:14px;line-height:1.7}.temporal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:24px 0}.temporal-stats dt{font-size:11px;color:var(--dim)}.temporal-stats dd{font:600 23px var(--mono);margin:8px 0 0;color:var(--fg)}.temporal-reasons,.temporal-limitations{font-size:12px;color:var(--dim);padding-left:18px;line-height:1.7}.temporal-details{margin-top:20px;padding:17px 0;border-top:1px solid var(--line)}.temporal-details summary{cursor:pointer;font-size:13px;color:var(--fg);min-height:28px}.temporal-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.temporal-details .note{margin:14px 0}.temporal-details h3{margin-top:24px;font-size:13px}.temporal-feeds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;padding:0;font-size:11px;color:var(--dim)}.temporal-selected td{color:var(--accent)}#temporalArtifact{overflow-wrap:anywhere}.temporal-panel table{min-width:680px}.temporal-panel .scroll{max-width:100%}@media(max-width:700px){.temporal-stats,.temporal-feeds{grid-template-columns:1fr 1fr;gap:20px 15px}.temporal-title{align-items:flex-start}.temporal-title .eyebrow{font-size:10px}.temporal-title h2{font-size:21px}.temporal-title .ghost{font-size:11px;flex-shrink:0}.temporal-stats dd{font-size:21px}.temporal-intro{font-size:13px}}
+
+/* Keep long forecast series scrollable without pushing replay controls off the page. */
+#temporalForecastTable{max-height:min(50vh,400px);margin-top:12px}
+#temporalForecastTable th{position:sticky;top:0;background:var(--panel)}
+.rail #anoms li:has(button){display:block;padding:0}
+#anoms button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
+  text-align:left;width:100%;padding:14px 3px;border:0;background:none;color:inherit;cursor:pointer}
+#anoms button:focus-visible{outline-offset:-2px}
 </style>
-<link rel="stylesheet" href="workspace.css?v=2">
+<link rel="stylesheet" href="workspace.css?v=5">
+<link rel="stylesheet" href="results.css?v=1">
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to subway workspace</a>
-<header class="portfolio-header"><div><a class="portfolio-brand" href="https://stelioszach.com"><img src="/assets/personal-logo.png?v=1537a439d4da" alt="" width="32" height="32"> MTA Scan</a><nav aria-label="Demo navigation"><a class="source-link" href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection">Source code ↗</a><a href="https://stelioszach.com">← Portfolio</a></nav></div></header>
+<header class="portfolio-header">
+  <div>
+    <a class="portfolio-brand" href="#workspace"><img src="/assets/personal-logo.png?v=1537a439d4da" alt="" width="32" height="32">MTA Scan</a>
+    <nav aria-label="Demo navigation">
+      <a href="#serviceAlertsPanel">Alerts</a>
+      <a href="#results">Results</a>
+      <a href="#temporalPanel">Forecasts</a>
+      <a href="#replayHeading">Replay</a>
+      <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection">Source ↗</a>
+    </nav>
+    <a class="portfolio-back" href="https://stelioszach.com/">← Portfolio</a>
+  </div>
+</header>
 <main class="wrap" id="workspace">
-
-  <div class="workspace-title"><div><p class="eyebrow">New York City / Transit observability</p><h1>Subway signal desk</h1></div><a class="toolbar-source" href="https://github.com/stelioszach03/stelioszach-portfolio/tree/main/demo-services/mta-scan">View deployed source ↗</a></div>
-  <p class="lede">Inspect gaps between live arrival predictions, narrow the network and explore constructed incident replays.</p>
-  
-
-  <!-- Rewritten from static/data/replay.json on load so it can never drift from the
-       table at the bottom of the page; these values are the no-JS fallback. -->
-
-
-  <div class="source-band"><strong class="mode-label" id="mapMode" data-mode="live">MAP · LIVE SOURCE</strong><span class="source-meta" id="freshness" aria-live="polite">Waiting for the first API snapshot…</span></div>
-  <details class="responsive-controls" id="windowControls" open><summary>Window &amp; refresh controls</summary><div class="bar">
-    <span class="pill p-wait" id="statepill"><span class="dot"></span><span id="statetext">connecting…</span></span>
-    <label class="ctl" for="win">window
-      <select id="win">
-        <option value="15m">15 min</option>
-        <option value="30m">30 min</option>
-        <option value="1h" selected>1 hour</option>
-        <option value="6h">6 hours</option>
-      </select>
-    </label>
-    <button class="ghost" id="refresh">Refresh</button>
-    <button class="ghost" id="pauseLive" aria-pressed="false">Pause updates</button>
-    <span class="sep"></span>
-    <a class="source-meta replay-jump" href="#replayHeading">Recorded replay ↓</a>
-    <button class="ghost" id="backlive" hidden>Back to live</button>
-  </div></details>
-
-  <div class="stage">
+  <div class="workspace-title">
     <div>
-      <details class="responsive-controls" id="mapFilters" open><summary>Search &amp; filter stations</summary><div class="map-tools" id="liveFilters"><label class="search" for="stationSearch">Find a station or line<input id="stationSearch" type="search" placeholder="Station name, stop ID or route" autocomplete="off"></label><label for="scoreFloor">Minimum score<select id="scoreFloor"><option value="0">All scores</option><option value="0.6">Elevated · 0.60+</option><option value="0.85">High · 0.85+</option></select></label><button class="ghost" id="resetFilters">Reset filters</button></div>
-      </details><p class="filter-summary" id="filterSummary" aria-live="polite">Filters apply to the current API snapshot.</p>
-      <div class="map-toolbar"><div class="map-style-control"><label for="mapStyle">Map style</label><select id="mapStyle" disabled><option value="night">Night</option><option value="streets">Streets</option></select></div><span id="mapProviderStatus" role="status">Loading map…</span><button class="ghost" id="fitFiltered">Fit observations</button><button class="ghost" id="exportSnapshot" disabled>Export snapshot</button></div><div class="mapwrap">
+      <h1>NYC subway monitor</h1>
+      <p class="lede">Compare predicted gaps between trains by station and line.</p>
+    </div>
+    <div class="snapshot">
+      <strong class="mode-label" id="mapMode" data-mode="wait">Connecting…</strong>
+      <span class="source-meta" id="freshness" aria-live="polite">Waiting for the first feed update…</span>
+      <button class="ghost" id="backlive" hidden>Back to live</button>
+    </div>
+  </div>
+  <div class="stage">
+    <h2 class="sr-only">Subway observations</h2>
+    <div class="map-column">
+      <div class="monitor-controls">
+        <label class="station-search" for="stationSearch"><span class="sr-only">Find a station or line</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15 15 5 5"></path></svg>
+          <input id="stationSearch" type="search" placeholder="Station name, stop ID or line" autocomplete="off">
+        </label>
+        <details class="responsive-controls" id="mapFilters" open>
+          <summary>Filters<span id="activeFilters"></span></summary>
+          <div class="map-tools" id="liveFilters">
+            <label for="scoreFloor"><span class="sr-only">Minimum score</span>
+              <select id="scoreFloor"><option value="0">All scores</option><option value="0.6">Score ≥ 0.60</option><option value="0.85">Score ≥ 0.85</option></select>
+            </label>
+            <button class="ghost" id="resetFilters">Reset filters</button>
+          </div>
+        </details>
+        <details class="responsive-controls" id="windowControls" open>
+          <summary>Window · <span id="windowName">1 hour</span></summary>
+          <div class="bar">
+            <span class="sr-only" id="statepill"><span id="statetext">connecting…</span></span>
+            <label class="ctl" for="win"><span class="sr-only">Time window</span>
+              <select id="win">
+                <option value="15m">15 min</option>
+                <option value="30m">30 min</option>
+                <option value="1h" selected>1 hour</option>
+                <option value="6h">6 hours</option>
+              </select>
+            </label>
+            <button class="ghost" id="refresh">Refresh</button>
+            <button class="ghost" id="pauseLive" aria-pressed="false">Pause updates</button>
+          </div>
+        </details>
+      </div>
+      <p class="filter-summary" id="filterSummary" aria-live="polite" hidden></p>
+      <div class="mapwrap">
         <div id="map" role="application" aria-label="Map of New York City subway stations with current anomaly scores"></div>
         <a class="mapbox-logo" id="mapboxLogo" href="https://www.mapbox.com/" aria-label="Mapbox" hidden><img src="vendor/mapbox-logo.svg" alt="Mapbox" width="88" height="23"></a>
         <button id="lockMap" class="ghost pan-lock" hidden>Lock panning</button>
-        <div class="maphint" id="maphint" role="button" tabindex="0" aria-label="Enable map panning" hidden><span>Tap to pan the map</span></div>
+        <div class="maphint" id="maphint" role="button" tabindex="0" hidden><span>Enable panning</span></div>
       </div>
 
-      <div class="routefilter" id="routefilter" role="group" aria-label="Filter the map by subway line">
-        <span class="rflab">lines</span>
+      <div class="map-toolbar"><div class="map-style-control"><label for="mapStyle">Map style</label><select id="mapStyle" aria-label="Map style" disabled><option value="night">Night</option><option value="streets">Streets</option></select></div><span id="mapProviderStatus" role="status">Loading map…</span><button class="ghost" id="fitFiltered">Fit results</button><button class="ghost" id="exportSnapshot" disabled>Export JSON</button></div>
+      <div class="routefilter" id="routefilter" role="group" tabindex="0" aria-label="Filter the map by subway line">
+        <span class="rflab">Lines</span>
       </div>
 
       <div class="maplegend" id="maplegend">
         <span class="ramp">
           <span class="bar" id="rampbar"></span>
-          <span class="ticks"><span>0.0</span><span>0.60 alert</span><span>0.85</span><span>1.0</span></span>
+          <span class="ticks"><span>0.0</span><span>0.60</span><span>0.85</span><span>1.0</span></span>
         </span>
         <span class="sizes" id="sizekey"></span>
-        <span><i class="swatch"></i>station with no score in this window</span>
+        <span><i class="swatch"></i>No score in this window</span>
       </div>
+      <p class="score-note">Higher scores mean the gap differs more from the station baseline. These estimates do not measure passenger wait times or confirm incidents.</p>
+      <details class="map-method"><summary>How the map works</summary>
       <p class="method-note">Live gaps use the first snapshot of two distinct upcoming trips at the same route, stop and direction. Departure-only updates are excluded. Repeated trip pairs are suppressed within a four-hour window; this cache resets on restart. Feed freshness is separate from the age of the latest scored pair. Scores describe deviation in arrival estimates; they are not measured train passages, calibrated probabilities or official MTA incident reports.</p>
+      <a href="https://github.com/stelioszach03/stelioszach-portfolio/tree/main/demo-services/mta-scan">Inspect the source ↗</a>
+      </details>
     </div>
 
     <div class="rail">
-      <section class="window-stats" aria-label="Window statistics">  <p class="source-meta" id="counterScope">Counters describe the live-source window; replay has separate measurements.</p>
+      <div id="stopExplorer">
+        <button id="stationGuide" type="button" disabled>
+          <span id="guideBullet" aria-hidden="true"></span>
+          <span class="guide-label"><span>Explore a stop</span><strong id="guideName">Loading observations…</strong></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <section id="stationDetail" class="station-detail" aria-labelledby="stationName" hidden>
+          <header>
+            <div>
+              <p id="stationMeta"></p>
+              <h3 id="stationName" tabindex="-1"></h3>
+            </div>
+            <button class="ghost" type="button" id="closeStation" aria-label="Close station details">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+            </button>
+          </header>
+          <p id="gapDelta"></p>
+          <div class="gap-row">
+            <div>Feed estimate <strong id="feedValue"></strong></div>
+            <div class="gap-track" aria-hidden="true"><span id="feedBar"></span></div>
+          </div>
+          <div class="gap-row">
+            <div>Model baseline <strong id="baseValue"></strong></div>
+            <div class="gap-track" aria-hidden="true"><span id="baseBar"></span></div>
+          </div>
+          <p class="gap-note">The gap compares two predicted arrivals. A larger gap does not confirm a delay.</p>
+          <p id="stationSignal"></p>
+          <div class="guide-actions">
+            <button type="button" class="ghost" id="stationForecast"></button>
+            <button type="button" id="nextStation">Next stop →</button>
+          </div>
+        </section>
+      </div>
+      <section class="window-stats" aria-labelledby="statsHeading"><h3 id="statsHeading">Network snapshot</h3><p class="source-meta" id="counterScope">Counters describe the live-source window; replay has separate measurements.</p>
   <div class="kpis" id="kpis">
-    <div class="kpi"><div class="v" id="k-stations">&mdash;</div><div class="k">stops scored</div></div>
-    <div class="kpi"><div class="v" id="k-rows">&mdash;</div><div class="k">rows scored</div></div>
-    <div class="kpi warnbox"><div class="v" id="k-anom">&mdash;</div><div class="k">anomalies &ge; 0.60</div></div>
-    <div class="kpi badbox"><div class="v" id="k-high">&mdash;</div><div class="k">high score &ge; 0.85</div></div>
-    <div class="kpi"><div class="v" id="k-age">&mdash;</div><div class="k">newest data</div></div>
+    <div class="kpi"><div class="v" id="k-stations">&mdash;</div><div class="k">Stops scored</div></div>
+    <div class="kpi"><div class="v" id="k-rows">&mdash;</div><div class="k">Gaps scored</div></div>
+    <div class="kpi warnbox"><div class="v" id="k-anom">&mdash;</div><div class="k">Score ≥ 0.60</div></div>
+    <div class="kpi badbox"><div class="v" id="k-high">&mdash;</div><div class="k">Score ≥ 0.85</div></div>
+    <div class="kpi"><div class="v" id="k-age">&mdash;</div><div class="k">Latest scored gap</div></div>
   </div>
 
 </section>
-      <section class="station-detail" id="stationDetail" aria-label="Selected station observation" hidden></section>
+
 
       <div class="card" id="railcard">
-        <h3 id="railtitle">Observation queue</h3>
+        <h3 id="railtitle">Highest scores</h3>
         <p class="note" id="railnote">Loading live scores…</p>
-        <ul id="anoms" role="group" aria-label="Ranked station observations"></ul>
+        <ul id="anoms" aria-label="Ranked station observations"></ul>
         <div id="replayrail" hidden></div>
       </div>
       <div class="card" id="healthcard">
@@ -358,25 +432,104 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
   </div>
 
   <section id="serviceAlertsPanel" class="temporal-panel" aria-labelledby="serviceAlertsHeading">
-    <div class="temporal-title"><div><p class="eyebrow">Official source / separate from model scores</p><h2 id="serviceAlertsHeading">MTA service alerts</h2></div><button class="ghost" id="serviceAlertsRefresh">Refresh alerts</button></div>
+    <div class="temporal-title"><div><h2 id="serviceAlertsHeading">MTA service alerts</h2></div><button class="ghost" id="serviceAlertsRefresh">Refresh alerts</button></div>
     <div class="source-band"><strong id="serviceAlertsStatus" role="status">Loading official context...</strong><span class="source-meta" id="serviceAlertsUpdated">Waiting for the independent collector</span></div>
-    <p class="temporal-intro">Current messages published by the MTA. Planned work and service alerts provide context; they are not predictions from this model or validated incident labels.</p>
+    <p class="temporal-intro">Official MTA notices about service changes and planned work appear independently of model scores.</p>
     <div class="bar"><label class="ctl" for="serviceAlertRoute">Route <select id="serviceAlertRoute"><option value="">All routes</option></select></label></div>
     <p id="serviceAlertsCount" class="note"></p><div id="serviceAlertList"></div>
     <button id="serviceAlertsMore" class="ghost" hidden>Show more messages</button>
     <p id="serviceAlertsArchive" class="source-meta"></p>
-    <p class="note"><a href="https://www.mta.info">Official MTA service information</a> · Messages can be revised or delayed. This archive began prospectively; no historical incidents are invented.</p>
+    <p class="note"><a href="https://www.mta.info">Official MTA service information ↗</a></p>
+  </section>
+
+  <section id="results" class="temporal-panel evidence" aria-labelledby="resultsTitle">
+    <div class="temporal-title">
+      <h2 id="resultsTitle">Model results</h2>
+      <div class="e-switch" role="group" aria-label="Experiment">
+        <button type="button" aria-pressed="true" id="gapExperiment">Arrival gaps</button>
+        <button type="button" aria-pressed="false" id="noticeExperiment">Service notices</button>
+      </div>
+    </div>
+    <section id="gapResults" aria-label="Arrival gap experiment">
+      <p class="e-question">How close are the forecasts to the arrival estimates the MTA publishes later?</p>
+      <div class="e-filter">
+        <div class="e-switch" role="group" aria-label="Forecast horizon">
+          <button type="button" aria-pressed="false" id="quarterHour">15 min</button>
+          <button type="button" aria-pressed="true" id="halfHour">30 min</button>
+        </div>
+        <label>Line <select id="resultLine"><option value="">All lines</option></select></label>
+        <label>Period <select id="resultFold"><option value="">All four tests</option></select></label>
+      </div>
+      <div class="e-columns">
+        <div>
+          <h3>Mean absolute error <span>Lower is better</span></h3>
+          <ol class="e-plot" id="errorPlot" aria-label="Error in seconds"></ol>
+          <p id="gapSamples" class="e-note">Loading recorded comparisons…</p>
+        </div>
+        <div class="e-compare">
+          <h3>Equal blend vs. production</h3>
+          <p class="e-delta" id="gapDeltaText" role="status"></p>
+          <p class="e-body" id="gapMeaning">The blend gives equal weight to the current gap and yesterday’s gap at the target time. If yesterday’s value is unavailable, it uses the current gap.</p>
+          <p class="e-note" id="gapScope"></p>
+          <a class="e-link" href="#temporalPanel">See current forecasts ↓</a>
+        </div>
+      </div>
+      <details class="e-more">
+        <summary>How the comparison works</summary>
+        <p>Each test uses the last part of a 28-day window. Training, validation and testing use consecutive 60%, 20% and 20% portions with 30-minute gaps at the boundaries. We compare all six methods on the same observations. The four test periods do not overlap.</p>
+        <p>Production switches methods only when a challenger improves validation error by at least 5% with matching coverage. The alternative selector takes the lowest validation error among the current gap, the daily fallback rule and a linear model. All comparisons concern feed estimates. Passenger waits and actual train movements can differ.</p>
+        <p>Line results pool all four periods. Choosing a period instead shows all eligible lines. Dates use UTC.</p>
+      </details>
+      <div class="e-downloads">
+        <a href="data/gaps-breakdown.csv" download>Line, date &amp; hour results ↓ CSV</a>
+        <a href="data/gaps.json" download>Study data ↓ JSON</a>
+        <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/gap-comparison">Method &amp; code ↗</a>
+      </div>
+    </section>
+    <section id="noticeResults" aria-label="Service notice experiment" hidden>
+      <p class="e-question">Can a ranking of three subway lines anticipate new MTA service notices in the next 30 minutes?</p>
+      <div class="e-columns">
+        <div>
+          <h3>Historical test <span id="noticeDates"></span></h3>
+          <div id="noticeMetrics"></div>
+          <p class="e-note" id="noticeCoverage">Checking notice coverage…</p>
+        </div>
+        <div class="e-compare">
+          <h3>What counts as a match?</h3>
+          <p class="e-body">A selected line appears in a new official service notice during the next half hour. We count each line once per interval. Planned work, revisions and intervals with missing coverage are excluded.</p>
+          <p class="e-note">A notice can arrive after a disruption begins. This experiment measures message timing. It cannot establish when an incident started.</p>
+          <a class="e-link" href="#serviceAlertsPanel">Check service alerts ↑</a>
+        </div>
+      </div>
+      <details class="e-more">
+        <summary>Training, coverage and false alarms</summary>
+        <p>The model ranks lines using the distribution of predicted gaps across platforms and a learned offset per line. The reference ranks by each line’s historical notice rate. Both choose three lines from the same eligible set. The first 70% of the timeline trains both rules, and the remaining 30% tests them.</p>
+        <p>Each decision uses information from a five-minute interval ending ten minutes earlier. We require a fresh alert receipt in the preceding five minutes and each of the following six intervals. Precision is the fraction of picks that match. Recall is the share of eligible line intervals with a new notice that the ranking captured.</p>
+        <p id="noticeDetail"></p>
+      </details>
+      <div class="e-downloads"><a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/blob/main/docs/NOTICE_STUDY.md">Study protocol ↗</a><a href="data/notice-study.json" download>Recorded test ↓ JSON</a></div>
+    </section>
+    <div class="e-trial">
+      <div><h3>New observations</h3><p id="studyStamp" class="e-note"></p></div>
+      <div><p id="studyProgress" class="e-body" role="status">Checking new data…</p><p id="studyAvailability" class="e-note"></p></div>
+      <button class="ghost" type="button" id="retryStudy">Refresh results</button>
+    </div>
   </section>
 
   <section id="temporalPanel" class="temporal-panel" aria-labelledby="temporalHeading">
-    <div class="temporal-title"><div><p class="eyebrow">Continuous collection / chronological evaluation</p><h2 id="temporalHeading">History &amp; forecasting</h2></div><button class="ghost" id="temporalRefresh">Refresh history</button></div>
+    <button id="forecastReturn" class="ghost" hidden>↑ Back to selected stop</button>
+    <div class="temporal-title"><div><h2 id="temporalHeading">Gap forecasts</h2></div><button class="ghost" id="temporalRefresh">Refresh data</button></div>
     <div class="source-band"><strong id="temporalStatus" role="status">Loading history…</strong><span class="source-meta" id="temporalUpdated">Waiting for a validated worker snapshot</span></div>
-    <p class="temporal-intro">Follow the evidence as the dataset grows. The target is a <strong>future feed-predicted arrival-spacing proxy</strong>, not actual train passages or passenger waiting time.</p>
-    <dl class="temporal-stats"><div><dt>Retained history span</dt><dd id="temporalSpan">—</dd></div><div><dt>Complete fresh windows</dt><dd id="temporalCoverage">—</dd></div><div><dt>Five-minute windows</dt><dd id="temporalWindows">—</dd></div><div><dt>Stable route/direction groups</dt><dd id="temporalGroups">—</dd></div></dl>
+    <p class="temporal-intro">The model estimates the gap the MTA feed will show in 15 or 30 minutes. Actual train spacing and passenger waits can differ.</p>
+    <dl class="temporal-stats"><div><dt>History</dt><dd id="temporalSpan">—</dd></div><div><dt>Complete, fresh windows</dt><dd id="temporalCoverage">—</dd></div><div><dt>Five-minute windows</dt><dd id="temporalWindows">—</dd></div><div><dt>Line and direction pairs</dt><dd id="temporalGroups">—</dd></div></dl>
     <ul id="temporalReasons" class="temporal-reasons"></ul>
     <p id="temporalForecastNote" class="note">Forecasts appear only after history, coverage and freshness checks pass.</p>
-    <div id="temporalForecastTable" class="scroll" tabindex="0" role="region" aria-label="Current proxy forecasts" hidden><table><thead><tr><th>Route</th><th>Platform direction</th><th>Horizon</th><th>Predicted spacing</th><th>Algorithm</th><th>Target time</th></tr></thead><tbody id="temporalForecastRows"></tbody></table></div>
-    <details class="temporal-details"><summary>Inspect temporal evaluation &amp; collection health</summary>
+    <div id="forecastTools" hidden>
+      <label for="forecastLine">Line <select id="forecastLine" aria-label="Line for gap forecasts"><option value="">All lines</option></select></label>
+      <span class="forecast-hint">Scroll for method and time →</span>
+    </div>
+    <div id="temporalForecastTable" class="scroll" tabindex="0" role="region" aria-label="Current proxy forecasts" hidden><table><thead><tr><th>Line</th><th>Platform</th><th>Horizon</th><th>Gap</th><th>Method</th><th>Target time</th></tr></thead><tbody id="temporalForecastRows"></tbody></table></div>
+    <details class="temporal-details"><summary>Test results and feed health</summary>
       <p id="temporalEvaluationNote" class="note">No measured temporal evaluation is available yet.</p>
       <div id="temporalMetrics" class="scroll" tabindex="0" role="region" aria-label="Temporal held-out test metrics" hidden><table><thead><tr><th>Horizon</th><th>Method</th><th>MAE</th><th>RMSE</th><th>Measured / eligible pairs</th><th>Coverage</th></tr></thead><tbody id="temporalMetricRows"></tbody></table></div>
       <p class="note">Lower error is better. Missing 24-hour seasonal values mean no comparable lag was available. Validation-selected rows can combine different algorithms across route/direction groups; the test set does not choose the method. Platform N/S uses the documented MTA stop suffix, not an inferred compass bearing.</p>
@@ -386,19 +539,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     </details>
   </section>
 
-  <h2 id="replayHeading">Constructed replay · inspect a scenario</h2>
+  <h2 id="replayHeading">Incident replay</h2>
+  <p class="temporal-intro">Play a constructed scenario from the recorded test dataset. The map switches from live observations to six replay stations.</p>
   <p class="headline" id="headline">
-    <b>Measured on the constructed replay fixture</b> <span class="n">(216 rows, 16 labelled, 3 incidents, 6 stations &mdash; small by design)</span>:
+    <b>Measured on the constructed replay fixture</b> <span class="n">(216 rows, 16 labelled, 3 incidents, 6 stations)</span>:
     recall@20 <b>1.00</b> vs <b>0.625</b> for the best of three baselines, <b>3/3</b> incidents caught,
-    <b>6.7&nbsp;min</b> average lead time &mdash;
+    <b>6.7&nbsp;min</b> average lead time,
     <span class="caveat">at the highest false-alarm rate of the four (0.030 vs 0.000&ndash;0.010)</span>.
     Full table below.
   </p>
   <div class="bar" aria-label="Replay controls">
-    <label class="ctl grow" for="inc">replay
+    <label class="ctl grow" for="inc">Scenario
       <select id="inc"></select>
     </label>
     <button class="go" id="play" disabled>&#9654;&nbsp; Play incident</button>
+    <button class="ghost" id="backliveReplay" hidden>Back to live</button>
   </div>
   <div class="replaybox">
     <div class="serieskey">
@@ -415,7 +570,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     <div class="replay-controls"><label for="timeline">Replay timeline</label><input id="timeline" type="range" min="0" max="0" value="0" disabled aria-describedby="replayHeading"><output id="replayTime" for="timeline">Artifact loading…</output></div>
   </div>
 
-  <details class="method-details"><summary>Evaluation &amp; method notes <span>Inspect the measured trade-offs</span></summary><h2>Replay evaluation &mdash; every number below comes from the frozen artifact</h2>
+  <details class="method-details"><summary>Evaluation &amp; method notes <span>Inspect the measured trade-offs</span></summary><h2>Replay evaluation</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Frozen replay comparison table">
     <table id="evaltable">
       <thead><tr>
@@ -439,17 +594,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
     <p><b>Honesty about the evaluation.</b> 216 rows, 16 labelled positives, 3 incidents, 6 stations.
        That is a sanity check on a representative labelled scenario, not a benchmark, and the incident
        labels are not official MTA annotations. The online model wins on recall and on lead time and
-       loses on false alarms &mdash; both directions are in the table. The replay CSV&rsquo;s
+       loses on false alarms. Both directions are in the table. The replay CSV&rsquo;s
        <code>stop_id</code> column is synthetic, so station positions here are resolved from the real
        MTA GTFS by station <em>name</em>. The regressor is linear, so during a sharp change it can
        predict a negative headway; those values are printed as produced rather than clipped to zero.</p>
     <p><b>Attribution.</b> Cartography &copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <a href="https://apps.mapbox.com/feedback/">Improve this map</a>. OpenStreetMap provides fallback tiles when the configured Mapbox map is unavailable. Map resources are requested for the current view, with normal SDK/browser caching; the application offers no offline download. Subway lines, station positions and route colours come from the public MTA GTFS feed, whose version is recorded in <code>static/data/basemap.json</code>. Mapbox GL JS 3.30.0 renders the primary vector map and native data layers; Leaflet 1.9.4 is an explicit fallback when WebGL or vector resources are unavailable. Both are served locally. Map requests and SDK usage requests reach the provider under its terms. The application does not add analytics; provider SDK caching or usage storage is separate.</p>
   </footer>
 </details>
+<nav class="monitor-footer" aria-label="Return links">
+  <a href="#workspace">Back to map ↑</a>
+  <a href="https://stelioszach.com/">Portfolio ↗</a>
+</nav>
 </main>
 
-<script src="temporal-view.js?v=2"></script>
-<script src="service-alerts.js?v=1"></script>
+<script defer src="results.js?v=1"></script>
+<script src="temporal-view.js?v=3"></script>
+<script src="service-alerts.js?v=2"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/mapbox-gl-csp.js?v=3.30.0"></script>
 <script src="map-provider.js?v=3"></script>
@@ -466,7 +626,7 @@ arrangeControls();mobileLayout.addEventListener('change',arrangeControls);
 /* ------------------------------------------------------------- MTA bullets */
 /* route_id -> {n:short name, c:route_color, t:route_text_color, l:long name}.
    Filled from static/data/basemap.json, which build/build_basemap.py copies
-   verbatim out of the MTA GTFS routes.txt — the official bullet palette, checked
+   verbatim out of the MTA GTFS routes.txt · the official bullet palette, checked
    against feed_version rather than transcribed by hand. The literals below are
    the same values, kept only so the badges are right on the very first paint and
    if basemap.json fails to load. */
@@ -495,7 +655,7 @@ function bullet(r, small){
   var m = routeMeta(r), n = m.n;
   return '<span class="bul' + (small ? ' sm' : '') + (n.length > 1 ? ' w2' : '') +
          '" style="background:' + m.c + ';color:' + m.t + '" title="' +
-         esc(n + (m.l ? ' — ' + m.l : '')) + '" aria-label="' + esc(n + ' train') + '">' +
+         esc(n + (m.l ? ' · ' + m.l : '')) + '" aria-label="' + esc(n + ' train') + '">' +
          esc(n) + '</span>';
 }
 function bullets(list, small){
@@ -541,6 +701,8 @@ function scoreColor(s){
   var ca = hex2lin(a[1]), cb = hex2lin(b[1]);
   return (_ccache[key] = lin2hex([0,1,2].map(function(k){ return ca[k] + (cb[k]-ca[k]) * t; })));
 }
+/* Use the lighter end of the same green range for small text on navy. */
+function scoreTextColor(s){ return scoreColor(Math.max(0.25, s)); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function fmtInt(n){ return (n==null||isNaN(n)) ? '—' : Number(n).toLocaleString('en-US'); }
@@ -548,7 +710,7 @@ function mmss(sec){
   if (sec == null || isNaN(sec)) return '—';
   var s = Math.round(sec);
   /* The online regressor is linear, so mid-shock it can predict a negative
-     headway. That is shown as measured, not clipped — see the note in the footer. */
+     headway. That is shown as measured, not clipped · see the note in the footer. */
   if (s < 0) return '\u2212' + mmss(-s);
   var m = Math.floor(s / 60);
   return m ? m + 'm' + String(s % 60).padStart(2, '0') + 's' : s + 's';
@@ -562,7 +724,7 @@ function ago(sec){
 
 /* ------------------------------------------------------------------ map */
 /* The system reaches Far Rockaway and Van Cortlandt Park. This box is centred on
-   the middle of the network rather than on Manhattan — centre it on Manhattan in a
+   the middle of the network rather than on Manhattan · centre it on Manhattan in a
    panel this wide and a third of the map is New Jersey, which has no subway on it.
    maxBounds still lets you pan out to the ends of every line. */
 var mapConfig=null,configController=new AbortController();
@@ -619,7 +781,7 @@ map.attributionControl.addAttribution('lines &amp; stations: <a href="https://ww
 window.addEventListener('pagehide',function(event){if(!event.persisted)map.remove();});
 window.addEventListener('pageshow',function(event){if(event.persisted)map.invalidateSize();});
 
-/* Reset control — after chasing one station across four boroughs there has to be
+/* Reset control · after chasing one station across four boroughs there has to be
    a way back that is not "reload the page". */
 var ResetView = L.Control.extend({
   options: {position: 'topleft'},
@@ -644,6 +806,7 @@ var lineLayer   = L.layerGroup().addTo(map);
 var baseLayer   = L.layerGroup().addTo(map);
 var liveLayer   = L.layerGroup().addTo(map);
 var replayLayer = L.layerGroup();
+var selectedLayer = L.layerGroup().addTo(map);
 
 /* ----------------------------------------------------------- size scales */
 /* Everything on the map is sized by two functions, both of them keyed to the
@@ -654,7 +817,10 @@ function zf(){ return Math.max(.8, Math.min(1.85, .8 + (map.getZoom() - 11) * .1
 /* Deliberately super-linear: a quiet station has to stay a dot or 475 of them
    merge into one blob, and only a genuine anomaly should get big. Printed in the
    legend so the reader can check the claim. */
-function radiusFor(s){ return (1.8 + Math.pow(Math.max(s, 0), 1.6) * 4.8) * zf(); }
+function radiusFor(s){
+  var scale = Math.max(.72, Math.min(1, .72 + .14 * (map.getZoom() - 11)));
+  return (1.8 + Math.pow(Math.max(s, 0), 1.6) * 4.8) * zf() * scale;
+}
 function baseRadius(){ return Math.max(1.6, 2.25 * zf()); }
 function lineWeight(){ var z = map.getZoom(); return z < 11.5 ? 1.9 : z < 13 ? 2.7 : z < 14.5 ? 3.8 : 5.2; }
 
@@ -717,7 +883,7 @@ function drawBase(bm){
   baseLayer.clearLayers();
   lineShapes = [];
   baseDots = [];
-  stationGrid = {};      /* rebuilt below — a theme redraw must not double it up */
+  stationGrid = {};      /* rebuilt below · a theme redraw must not double it up */
   var w = lineWeight();
 
   bm.shapes.forEach(function(sh){
@@ -773,8 +939,8 @@ function restyleForZoom(){
 map.on('zoomend', restyleForZoom);
 
 /* Leaflet caches the container size and only re-measures on a window resize. The
-   container here changes size without one — the .stage grid collapses to a single
-   column at 960 px, the map's own height is a min(66vh, …) — and a stale cached
+   container here changes size without one · the .stage grid collapses to a single
+   column at 960 px, the map's own height is a min(66vh, …) · and a stale cached
    size shows up as tiles covering only part of the panel while markers sit
    correctly on the empty remainder. Measured: container 644x468, Leaflet still
    convinced it was 347x468. A ResizeObserver watches the element itself. */
@@ -810,6 +976,7 @@ function applyFilter(){
     o.m.options.interactive = on;
   });
   $('routefilter').classList.toggle('filtering', filtering);
+  if(selectedStation && !livePointVisible(selectedStation,selectedStation.anomaly_score)) closeStation(false);
   drawList(liveItems || []);
   updateFilterSummary();
   perf.filter_ms = Math.round((performance.now() - t0) * 10) / 10;
@@ -831,10 +998,11 @@ function buildRouteFilter(bm){
   order.forEach(function(g){
     var b = document.createElement('button');
     b.type = 'button';
+    b.dataset.line = g.key;
     b.setAttribute('aria-pressed', 'false');
     var names = g.ids.map(function(id){ return (bm.routes[id] || {}).l || id; });
-    b.title = g.key + ' — ' + names.join(' / ');
-    b.setAttribute('aria-label', 'Show only the ' + g.key + ' line');
+    b.title = g.key + ' · ' + names.join(' / ');
+    b.setAttribute('aria-label', 'Filter by the ' + g.key + ' line');
     b.innerHTML = bullet(g.ids[0]);
     b.onclick = function(){
       if (activeRoutes[g.key]) delete activeRoutes[g.key]; else activeRoutes[g.key] = 1;
@@ -871,14 +1039,14 @@ function buildLegend(){
 
   /* zf() at the opening zoom of 11. The swatches are drawn through the same
      expression radiusFor() uses, at that one reference zoom, so what the key
-     shows is the size the map actually draws in its default view — and the
+     shows is the size the map actually draws in its default view · and the
      caption says "at zoom 11" rather than quoting a formula the map then scales. */
-  var z0 = 0.8;
+  var z0 = 0.8 * .72;
   $('sizekey').innerHTML = [0.2, 0.6, 0.95].map(function(s){
     var d = ((1.8 + Math.pow(s, 1.6) * 4.8) * z0 * 2).toFixed(1);
     return '<span style="color:' + scoreColor(s) + '">' +
            '<i style="width:' + d + 'px;height:' + d + 'px"></i>' + s.toFixed(2) + '</span>';
-  }).join('') + '<span class="formula">radius = 1.8 + 4.8&middot;s<sup>1.6</sup><br>at zoom 11, scaled with zoom</span>';
+  }).join('') + '<span class="formula">Marker size at zoom 11</span>';
 
   if (!COARSE && !$('zoomhint')){
     var s = document.createElement('span');
@@ -888,7 +1056,7 @@ function buildLegend(){
   }
 }
 
-/* The ?v= is the basemap file's own `version` field, not a timestamp — keep the
+/* The ?v= is the basemap file's own `version` field, not a timestamp · keep the
    two in step. `cache:'force-cache'` is right for a file that never changes in
    place, but it is also how a browser holding the v1 file keeps serving it after
    a redeploy, and v1 has no `shapes` key, so the entire base layer silently
@@ -911,7 +1079,7 @@ fetch('data/basemap.json?v=3', {cache:'force-cache'})
     if (mode === 'live' && liveFeatures.length) drawLive(liveFeatures);
   })
   .catch(function(e){
-    /* The map still works — live circles carry their own coordinates — but a
+    /* The map still works · live circles carry their own coordinates · but a
        silent catch here once hid a real bug for an afternoon, so it says so. */
     if (window.console && console.warn) console.warn('[mta-scan] base map unavailable:', e);
   });
@@ -927,43 +1095,218 @@ var POLL_MS = 30000, timer = null, mode = 'live';
 var liveFeatures = [], liveItems = [];
 var lastPoll = 0, lastSnapshot = null, lastSnapshotWindow=null, lastResponseAt = 0, pausedByUser = false, pollRevision = 0, pollController = null, selectedStation = null;
 function livePointVisible(p, score){
+  if (!routeVisible(p.route_id) || score<Number($('scoreFloor').value)) return false;
   var query=$('stationSearch').value.trim().toLowerCase();
-  return routeVisible(p.route_id) && score>=Number($('scoreFloor').value) && (!query || [p.stop_name,p.stop_id,p.route_id].join(' ').toLowerCase().indexOf(query)>=0);
+  if (!query) return true;
+  var line=query.toUpperCase();
+  if (line==='S' || line==='SIR' || (line.length===1 && ROUTES[line])) return filterKey(p.route_id)===line;
+  return [p.stop_name,p.stop_id,p.route_id].join(' ').toLowerCase().indexOf(query)>=0;
 }
 function updateFilterSummary(){
-  if(mode==='replay'){$('filterSummary').textContent='Live filters are paused while the frozen replay owns the map.';return;}
+  var active=Object.keys(activeRoutes).length+Number($('scoreFloor').value!=='0')+Number(!!$('stationSearch').value.trim());
+  $('activeFilters').textContent=active?' ('+active+')':'';
+  $('resetFilters').disabled=!active || mode==='replay';
+  $('windowName').textContent=$('win').selectedOptions[0].textContent;
+  $('filterSummary').hidden=!active||mode==='replay';
+  if(mode==='replay'){$('fitFiltered').disabled=true;return;}
   var visible=liveFeatures.filter(function(f){var p=f.properties||{};return livePointVisible(p,Number(p.anomaly_score)||0);}).length;
   var list=liveItems.filter(function(p){return livePointVisible(p,Number(p.anomaly_score)||0);}).length;
-  $('filterSummary').textContent=visible+' of '+liveFeatures.length+' scored map observations · '+list+' of '+liveItems.length+' ranked entries match. Counters above remain window-wide.';
+  $('fitFiltered').disabled=!visible;
+  $('filterSummary').textContent=visible+' of '+liveFeatures.length+' map observations · '+list+' of '+liveItems.length+' ranked entries';
 }
 function modeLabel(){
-  $('mapMode').dataset.mode=mode;
-  $('mapMode').textContent=mode==='replay'?'MAP · FROZEN REPLAY':pausedByUser?'MAP · LIVE SNAPSHOT / UPDATES PAUSED':'MAP · LIVE SOURCE';
-  $('counterScope').textContent=mode==='replay'?'Counters above are the background live-source window, not the frozen replay.':'Counters describe the live-source window; filters below do not change these totals.';
+  var state=lastSnapshot && lastSnapshot.live.state;
+  $('mapMode').dataset.mode=mode==='replay'?'replay':pausedByUser?'paused':state||'wait';
+  $('mapMode').textContent=mode==='replay'?'Frozen replay':pausedByUser?'Updates paused':
+    state==='live'?'Live map':state?STATE_TEXT[state]||state:lastResponseAt?'Feed unavailable':'Connecting…';
+  var scope = Array.from($('win').options).find(function(option){return option.value===lastSnapshotWindow;});
+  $('counterScope').textContent=mode==='replay'?'Totals reflect the background live-source window during replay.':
+    lastSnapshot && scope?'All lines · '+scope.textContent+' · Unfiltered':'Awaiting live measurements';
   $('map').setAttribute('aria-label',mode==='replay'?'Map of the frozen subway replay':'Map of current subway anomaly observations');
   ['stationSearch','scoreFloor','resetFilters'].forEach(function(id){$(id).disabled=mode==='replay';});
   $('routefilter').querySelectorAll('button').forEach(function(b){b.disabled=mode==='replay';});
   updateFilterSummary();
   $('exportSnapshot').disabled=mode!=='live'||!lastSnapshot||!liveFeatures.length;
-  $('fitFiltered').disabled=mode!=='live';
+
 }
-function inspectStation(p,fromUser){
-  selectedStation={route:p.route_id,stop:p.stop_id};
-  var el=$('stationDetail');el.hidden=false;
-  el.innerHTML='<header><div><p class="eyebrow">Selected observation</p><h3>'+bullet(p.route_id,true)+' '+esc(p.stop_name||p.stop_id)+'</h3></div><button class="ghost" id="closeStation">Close</button></header><dl><div><dt>Anomaly score</dt><dd>'+Number(p.anomaly_score||0).toFixed(3)+'</dd></div><div><dt>Arrival estimate gap</dt><dd>'+esc(mmss(p.headway_sec))+'</dd></div><div><dt>Model baseline</dt><dd>'+esc(mmss(p.predicted_headway_sec))+'</dd></div></dl><p>'+esc((p.reasons||[]).join(' · ')||'No explanation reported for this observation.')+'</p><p>Snapshot '+esc(p.observed_utc||'time not supplied')+' · '+esc(p.stop_id||'')+'</p>';
-  $('closeStation').onclick=function(){selectedStation=null;el.hidden=true;$('stationSearch').focus();};
-  if(fromUser)el.scrollIntoView({block:'nearest',behavior:'auto'});
+/* Keep the exact platform observation selected across polls, including time.
+   A ranked feed can contain several different gaps at the same stop. */
+var guidedStops = [], selectionOrigin = null, previousCamera = null;
+var stopExplorer = $('stopExplorer');
+var clockFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit'
+});
+function observationTime(p){
+  var time = Date.parse(p.observed_utc);
+  return Number.isFinite(time) ? clockFormat.format(time) + ' ET' : 'Time unavailable';
+}
+function observationKey(p){
+  return JSON.stringify([p.route_id,p.stop_id,p.observed_utc]);
+}
+function gapText(seconds){
+  if (!Number.isFinite(seconds)) return 'Unavailable';
+  var amount = Math.round(Math.abs(seconds));
+  return (seconds < 0 ? '−' : '') + (amount<60 ? amount+'s' :
+    Math.floor(amount/60)+'m'+(amount%60 ? ' '+String(amount%60).padStart(2,'0')+'s' : ''));
+}
+function positionExplorer(){
+  if (mobileLayout.matches) {
+    var wrap = document.querySelector('.mapwrap');
+    if(selectedStation) wrap.after(stopExplorer);
+    else wrap.before(stopExplorer);
+  } else document.querySelector('.rail').prepend(stopExplorer);
+}
+positionExplorer();
+mobileLayout.addEventListener('change',positionExplorer);
+
+function updateGuide(items){
+  var platforms = new Set();
+  guidedStops = items.filter(function(p){
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon) ||
+        !Number.isFinite(p.headway_sec) || !Number.isFinite(p.predicted_headway_sec)) return false;
+    if(platforms.has(p.stop_id)) return false;
+    platforms.add(p.stop_id);
+    return true;
+  });
+  var candidate = guidedStops[0];
+  $('stationGuide').hidden = !!selectedStation || !candidate;
+  if (candidate) {
+    $('stationGuide').disabled = false;
+    $('guideBullet').innerHTML = bullet(candidate.route_id);
+    $('guideName').textContent = candidate.stop_name || candidate.stop_id;
+  }
+  $('nextStation').hidden = !guidedStops.some(function(p){return !selectedStation || p.stop_id!==selectedStation.stop_id;});
+}
+function showStation(){
+  var area = mobileLayout.matches ? document.querySelector('.mapwrap') : $('stationDetail');
+  var rect = area.getBoundingClientRect();
+  var end = $('stationDetail').getBoundingClientRect().bottom;
+  if (rect.top < 0 || end > innerHeight) {
+    area.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});
+  }
+  $('stationName').focus({preventScroll:true});
+}
+function highlightStop(p){
+  selectedLayer.clearLayers();
+  if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return;
+  var coords = [p.lat,p.lon];
+  L.circleMarker(coords,{pane:'scores',interactive:false,radius:17,weight:4,color:'#081321',fillOpacity:0}).addTo(selectedLayer);
+  L.circleMarker(coords,{pane:'scores',interactive:false,radius:17,weight:2.5,color:'#64ffda',fillOpacity:0})
+    .bindTooltip(esc(p.stop_name||p.stop_id), {permanent:true,direction:'top',className:'selected-tip'}).addTo(selectedLayer);
+}
+function forecastLineFor(p){
+  var select = $('forecastLine');
+  if ($('forecastTools').hidden || !select) return '';
+  var route = String(p.route_id);
+  return Array.from(select.options).some(function(option){return option.value===route;}) ? route : '';
+}
+function syncForecastButton(){
+  if (!selectedStation) return;
+  var route = forecastLineFor(selectedStation);
+  var lineName = filterKey(selectedStation.route_id);
+  $('stationForecast').hidden = !route && lineName==='?';
+  $('stationForecast').textContent = route ? 'Line ' + route + ' forecasts ↓' : 'View '+lineName+' line on map';
+}
+new MutationObserver(syncForecastButton).observe($('forecastTools'),{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
+
+function inspectStation(p,source){
+  if(mode!=='live') return;
+  if(!selectedStation){
+    var center = map.getCenter();
+    previousCamera = {center:[center.lat,center.lng], zoom:map.getZoom()};
+    selectionOrigin = source;
+  }
+  selectedStation = p;
+  $('stationGuide').hidden = true;
+  $('stationDetail').hidden = false;
+  if(mobileLayout.matches){positionExplorer();map.invalidateSize();}
+  $('stationMeta').textContent = 'Stop '+p.stop_id+' · '+observationTime(p);
+  $('stationName').innerHTML = bullet(p.route_id)+' <span>'+esc(p.stop_name || p.stop_id)+'</span>';
+  var actual=p.headway_sec, baseline=p.predicted_headway_sec;
+  var comparable = Number.isFinite(actual) && Number.isFinite(baseline) && baseline>=0 && actual>=0;
+  var delta=Math.round(actual)-Math.round(baseline);
+  $('gapDelta').textContent = !comparable?'Comparison unavailable':delta===0?'Matches the model baseline':
+    gapText(Math.abs(delta))+(delta>0?' longer':' shorter')+' than baseline';
+  $('feedValue').textContent = gapText(actual);
+  $('baseValue').textContent = gapText(baseline);
+  var maximum = comparable ? Math.max(actual,baseline,1) : 1;
+  $('feedBar').style.width = (comparable ? actual*100/maximum : 0) + '%';
+  $('baseBar').style.width = (comparable ? baseline*100/maximum : 0) + '%';
+  var score=Number.isFinite(p.anomaly_score) ? p.anomaly_score.toFixed(3) : 'unavailable';
+  $('stationSignal').textContent = 'Anomaly score '+score + (p.reasons && p.reasons.length?' · '+p.reasons.join(' · '):'');
+  $('anoms').querySelectorAll('button').forEach(function(b){
+    if (b.dataset.observation===observationKey(p)) b.setAttribute('aria-current','true');
+    else b.removeAttribute('aria-current');
+  });
+  $('nextStation').hidden = !guidedStops.some(function(a){return a.stop_id!==p.stop_id;});
+  syncForecastButton();
+  highlightStop(p);
+  if(Number.isFinite(p.lat) && Number.isFinite(p.lon)) map.setView([p.lat,p.lon],15);
+  showStation();
+}
+function closeStation(restore){
+  var origin = selectionOrigin;
+  var trigger = $('anoms').querySelector('button[aria-current]');
+  if(trigger)trigger.removeAttribute('aria-current');
+  selectedStation = null;
+  selectionOrigin = null;
+  selectedLayer.clearLayers();
+  $('stationDetail').hidden = true;
+  if(mobileLayout.matches){positionExplorer();map.invalidateSize();}
+  $('forecastReturn').hidden = true;
+  $('stationGuide').hidden = !guidedStops.length;
+  if(restore && previousCamera) map.setView(previousCamera.center, previousCamera.zoom);
+  previousCamera=null;
+  if(restore){
+    var target = origin==='list' && trigger ? trigger :
+      origin==='guide' && !$('stationGuide').hidden ? $('stationGuide') : $('stationSearch');
+    target.focus();
+  }
 }
 function refreshSelected(){
-  if(!selectedStation||mode!=='live')return;
-  var match=liveFeatures.map(function(f){return f.properties||{};}).find(function(p){return p.route_id===selectedStation.route&&p.stop_id===selectedStation.stop;});
-  if(match)inspectStation(match);else{$('stationDetail').hidden=true;selectedStation=null;}
+  if(!selectedStation || mode!=='live')return;
+  var key=observationKey(selectedStation);
+  var current=liveItems.some(function(p){return observationKey(p)===key;}) ||
+    liveFeatures.some(function(f){return observationKey(f.properties||{})===key;});
+  if(current)highlightStop(selectedStation);
+  else closeStation(false);
 }
-
+$('stationGuide').onclick = function(){if(guidedStops.length) inspectStation(guidedStops[0],'guide');};
+$('nextStation').onclick = function(){
+  if (!selectedStation || !guidedStops.length) return;
+  var index=guidedStops.findIndex(function(a){return a.stop_id===selectedStation.stop_id;});
+  inspectStation(guidedStops[(index+1)%guidedStops.length],'next');
+};
+$('closeStation').onclick = function(){closeStation(true);};
+$('stationForecast').onclick = function(){
+  if (!selectedStation) return;
+  var route = forecastLineFor(selectedStation);
+  if(!route){
+    var name = filterKey(selectedStation.route_id);
+    closeStation(false);
+    $('stationSearch').value = name;
+    $('scoreFloor').value = '0';
+    if($('rfclear')) $('rfclear').click();
+    else applyFilter();
+    $('fitFiltered').click();
+    $('stationSearch').focus();
+    return;
+  }
+  $('forecastLine').value=route;
+  $('forecastLine').dispatchEvent(new Event('change'));
+  $('forecastReturn').hidden = false;
+  $('forecastReturn').textContent = '↑ Back to '+(selectedStation.stop_name||selectedStation.stop_id);
+  $('temporalPanel').scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});
+  $('forecastReturn').focus({preventScroll:true});
+};
+$('forecastReturn').onclick = function(){
+  this.hidden=true;
+  if(selectedStation) showStation();
+};
 
 function setState(cls, text){
   var p = $('statepill');
-  p.className = 'pill ' + (pausedByUser?'p-warm':cls);
+  p.className = 'sr-only ' + (pausedByUser?'p-warm':cls);
   $('statetext').textContent = pausedByUser ? 'updates paused' : text;
 }
 
@@ -988,7 +1331,7 @@ function renderKpis(c){
   $('k-high').parentNode.className = 'kpi' + ((c && c.anomalies_high) ? ' badbox'  : '');
 }
 
-var liveMarkers = [];   /* {m, s, rid} — kept so zoom and filter can restyle in place */
+var liveMarkers = [];   /* {m, s, rid} · kept so zoom and filter can restyle in place */
 
 function liveStyle(s, visible){
   var c = scoreColor(s);
@@ -997,35 +1340,12 @@ function liveStyle(s, visible){
     color: c, fillColor: c,
     weight: s >= .6 ? 1.6 : .9,
     opacity: s >= .6 ? 1 : .65,
-    /* Kept translucent on purpose. During a real disruption — and during the
-       model's cold start, when most stops legitimately tie at 1.00 — hundreds of
+    /* Kept translucent on purpose. During a real disruption · and during the
+       model's cold start, when most stops legitimately tie at 1.00 · hundreds of
        these overlap; an opaque fill turns that into one red shape, while a light
        fill with a crisp ring still reads as individual stations. */
     fillOpacity: .1 + Math.min(1, Math.max(0, s)) * .28
   };
-}
-
-function livePopupHtml(p, s, st){
-  /* The feature carries the one route whose headway peaked here; the station's
-     full service comes from the GTFS base map when the two can be matched. */
-  var others = st ? (st[3] || []).filter(function(r){
-    return routeMeta(r).n !== routeMeta(p.route_id).n; }) : [];
-  var resid = (p.residual_sec == null) ? null
-    : (p.residual_sec > 0 ? '+' : '') + mmss(p.residual_sec);
-  return '<div class="pop-h">' + bullet(p.route_id) +
-           '<span class="pop-n">' + esc(p.stop_name || p.stop_id) + '</span></div>' +
-         (others.length ? '<div class="pop-h" style="margin:-1px 0 6px">' +
-             '<span style="font-size:11px;color:var(--dim)">also here</span>' +
-             bullets(others, true) + '</div>' : '') +
-         '<div class="pop-row"><span>anomaly score</span>' +
-           '<b class="pop-score" style="color:' + scoreColor(s) + '">' + s.toFixed(3) + '</b></div>' +
-         '<div class="pop-row"><span>arrival estimate gap</span><b>' + mmss(p.headway_sec) + '</b></div>' +
-         '<div class="pop-row"><span>model predicted</span><b>' +
-           mmss(p.predicted_headway_sec) + '</b></div>' +
-         (resid ? '<div class="pop-row"><span>residual</span><b>' + resid + '</b></div>' : '') +
-         '<p class="pop-why">' +
-           (p.reasons && p.reasons.length ? esc(p.reasons.join(' · ')) + '<br>' : '') +
-           'observed ' + esc(p.observed_utc || '—') + '</p>';
 }
 
 function drawLive(features){
@@ -1046,11 +1366,10 @@ function drawLive(features){
     if (st) covered[gridKey(st[1], st[2])] = 1;
     var m = L.circleMarker([lat, lon], L.extend({pane:'scores', radius: radiusFor(s)},
                                                 liveStyle(s, livePointVisible(p, s))));
-    m.bindPopup(function(){ return livePopupHtml(p, s, st); },
-                {closeButton:true, autoPanPadding:[18,18]});
+    if (!COARSE) m.bindTooltip(esc(p.stop_name || p.stop_id), {direction:'top'});
     m.addTo(liveLayer);
     m.options.interactive=livePointVisible(p,s);
-    m.on('click',function(){inspectStation(p,true);});
+    m.on('click',function(){inspectStation(Object.assign({},p,{lat:lat,lon:lon}), 'map');});
     liveMarkers.push({m:m,s:s,rid:p.route_id,p:p});
   });
   /* A base dot underneath a scored circle is a second, wrong click target and a
@@ -1069,31 +1388,32 @@ function drawLive(features){
    it arrives rather than re-sorted here. */
 function drawList(items){
   var ul = $('anoms');
+  var focused = ul.contains(document.activeElement) ? document.activeElement.dataset.observation : null;
   ul.innerHTML = '';
   items=items.filter(function(p){return livePointVisible(p,Number(p.anomaly_score)||0);});
+  updateGuide(items);
   items.forEach(function(a){
     var s = Number(a.anomaly_score) || 0;
     var li = document.createElement('li');
-    li.tabIndex = 0;
-    li.setAttribute('role','button');
-    li.setAttribute('aria-label','Inspect '+(a.stop_name||a.stop_id)+' on route '+a.route_id);
-    li.innerHTML =
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML =
       '<span class="st">' + bullet(a.route_id, true) + ' ' +
         esc(a.stop_name || a.stop_id) + '</span>' +
-      '<span class="sc" style="color:' + scoreColor(s) + '">' + s.toFixed(2) + '</span>' +
-      '<span class="sub">arrival estimate gap ' + mmss(a.headway_sec) + ' &middot; baseline ' +
-        mmss(a.predicted_headway_sec) +
-        (a.reasons && a.reasons.length ? ' &middot; ' + esc(a.reasons[0]) : '') + '</span>';
-    var fly = function(){
-      if (mode !== 'live') backToLive();
-      if (a.lat != null && a.lon != null) map.setView([a.lat, a.lon], 14);
-      inspectStation(a,true);
-    };
-    li.onclick = fly;
-    li.onkeydown = function(e){ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); fly(); } };
+      '<span class="sc" style="color:' + scoreTextColor(s) + '">' + s.toFixed(2) + '</span>' +
+      '<span class="sub">' + esc(observationTime(a)) + ' · Gap ' + esc(gapText(a.headway_sec)) +
+        ' · Baseline ' + esc(gapText(a.predicted_headway_sec)) + '</span>';
+    button.dataset.observation = observationKey(a);
+    button.onclick = function(){ inspectStation(a, 'list'); };
+    if (selectedStation && observationKey(selectedStation)===observationKey(a)) button.setAttribute('aria-current','true');
+    li.appendChild(button);
     ul.appendChild(li);
   });
   if(!items.length){var li=document.createElement('li');li.textContent=liveItems.length?'No ranked stations match the selected filters.':'No ranked observations in this snapshot.';ul.appendChild(li);}
+  if(focused){
+    var target = Array.from(ul.querySelectorAll('button')).find(function(b){return b.dataset.observation===focused;});
+    (target || ul.querySelector('button') || $('stationSearch')).focus({preventScroll:true});
+  }
   return items.length;
 }
 
@@ -1134,11 +1454,9 @@ function pollLive(){
 
     if (!st || !st.live){
       lastSnapshot=null;
-      $('freshness').textContent='Live API unavailable. No observations have been substituted.';
+      $('freshness').textContent='Live scores unavailable. Try Refresh.';
       setState('p-off','live feed unreachable');
-      railNote('note bad',
-        'The API behind this page is not answering right now. Nothing on the map is being ' +
-        'substituted for it — the incident replay below is a frozen artifact and still works.');
+      railNote('note bad','The live service is not answering. You can still explore the recorded replay.');
       $('healthnote').className = 'note bad';
       $('healthnote').textContent = 'API unreachable.';
       renderKpis(null);
@@ -1146,7 +1464,7 @@ function pollLive(){
       liveLayer.clearLayers();
       liveMarkers = [];
       liveFeatures = [];liveItems=[];
-      if(mode==='live'){drawList([]);$('stationDetail').hidden=true;selectedStation=null;}
+      if(mode==='live'){closeStation(false);drawList([]);}
       $('modelNote').hidden=true;modeLabel();
       /* Unscored station dots hide themselves under the scored circle that covers
          them. Clearing the scored layer without clearing those flags leaves an
@@ -1157,7 +1475,7 @@ function pollLive(){
     }
 
     lastSnapshot=st;lastSnapshotWindow=win;
-    $('freshness').textContent=(mode==='replay'?'Background feed: ':'')+(st.live.feeds_ok==null?'—':st.live.feeds_ok)+'/'+(st.live.feeds_total==null?'—':st.live.feeds_total)+' fresh feeds · latest scored pair '+ago(st.live.last_observed_age_sec)+' at refresh · response '+new Date(lastResponseAt).toLocaleTimeString();
+    $('freshness').textContent=(st.live.feeds_ok==null?'?':st.live.feeds_ok)+'/'+(st.live.feeds_total==null?'?':st.live.feeds_total)+' feeds fresh · Updated '+new Date(lastResponseAt).toLocaleTimeString();
     renderKpis(st.counters);
     $('k-age').textContent = ago(st.live.last_observed_age_sec);
 
@@ -1174,12 +1492,10 @@ function pollLive(){
       railNote('note warn', st.live.note);
     } else if (!liveItems.length){
       railNote('note', 'No station is scoring above the noise floor in this window right now. ' +
-                       'That is a normal result, not an error — press Play incident to see what ' +
+                       'That is a normal result, not an error · press Play incident to see what ' +
                        'a flagged one looks like.');
     } else {
-      var c = st.counters || {};
-      var note = 'Top ' + liveItems.length + ' of ' + fmtInt(c.stations_reporting) +
-                 ' stations reporting in this window. Click one to zoom.';
+      var note = 'Top ' + liveItems.length + ' observations in this window. Each row represents a single snapshot.';
       /* Early in a run every flagged station tends to sit at the ceiling score.
          Stating it plainly is better than letting a visitor conclude the scale is
          fake. Every number here comes straight from the API; no mechanism is claimed.
@@ -1194,7 +1510,7 @@ function pollLive(){
          The tie count is computed from the rows actually on screen, not from
          c.anomalies vs c.anomalies_high. Those are window-wide totals and they
          drift apart (measured: 304 vs 292) while the visible top-30 was still
-         30 identical 1.00s — an equality test on them hides the caveat exactly
+         30 identical 1.00s · an equality test on them hides the caveat exactly
          when the list in front of the reader is most degenerate. */
       var mm = st.model || {};
       var shown = liveItems.map(function(it){ return it.anomaly_score; });
@@ -1210,14 +1526,14 @@ function pollLive(){
                 (mm.mean_headways_per_route_stop != null
                    ? ' (averaging ' + mm.mean_headways_per_route_stop + ' headways each)'
                    : '') +
-                ', and each stop is scored against its own baseline — so the ranking is ' +
+                ', and each stop is scored against its own baseline · so the ranking is ' +
                 'mostly ties until those fill in. The measured replay below is unaffected.';
       }
       railNote('note', note);
     }
 
     renderPipeline(st);modeLabel();
-  }).finally(function(){clearTimeout(timeout);if(request===pollRevision){pollController=null;$('refresh').disabled=false;$('refresh').textContent='Refresh now';}});
+  }).finally(function(){clearTimeout(timeout);if(request===pollRevision){pollController=null;$('refresh').disabled=false;$('refresh').textContent='Refresh';}});
 }
 
 function startPolling(){
@@ -1232,10 +1548,10 @@ function stopPolling(){ if (timer){ clearInterval(timer); timer = null; } }
 document.addEventListener('visibilitychange', function(){
   if (document.hidden){stopPolling();stopReplay();}else startPolling();      /* be kind to a 4-core VPS */
 });
-$('win').onchange = function(){ pollLive(); };
+$('win').onchange = function(){ $('windowName').textContent=this.selectedOptions[0].textContent; pollLive(); };
 $('refresh').onclick=pollLive;
 $('pauseLive').onclick=function(){pausedByUser=!pausedByUser;this.setAttribute('aria-pressed',String(pausedByUser));this.textContent=pausedByUser?'Resume updates':'Pause updates';if(pausedByUser){stopPolling();setState('p-warm','updates paused');}else{pollLive();startPolling();}modeLabel();};
-$('fitFiltered').onclick=function(){var points=liveFeatures.filter(function(f){return livePointVisible(f.properties||{},Number((f.properties||{}).anomaly_score)||0);}).map(function(f){var c=f.geometry.coordinates;return [c[1],c[0]];});if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[28,28],maxZoom:14,animate:!REDUCED});else $('mapProviderStatus').textContent='No observations match these filters.';};
+$('fitFiltered').onclick=function(){var points=liveFeatures.filter(function(f){return livePointVisible(f.properties||{},Number((f.properties||{}).anomaly_score)||0);}).map(function(f){var c=f.geometry.coordinates;return [c[1],c[0]];});if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[28,28],maxZoom:14,animate:!REDUCED});};
 $('exportSnapshot').onclick=function(){if(mode!=='live'||!lastSnapshot)return;var features=liveFeatures.filter(function(f){return livePointVisible(f.properties||{},Number((f.properties||{}).anomaly_score)||0);});var payload=window.MtaMapProvider.visibleSnapshot(lastSnapshot,features,{window:lastSnapshotWindow,search:$('stationSearch').value,min_score:Number($('scoreFloor').value),routes:Object.keys(activeRoutes)});var blob=new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'});var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mta-observations.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);};
 $('stationSearch').addEventListener('input',applyFilter);$('scoreFloor').onchange=applyFilter;
 $('resetFilters').onclick=function(){$('stationSearch').value='';$('scoreFloor').value='0';if($('rfclear'))$('rfclear').click();else applyFilter();};
@@ -1273,21 +1589,21 @@ function drawChart(){
     var a = sx(inc.first_step), b = sx(inc.last_step);
     out.push('<rect x="'+a.toFixed(1)+'" y="'+g.y0+'" width="'+Math.max(2,b-a).toFixed(1)+
              '" height="'+(g.y1-g.y0)+'" fill="#f85149" opacity=".12"></rect>');
-    out.push('<text x="'+((a+b)/2).toFixed(1)+'" y="'+(g.y0+11)+'" fill="currentColor" opacity=".55" ' +
+    out.push('<text x="'+((a+b)/2).toFixed(1)+'" y="'+(g.y0+11)+'" fill="currentColor" opacity=".8" ' +
              'font-size="9.5" text-anchor="middle">'+esc(inc.routes.join('/'))+'</text>');
   });
   /* axes */
   [0,.5,1].forEach(function(v){
     out.push('<line x1="'+g.x0+'" x2="'+g.x1+'" y1="'+sy(v).toFixed(1)+'" y2="'+sy(v).toFixed(1)+
              '" stroke="currentColor" opacity=".16"></line>');
-    out.push('<text x="'+(g.x0-7)+'" y="'+(sy(v)+3.5).toFixed(1)+'" fill="currentColor" opacity=".55" ' +
+    out.push('<text x="'+(g.x0-7)+'" y="'+(sy(v)+3.5).toFixed(1)+'" fill="currentColor" opacity=".8" ' +
              'font-size="10" text-anchor="end">'+v.toFixed(1)+'</text>');
   });
   out.push('<line x1="'+g.x0+'" x2="'+g.x1+'" y1="'+sy(.6).toFixed(1)+'" y2="'+sy(.6).toFixed(1)+
            '" stroke="currentColor" opacity=".5" stroke-dasharray="4 4"></line>');
   /* on a phone this label would sit on top of the lines; the key above says it too */
   if (!narrow){
-    out.push('<text x="'+(g.x1)+'" y="'+(sy(.6)-5).toFixed(1)+'" fill="currentColor" opacity=".55" ' +
+    out.push('<text x="'+(g.x1)+'" y="'+(sy(.6)-5).toFixed(1)+'" fill="currentColor" opacity=".8" ' +
              'font-size="9.5" text-anchor="end">alert threshold 0.60</text>');
   }
 
@@ -1308,12 +1624,12 @@ function drawChart(){
   /* x labels: first, middle, last timestamps */
   (narrow ? [0, g.n-1] : [0, Math.floor(g.n/2), g.n-1]).forEach(function(i){
     var t = RP.steps[i].ts.slice(11,16) + 'Z';
-    out.push('<text x="'+sx(i).toFixed(1)+'" y="'+(g.y1+15)+'" fill="currentColor" opacity=".55" ' +
+    out.push('<text x="'+sx(i).toFixed(1)+'" y="'+(g.y1+15)+'" fill="currentColor" opacity=".8" ' +
              'font-size="10" text-anchor="'+(i===0?'start':i===g.n-1?'end':'middle')+'">'+t+'</text>');
   });
-  out.push('<text x="0" y="'+(g.y1+33)+'" fill="currentColor" opacity=".55" font-size="10">' +
+  out.push('<text x="0" y="'+(g.y1+33)+'" fill="currentColor" opacity=".8" font-size="10">' +
            (narrow ? '36 steps &times; 5 min &middot; 6 stations &middot; y = peak score'
-                   : '36 steps &times; 5 min, 6 stations, replayed sequentially &mdash; ' +
+                   : '36 steps &times; 5 min, 6 stations, replayed sequentially · ' +
                      'y = highest anomaly score that step') + '</text>');
   out.push('<g id="cursor"></g>');
   svg.innerHTML = out.join('');
@@ -1357,7 +1673,7 @@ function drawReplayStep(i){
   $('cap').innerHTML =
     when + ' &middot; ' + tag + '<br>' +
     'peak: <b>' + esc(worst.name) + '</b> (' + esc(worst.route) + ') score <b style="color:' +
-      scoreColor(worst.score) + '">' + worst.score.toFixed(2) + '</b>' +
+      scoreTextColor(worst.score) + '">' + worst.score.toFixed(2) + '</b>' +
     ' &middot; headway ' + mmss(worst.headway_sec) + ' vs predicted ' + mmss(worst.predicted_sec) +
     (worst.reasons && worst.reasons.length ? '<br>reasons: ' + esc(worst.reasons.join(', ')) : '');
 }
@@ -1376,7 +1692,7 @@ function renderReplayRail(st){
       Math.abs(inc.detection_delay_min) + ' min ' +
       (inc.detection_delay_min <= 0 ? 'before' : 'after') + '</b> the labelled window opened'
     : '<b style="color:var(--fg)">' + esc(st.ts.slice(11,16)) + ' UTC</b><br>' +
-      'No labelled incident at this step &mdash; this is what the six stations look like ' +
+      'No labelled incident at this step · this is what the six stations look like ' +
       'under normal service.';
   var html =
     '<p class="note" style="margin-bottom:8px">' + head + '</p>' +
@@ -1385,7 +1701,7 @@ function renderReplayRail(st){
       return '<li style="display:grid;grid-template-columns:1fr auto;gap:1px 10px;' +
              'padding:6px 2px;border-top:1px solid var(--line)">' +
              '<span class="st">' + bullet(s.route, true) + ' ' + esc(s.name) + '</span>' +
-             '<span class="sc" style="color:' + scoreColor(s.score) + '">' + s.score.toFixed(2) + '</span>' +
+             '<span class="sc" style="color:' + scoreTextColor(s.score) + '">' + s.score.toFixed(2) + '</span>' +
              '<span class="sub" style="grid-column:1/-1">headway ' + mmss(s.headway_sec) +
                ' &middot; predicted ' + mmss(s.predicted_sec) +
                (s.label ? ' &middot; <span style="color:var(--bad)">labelled incident</span>' : '') +
@@ -1398,7 +1714,7 @@ var replayBounds = null;
 function enterReplay(){
   if (mode === 'replay') return;
   mode = 'replay';
-  $('stationDetail').hidden=true;modeLabel();
+  closeStation(false); $('stopExplorer').hidden=true; modeLabel();
   map.removeLayer(liveLayer);
   replayLayer.addTo(map);
   /* The replay owns the map for six stations; leaving 475 live-mode dots under it
@@ -1407,7 +1723,7 @@ function enterReplay(){
     d.m.setStyle({opacity:.18, fillOpacity:.18});
     d.m.options.interactive = false;
   });
-  $('backlive').hidden = false;
+  $('backlive').hidden = $('backliveReplay').hidden = false;
   $('railtitle').textContent = 'Incident replay (offline artifact)';
   $('railnote').hidden = true;
   $('anoms').hidden = true;
@@ -1419,11 +1735,16 @@ function enterReplay(){
 }
 function backToLive(){
   mode = 'live';
+  $('stopExplorer').hidden=false;
   stopReplay();
   map.removeLayer(replayLayer);
   liveLayer.addTo(map);
-  $('backlive').hidden = true;
-  $('railtitle').textContent = 'Highest scores in window';
+  $('backlive').hidden = $('backliveReplay').hidden = true;
+  cursor = -1;
+  $('timeline').value = 0;
+  $('timeline').removeAttribute('aria-valuetext');
+  $('replayTime').textContent = RP.steps[0].ts.slice(0,10) + ' · recorded timeline';
+  $('railtitle').textContent = 'Highest scores';
   $('replayrail').hidden = true;
   $('railnote').hidden = false;
   $('anoms').hidden = false;
@@ -1437,7 +1758,7 @@ function backToLive(){
 function stopReplay(){
   if (playTimer){ clearInterval(playTimer); playTimer = null; }
   $('play').innerHTML = '&#9654;&nbsp; Play incident';
-  $('play').disabled = false;
+  $('play').disabled = !RP || !RP.incidents.length;
 }
 
 function playIncident(){
@@ -1445,7 +1766,7 @@ function playIncident(){
   if (playTimer){ stopReplay(); return; }
   enterReplay();
   var inc = RP.incidents[incIdx];
-  /* three quiet steps of run-up so the rise is visible — but never step into a
+  /* three quiet steps of run-up so the rise is visible · but never step into a
      neighbouring incident's window, which would mislabel what is on screen. */
   var from = Math.max(0, inc.first_step - 3);
   while (from < inc.first_step && RP.steps[from].incident_id &&
@@ -1469,6 +1790,7 @@ function playIncident(){
 $('timeline').oninput=function(){if(!RP)return;enterReplay();stopReplay();drawReplayStep(Number(this.value));};
 $('play').onclick = playIncident;
 $('backlive').onclick = backToLive;
+$('backliveReplay').onclick = function(){ backToLive(); $('stationSearch').focus({preventScroll:true}); $('workspace').scrollIntoView({behavior:REDUCED?'auto':'smooth'}); };
 $('inc').onchange = function(){
   incIdx = Number(this.value) || 0;
   if (mode === 'replay'){ stopReplay(); playIncident(); }
@@ -1531,13 +1853,13 @@ function renderEval(RP){
   });
 
   $('evalnote').innerHTML =
-    'Dataset: <code>' + esc(RP.dataset_path) + '</code> &mdash; <b>' + ds.rows + ' rows</b>, ' +
+    'Dataset: <code>' + esc(RP.dataset_path) + '</code> · <b>' + ds.rows + ' rows</b>, ' +
     ds.positive_rows + ' labelled positive, ' + ds.routes + ' routes, ' + ds.stops + ' stations, ' +
     ds.incidents + ' incidents. Alert threshold 0.60. Green marks the best recall@20, amber the ' +
-    'worst false-alarm rate &mdash; both are the online model, which is the whole trade-off. ' +
+    'worst false-alarm rate · both are the online model, which is the whole trade-off. ' +
     (biggestTie > 1
       ? 'Ranking metrics are tie-aware (averaged across equal-score blocks); the baselines produce ' +
-        'large ties &mdash; up to ' + biggestTie + ' rows on one score &mdash; so ignoring that ' +
+        'large ties · up to ' + biggestTie + ' rows on one score · so ignoring that ' +
         'would flatter them. '
       : '') +
     'A sample this small cannot separate models with confidence: it is a sanity evaluation, not a ' +
@@ -1557,11 +1879,11 @@ function renderHeadline(RP){
   $('headline').innerHTML =
     '<b>Measured on the constructed replay fixture</b> <span class="n">(' + ds.rows + ' rows, ' +
       ds.positive_rows + ' labelled, ' + ds.incidents + ' incidents, ' + ds.stops +
-      ' stations &mdash; small by design)</span>: recall@20 <b>' +
+      ' stations)</span>: recall@20 <b>' +
       on.recall_at_k['r@20'].toFixed(2) + '</b> vs <b>' + bestBaseR20.toFixed(3) +
       '</b> for the best of three baselines, <b>' + on.detected_incidents + '/' +
       on.total_incidents + '</b> incidents caught, <b>' +
-      on.average_lead_time_min.toFixed(1) + '&nbsp;min</b> average lead time &mdash; ' +
+      on.average_lead_time_min.toFixed(1) + '&nbsp;min</b> average lead time, ' +
     '<span class="caveat">' +
       (on.false_alarm_rate === worstFar ? 'at the highest false-alarm rate of the four' : 'false-alarm rate') +
       ' (' + on.false_alarm_rate.toFixed(3) + ' vs ' +
@@ -1578,7 +1900,7 @@ fetch('data/replay.json')
     d.incidents.forEach(function(inc, i){
       var o = document.createElement('option');
       o.value = i;
-      /* short label from the incident slug — the full sentence would make the
+      /* short label from the incident slug · the full sentence would make the
          <select> wider than a phone; it is shown in full in the rail instead */
       var short = inc.id.replace(/-/g, ' ');
       o.textContent = (i+1) + '. ' + short.charAt(0).toUpperCase() + short.slice(1) +

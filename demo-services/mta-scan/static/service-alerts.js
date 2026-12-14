@@ -18,11 +18,13 @@
       typeof v.generated_ts === 'number' && now >= v.generated_ts && now - v.generated_ts <= 180 &&
       typeof v.source_ts === 'number' && now - v.source_ts >= -30 && now - v.source_ts <= 600 &&
       typeof v.valid_until_ts === 'number' && now < v.valid_until_ts && v.valid_until_ts <= v.generated_ts + 600;
-    set('serviceAlertsStatus', fresh ? 'Official MTA feed available' : 'Official alert context unavailable');
+    route.disabled = !fresh;
+    var delayed = v && v.status === 'stale' && typeof v.source_ts === 'number' && now - v.source_ts > 600;
+    set('serviceAlertsStatus', fresh ? 'Official MTA feed available' : delayed ? 'Waiting for a fresh MTA alert feed' : 'Official alert context unavailable');
     set('serviceAlertsUpdated', v ? 'Source timestamp: ' + date(v.source_ts) + ' · Received: ' + date(v.generated_ts) : 'Waiting for the independent collector');
     var a = v && v.archive;
     set('serviceAlertsArchive', a ? 'Archive: ' + a.retained_polls + ' receipts · ' + a.retained_revisions + ' revisions · first retained receipt ' + date(a.first_receipt_ts) : 'No archive status available.');
-    if (!fresh) { set('serviceAlertsCount', 'Stale or missing messages are withheld. Live observations and forecasts remain separate.'); return; }
+    if (!fresh) { set('serviceAlertsCount', delayed ? 'The MTA alert feed is more than 10 minutes old. Older messages are withheld until the source updates.' : 'Stale or missing messages are withheld. Live observations and forecasts remain separate.'); return; }
     var items = (Array.isArray(v.alerts) ? v.alerts : []).filter(function (x) {
       var p = x.active_period || {};
       return (p.start == null || p.start <= now) && (p.end == null || now < p.end);

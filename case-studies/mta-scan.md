@@ -1,6 +1,10 @@
-# MTA-Scan — streaming data, model evaluation and service context
+# MTA-Scan | NYC subway monitor
 
 [Live workspace](https://stelioszach.com/demos/mta-scan/) · [Deployed API and interface](../demo-services/mta-scan) · [Collection and evaluation workers](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection)
+
+## Try a real observation
+
+Choose **Explore a stop** to inspect a ranked observation against its station baseline. Follow its line to the current gap forecasts. In [Results](https://stelioszach.com/demos/mta-scan/#results), switch between 15 and 30 minutes, select a line or holdout, then compare the historical ranking against official notices. The recorded comparisons remain available when a feed is delayed.
 
 ## Problem and delivery
 
@@ -22,7 +26,13 @@ I built the GTFS-Realtime ingestion workers, FastAPI service, native Mapbox work
 | Enforce freshness and expiry in the worker, API and browser | A fresh status wrapper cannot revive a model evaluation older than six hours. |
 | Archive official service messages independently | Official alerts provide context and prospective weak-label material without being confused with anomaly scores or invented ground truth. |
 
-## Measured evidence
+## Model comparisons
+
+Across four historical tests, averaging the current estimated gap with the previous day's equivalent gave 153.08 seconds mean absolute error at 30 minutes, compared with 169.47 for the deployed method. At 15 minutes the errors were 145.46 and 155.50 seconds. The blend improved the pooled results but lost on some lines and one 15-minute test period. A separate ledger records both forecasts before the target arrives. [Six methods and matched samples](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/gap-comparison)
+
+A separate ranking model picked three lines every half hour. In 31 eligible test intervals, 18 of 93 picks matched a new service notice, compared with 15 for the historical-rate reference. The remaining 70 half hours lacked sufficient alert coverage. The first receipt of a notice cannot establish when a disruption began. [Frozen study protocol](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/blob/main/docs/NOTICE_STUDY.md)
+
+## Earlier evidence
 
 The [November 7 coverage audit](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/blob/main/docs/COLLECTION_COVERAGE.md) verified 44/44 daily exports against their hashes and row counts. The rolling evaluation covered 28 days, 8,060 five-minute windows and 45 stable route/direction groups, with 99.44% complete/fresh windows at that snapshot.
 
