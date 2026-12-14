@@ -9,7 +9,7 @@
     </title>
     <meta
       name="description"
-      content="Machine Learning Engineer in Applied AI and ML Systems. End-to-end platform engineering, multilingual LLM applications, agent evaluation and GPU inference performance. Based in the New York City area."
+      content="Machine Learning Engineer in Applied AI and ML Systems. End-to-end platform engineering, multilingual LLM applications, agent evaluation and speculative decoding. Based in the New York City area."
     />
     <link rel="canonical" href="https://stelioszach.com/" />
     <meta property="og:type" content="website" />
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="Production platform ownership, LLM agent evaluation and GPU inference benchmarking. See the systems, measurements and engineering decisions."
+      content="Production platform ownership, LLM agent evaluation and language model inference. See the systems, measurements and engineering decisions."
     />
     <meta property="og:url" content="https://stelioszach.com/" />
     <meta
@@ -85,8 +85,7 @@
               <p>
                 I led architecture and delivery of AsklepiosMed, a production
                 platform for member services and administration. My work spans
-                multilingual LLM applications, RL-based agents and GPU inference,
-                including a controlled study of 16,384 requests across two GPU types.
+                multilingual LLM applications, RL-based agents and speculative decoding.
               </p>
               <p class="quiet">New York City area · Open to Applied AI &amp; ML Systems roles</p>
               <div class="hero-actions">
@@ -127,7 +126,7 @@
         <nav class="evidence-strip" aria-label="Evidence at a glance">
           <a href="#asklepios"><span>Production engineering</span><strong>AsklepiosMed</strong><small>Architecture · deployment · operations</small></a>
           <a href="#forgerl"><span>AI agents &amp; reinforcement learning</span><strong>162 evaluation episodes</strong><small>Learned routing · isolated execution · six policies</small></a>
-          <a href="#inference-systems"><span>GPU inference research</span><strong>288 timed generations</strong><small>Speculative decoding · A100 · paired tests</small></a>
+          <a href="#inference-systems"><span>Speculative decoding</span><strong>288 timed generations</strong><small>Latency and token agreement</small></a>
           <a href="#mta-scan"><span>Live data pipelines</span><strong>44 verified daily exports</strong><small>28-day evaluation · monitored feed freshness</small></a>
         </nav>
         <span id="experience" class="anchor-alias" aria-hidden="true"></span>
@@ -345,10 +344,10 @@
             <a href="#mta-scan">MTA-Scan <span aria-hidden="true">↓</span></a>
           </div>
           <div class="case-body">
-            <h3>Speculative Decoding on One A100</h3>
+            <h3>Speculative Decoding in Practice</h3>
             <p class="case-lead">I timed 288 generations. EAGLE-3 nearly halved latency, while an external draft model slowed generation. Both changed some outputs.</p>
             <div class="case-links decoding-links">
-              <a class="text-link" href="/documents/speculative-decoding-a100-v2.pdf">Read the preprint <span class="file-label">PDF · 8 pages</span> <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/documents/speculative-decoding-in-practice.pdf">Read the preprint <span class="file-label">PDF · 8 pages</span> <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/stelioszach03/speculative-decoding-benchmarks">Code &amp; reproduction <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="decode-study" aria-labelledby="decode-heading">
@@ -386,7 +385,7 @@
             </div>
             <h4 class="cache-heading">A separate experiment on prefix caching</h4>
             <p class="cache-lead">At 32 concurrent requests, shared prefixes yielded 1.23–1.47× the uncached throughput. Distinct document IDs stayed near 1×.</p>
-            <p>I measured 16,384 streaming requests with two GPUs and two Qwen2.5 model sizes in vLLM 0.10.2. Change the number of concurrent requests to see when caching helped.</p>
+            <p>I measured 16,384 streaming requests across two Qwen2.5 model sizes in vLLM 0.10.2. Change the number of concurrent requests to see when caching helped.</p>
             <div class="gpu-concurrency" role="radiogroup" aria-labelledby="gpu-load-label" hidden>
               <span id="gpu-load-label">Concurrent requests</span>
               <div class="gpu-choices">
@@ -399,7 +398,7 @@
             <table class="case-measurements">
               <caption>Cached-to-uncached throughput ratio over four runs</caption>
               <thead>
-                <tr><th scope="col">GPU and model</th><th scope="col">Shared prefix</th><th scope="col">Distinct ID</th></tr>
+                <tr><th scope="col">Test setup</th><th scope="col">Shared prefix</th><th scope="col">Distinct ID</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">RTX 4090 · 1.5B</th><td>1.29×</td><td>1.00×</td></tr>
@@ -420,16 +419,16 @@
                   <figcaption>The bars show four-run means. The whiskers show the full range. September 25, 2026.</figcaption>
                 </figure>
                 <div><h4>Experiment design</h4><p>A separate 1,536-request pilot on the RTX 4090 preceded the
-                  two-GPU study. I counterbalanced the order of the runs and recorded latency,
+                  prefix caching study. I counterbalanced the order of the runs and recorded latency,
                   device telemetry and output hashes alongside throughput. Each ratio is the mean of
                   four paired cache-on and cache-off measurements of completion tokens per second.
                   <a href="https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/cells.csv">Inspect the measurements (CSV)</a>.</p></div>
-                <div><h4>Scope of the comparison</h4><p>I used one machine per GPU class and synthetic contexts from 64 to 896 words. Every response contained 128 tokens. At 32 concurrent requests, 88.52% of queried prefix tokens hit the cache for shared prompts versus 2.91% for longer prompts with distinct document IDs. The stage timing includes client startup, drain and log writes. <a href="https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/audit/AUDIT.md">Review the archive audit</a>.</p></div>
+                <div><h4>Scope of the comparison</h4><p>I tested each hardware type on one machine with synthetic contexts from 64 to 896 words. Every response contained 128 tokens. At 32 concurrent requests, 88.52% of queried prefix tokens hit the cache for shared prompts versus 2.91% for longer prompts with distinct document IDs. The stage timing includes client startup, drain and log writes. <a href="https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/audit/AUDIT.md">Review the archive audit</a>.</p></div>
               </div>
             </details>
             <div class="case-links">
               <a class="text-link" href="https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/RESULTS.md"
-                >Read the two-GPU study <span aria-hidden="true">↗</span></a>
+                >Read the prefix caching study <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/controlled-pilot-v1/RESULTS.md"
                 >Read the original pilot <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/stelioszach03/speculative-decoding-benchmarks"
