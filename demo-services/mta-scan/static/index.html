@@ -282,7 +282,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </style>
 <link rel="stylesheet" href="workspace.css?v=6">
 <link rel="stylesheet" href="results.css?v=1">
-<link rel="stylesheet" href="history.css?v=2">
+<link rel="stylesheet" href="history.css?v=3">
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to subway workspace</a>
@@ -495,6 +495,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
             <summary>Experimental 30-minute forecast</summary>
             <p id="platformForecast"></p>
             <p id="platformBand"></p>
+            <p id="platformMethod"></p>
             <p id="platformRisk"></p>
             <p id="platformExtent"></p>
             <p id="platformRiskNote"></p>
@@ -506,6 +507,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
               <div id="platformEvalRows"></div>
               <p>Only pairs with a later feed reading enter the comparison. The reference simply repeats the last gap.</p>
             </details>
+            <button type="button" class="history-text" id="platformNetwork" hidden>Compare this line’s forecasts ↓</button>
             <button id="platformHistory" class="history-text" type="button">Explore recorded observations →</button>
           </details>
           <div class="guide-actions">
@@ -558,6 +560,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
       <div class="e-switch experiment-switch" role="group" aria-label="Experiment">
         <button type="button" aria-pressed="true" id="gapExperiment">Arrival gaps</button>
         <button type="button" aria-pressed="false" id="graphExperiment">Station models</button>
+        <button type="button" aria-pressed="false" id="networkExperiment">19 more lines</button>
+        <button type="button" aria-pressed="false" id="stopsExperiment">Stop reports</button>
         <button type="button" aria-pressed="false" id="issuedExperiment">Recorded forecasts</button>
         <button type="button" aria-pressed="false" id="noticeExperiment">Service notices</button>
       </div>
@@ -599,7 +603,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
       </div>
     </section>
     <section id="graphResults" aria-label="Historical station graph comparison" hidden>
-      <p class="e-question">How well do station models forecast the gaps that the feed will report later?</p>
+      <p class="e-question">How well do station models forecast later gap estimates on lines 1, 4, 7 and L?</p>
       <div class="e-filter">
         <div class="e-switch" role="group" aria-label="Station model horizon">
           <button type="button" id="graph15" aria-pressed="false">15 min</button>
@@ -640,6 +644,71 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
         <a id="graphDownload" hidden download>Download results ↓ CSV</a>
         <a href="data/history-results.json" download>Model comparison ↓ JSON</a>
       </div>
+    </section>
+    <section id="networkResults" aria-label="Nineteen additional lines" hidden>
+      <p class="e-question">How well does a time-of-day forecast work on 19 more lines?</p>
+      <p class="history-caption" id="networkStatus" role="status"></p>
+      <button type="button" class="ghost" id="networkRetry" hidden>Retry</button>
+      <div id="networkValues" hidden>
+        <div class="e-filter">
+          <div class="e-switch" role="group" aria-label="Additional lines forecast horizon">
+            <button type="button" id="network15" aria-pressed="true">15 min</button>
+            <button type="button" id="network30" aria-pressed="false">30 min</button>
+          </div>
+          <label>Route <select id="networkLine"></select></label>
+        </div>
+        <div class="e-columns">
+          <div>
+            <h3>Mean absolute error <span>Lower is better</span></h3>
+            <ol class="e-plot" id="networkPlot" aria-label="Forecast errors in seconds"></ol>
+            <p id="networkCount" class="e-note"></p>
+            <p id="networkRange" class="e-note"></p>
+          </div>
+          <div class="e-compare">
+            <h3>Selected method vs. historical median</h3>
+            <p id="networkDelta" class="e-delta" role="status"></p>
+            <p id="networkChoice" class="e-body"></p>
+            <p id="networkPersistence" class="e-note"></p>
+          </div>
+        </div>
+      </div>
+      <details class="e-more">
+        <summary>How each line’s method was chosen</summary>
+        <p>The historical median uses each platform’s typical gap at the target half hour in New York, separately for weekdays and weekends. Missing slots use the platform’s training median. A blend gives the median 75% of the weight and the current gap 25%.</p>
+        <p>We used 42 days for training, seven for selecting the lowest-error method on each line and horizon, seven for calibrating ranges and 14 for testing. All methods use the same available pairs. The target is a later gap between MTA arrival estimates. This separate study does not use the four-line graph model or measure passenger waits.</p>
+      </details>
+      <div class="e-downloads">
+        <a href="data/network-results.json" download>All 19 lines ↓ JSON</a>
+        <button type="button" class="history-text" id="networkToGraph">Compare the four graph lines →</button>
+      </div>
+    </section>
+    <section id="stopsResults" aria-label="Vehicle stop reports" hidden>
+      <p class="e-question">How close was the estimated gap between two trains to the gap between their stop reports?</p>
+      <p class="history-caption" id="stopsStatus" role="status"></p>
+      <button type="button" class="ghost" id="stopsRetry" hidden>Retry</button>
+      <div id="stopsValues" hidden>
+        <div class="e-filter"><label>Route <select id="stopsLine"></select></label></div>
+        <div class="e-columns">
+          <div>
+            <h3>Gap error <span>Matched pairs only</span></h3>
+            <ol id="stopsPlot" class="e-plot" aria-label="Absolute differences in seconds"></ol>
+            <p class="e-body" id="stopsBias"></p>
+          </div>
+          <div class="e-compare">
+            <h3>Trip pairs matched</h3>
+            <p id="stopsMatch" class="e-delta" role="status"></p>
+            <p id="stopsCount" class="e-body"></p>
+            <p id="stopsExcluded" class="e-note"></p>
+          </div>
+        </div>
+      </div>
+      <p class="e-body">This tests MTA arrival estimates directly. A vehicle’s first <code>STOPPED_AT</code> timestamp can lag its arrival. It cannot establish the exact arrival time or passenger wait.</p>
+      <details class="e-more">
+        <summary>How the same two trips were matched</summary>
+        <p>For each platform we took the first eligible estimate of the gap between the next two trips, then compared it with the difference between the first GTFS Realtime stop timestamps for those two trips. Both reports had to follow the forecast in the same order within one hour. We matched the exact trips, route, platform, service date and start time.</p>
+        <p>Missing or out-of-order reports can bias this subset. Unlike the model studies, the time until each train arrives varies and there is no fixed 15 or 30 minute horizon.</p>
+      </details>
+      <div class="e-downloads"><a href="data/stop-reports.json" download>Stop report results ↓ JSON</a></div>
     </section>
     <section id="issuedResults" aria-label="Forecasts recorded before the target time" hidden>
       <p class="e-question">Compare the forecasts saved before their target times with the later MTA estimates.</p>
@@ -794,15 +863,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </nav>
 </main>
 
-<script defer src="graph-study.js?v=3"></script>
-<script defer src="results.js?v=3"></script>
+<script defer src="graph-study.js?v=4"></script>
+<script defer src="results.js?v=4"></script>
 <script src="temporal-view.js?v=3"></script>
 <script src="service-alerts.js?v=2"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/mapbox-gl-csp.js?v=3.30.0"></script>
 <script src="map-provider.js?v=3"></script>
 <script src="map-renderer.js?v=1"></script>
-<script src="history.js?v=2"></script>
+<script src="history.js?v=3"></script>
 <script>
 (async function(){
 "use strict";

@@ -4,17 +4,25 @@ Inspectable runtime adapters for the four [live portfolio demos](https://stelios
 
 | Service | What runs | Source project |
 | --- | --- | --- |
-| `smt-verify` | A bounded Z3 verifier for structured constraints and candidate answers. No paid language-model generation. | [LLM + SMT](https://github.com/stelioszach03/llm-smt-verifiable-reasoning) |
-| `deid` | English entity detection with spaCy and regex rules, followed by explicit transformation policies. Detection can miss identifiers. | [De-identification studio](https://github.com/stelioszach03/deid-privacy-studio) |
-| `fraud-graph` | Transaction graph features, heuristic scoring and a small CPU PyTorch model. The stream and training labels are synthetic. | [Public deployed implementation](fraud-graph/) |
+| `smt-verify` | A bounded Z3 verifier with controlled English rules, repair comparisons and six recorded pilot traces. | [LLM + SMT](https://github.com/stelioszach03/llm-smt-verifiable-reasoning) |
+| `deid` | A single detection pass with a fitted sequence tagger, spaCy and structured identifier rules. Includes a synthetic correction challenge. Detection can miss identifiers. | [De-identification studio](https://github.com/stelioszach03/deid-privacy-studio) |
+| `fraud-graph` | Transaction graph features, heuristic scoring and a small CPU PyTorch model. Each run uses an independent snapshot. A separate [Bitcoin benchmark](fraud-graph/research/) compares five methods. | [Public deployed implementation](fraud-graph/) |
 | `mta-scan` | Live gap scoring, station forecasts, a six-day historical map and a separate constructed scenario replay. | [NYC subway anomaly detection](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) |
 
-Use fabricated examples only. The text demo does not guarantee anonymization. Fraud scores are not fraud probabilities, and successive graph runs change their shared synthetic history. The constructed subway scenario is a small sanity check. The historical map and station benchmark use separate archived estimates.
+Use fabricated examples only. The text demo does not guarantee anonymization. Fraud scores have no probability interpretation. Each synthetic payment starts from the same graph, including when another visitor opens the site. The constructed subway scenario is a small sanity check. The historical map and station benchmark use separate archived estimates.
+
+## New evidence and reproducible checks
+
+- [Matched repairs](https://stelioszach.com/demos/forgerl/#verification-study) show how public checks can miss held-out failures. This separate application lives in [ForgeRL](https://github.com/stelioszach03/forgerl).
+- [Template-separated redaction study](https://github.com/stelioszach03/deid-privacy-studio/tree/main/artifacts/template-comparison-v2) and [offline PDF review](https://github.com/stelioszach03/deid-privacy-studio/blob/main/docs/PDF_REVIEW.md). The public interface accepts synthetic text. Local PDF review checks extracted text and leaves the original file untouched.
+- [Constraint study and independent candidate replay](smt-verify/README.md) include the exact limits of the controlled input grammar.
+- [Graph comparison](fraud-graph/research/) covers later Elliptic snapshots. It is separate from the isolated EdgeMLP simulator. Its real-data input archive is not redistributed.
+- [Additional subway lines and matched stop reports](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/tree/main/artifacts/network-study) use their own denominators. Support is conditional on the latest feed data. The original four-line benchmark remains independently reproducible.
 
 ## Workspace controls
 
 - The constraint workspace keeps structured inputs and actual solver responses inspectable; recorded outcomes are not generated benchmark claims.
-- The transaction workspace separates current graph-derived features, scoring explanations and selected in-memory run snapshots. Sequential scoring changes synthetic history, so comparing two runs is not a controlled counterfactual.
+- The transaction workspace computes event-time features, a bounded neighborhood and a 60-second repeat on a per-request copy of the same synthetic history. The server discards each copy. The browser can compare six recent runs.
 - The de-identification workspace exposes detections, transformation policies and review filters. Edits invalidate stale results; the output still requires human review.
 - The subway workspace separates live observations, window statistics and frozen replay. Search/score/route filters narrow map observations, while window-wide totals stay labelled. An explicit export preserves the successful snapshot's window; it does not export tile credentials. Mobile map panning can be enabled and locked again to return control to page scrolling.
 
@@ -38,7 +46,7 @@ Reverse-proxy routing matters: when serving a demo beneath `/demos/<name>/`, its
 Additional setup:
 
 - **De-identification:** install the matching English spaCy model after the requirements: `.venv/bin/python -m spacy download en_core_web_sm`. The recorded runtime used model 3.8.0 with spaCy 3.8.7. Startup fails if the model is unavailable.
-- **Fraud graph:** on Linux, install the CPU PyTorch wheel before the remaining requirements: `.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1`. Then install `requirements.txt`. The included 8,806-byte checkpoint is trained on synthetic rule-generated labels; it is not an external fraud benchmark. `train_model.py` is included for inspection; no training is run by the tests or CI. Load only trusted model files.
+- **Fraud graph:** on Linux, install the CPU PyTorch wheel before the remaining requirements: `.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1`. Then install `requirements.txt`. The included 9,209-byte checkpoint is trained on synthetic rule-generated labels; it is not an external fraud benchmark. `train_model.py` is included for inspection; no training is run by the tests or CI. Load only trusted model files.
 - **Subway monitor:** to inspect the UI/replay without collecting external feeds, start with `MTA_COLLECTOR_ENABLED=0 .venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8000`. The live view will correctly remain unavailable. Normal collector startup uses public MTA feeds. Runtime SQLite/model state defaults to a local `var/` directory, which is not source-controlled. Basemap providers may receive browser tile requests; map/data attribution is retained.
 
 ### MTA platform forecasts and past-only scoring (adapter 2.2.1)

@@ -42,6 +42,8 @@ def build_edge_features(
     *,
     amount_z_warmup_events: int = 6,
 ) -> tuple[np.ndarray, dict[str, float]]:
+    if store.events and event.timestamp_utc < store.events[-1]["timestamp_utc"]:
+        raise ValueError("Cannot score a payment against future history")
     sender_mean, sender_std = store.sender_amount_stats(event.sender_id)
     sender_seen = store.sender_event_count(event.sender_id)
     warmup_n = max(1, int(amount_z_warmup_events))
@@ -60,8 +62,8 @@ def build_edge_features(
     sender_out = float(store.out_degree(event.sender_id))
     receiver_in = float(store.in_degree(event.receiver_id))
 
-    sender_vel = float(store.recent_count(event.sender_id, seconds=600, direction="sender"))
-    receiver_vel = float(store.recent_count(event.receiver_id, seconds=600, direction="receiver"))
+    sender_vel = float(store.recent_count(event.sender_id, seconds=600, direction="sender", at=event.timestamp_utc))
+    receiver_vel = float(store.recent_count(event.receiver_id, seconds=600, direction="receiver", at=event.timestamp_utc))
 
     is_new_pair = 0.0 if store.has_seen_pair(event.sender_id, event.receiver_id) else 1.0
     has_reverse = 1.0 if store.has_reverse_edge(event.sender_id, event.receiver_id) else 0.0
@@ -73,8 +75,8 @@ def build_edge_features(
 
     shared = float(store.shared_counterparties(event.sender_id, event.receiver_id))
 
-    sender_age = store.account_age_seconds(event.sender_id)
-    receiver_age = store.account_age_seconds(event.receiver_id)
+    sender_age = store.account_age_seconds(event.sender_id, at=event.timestamp_utc)
+    receiver_age = store.account_age_seconds(event.receiver_id, at=event.timestamp_utc)
     sender_new = 1.0 if 0.0 < sender_age < 3600.0 else 0.0
     receiver_new = 1.0 if 0.0 < receiver_age < 3600.0 else 0.0
 

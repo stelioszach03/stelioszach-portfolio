@@ -26,7 +26,8 @@ def main() -> None:
     from app.services.graph_store import GraphStore
     from app.services.simulator import generate_stream
     from ml.gnn import save_edge_model, train_edge_model
-    from ml.self_supervised import pretrain_dae
+    import torch
+    torch.set_num_threads(1)
 
     parser = argparse.ArgumentParser(description="Train edge fraud model on synthetic graph stream")
     parser.add_argument("--samples", type=int, default=15000)
@@ -50,18 +51,11 @@ def main() -> None:
 
     x = np.vstack(features).astype(np.float32)
     y = np.asarray(labels, dtype=np.float32)
-    rng = np.random.default_rng(int(args.seed))
-    order = rng.permutation(x.shape[0])
-    x = x[order]
-    y = y[order]
-
-    # Lightweight self-supervised pretraining step for representation stabilization.
-    _, dae_loss = pretrain_dae(x, epochs=3, batch_size=768)
-
-    n = x.shape[0]
-    split = int(n * 0.85)
-    x_train, y_train = x[:split], y[:split]
-    x_val, y_val = x[split:], y[split:]
+    # The validation and holdout periods must follow the corresponding training events.
+    # The separate denoiser did not feed the classifier and is no longer fitted.
+    train, val = int(len(y) * 0.70), int(len(y) * 0.85)
+    x_train, y_train = x[:train], y[:train]
+    x_val, y_val = x[train:val], y[train:val]
 
     model, metrics = train_edge_model(
         x_train=x_train,
@@ -70,6 +64,7 @@ def main() -> None:
         y_val=y_val,
         epochs=max(1, int(args.epochs)),
         batch_size=768,
+        seed=args.seed,
     )
 
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
@@ -77,7 +72,13 @@ def main() -> None:
 
     print("[train] model saved:", args.output)
     print("[train] features:", len(FEATURE_ORDER))
-    print("[train] dae_loss:", round(float(dae_loss), 6))
+    model.eval()
+    with torch.inference_mode():
+        predicted = (model(torch.from_numpy(x[val:])) >= 0).numpy()
+    actual = y[val:].astype(bool)
+    print("[test] synthetic rule agreement only", len(actual), float((predicted == actual).mean()))
+    print("[test] TP FP FN TN", *(int(mask.sum()) for mask in
+          (actual & predicted, ~actual & predicted, actual & ~predicted, ~actual & ~predicted)))
     print("[train] metrics:", metrics)
     print("[train] pos_ratio_train:", round(float(y_train.mean()), 6))
     print("[train] pos_ratio_val:", round(float(y_val.mean()), 6))

@@ -68,7 +68,7 @@ test('Fraud: displays actual feature values and state-aware comparisons without 
  const data=fixture('fraud-graph');const ui=await setup('fraud-graph',{post:(_,n)=>clone(data.responses[Math.min(n-1,2)].response)});try{await run(ui);await run(ui);assert.match(ui.$('out').textContent,/not a controlled counterfactual/);assert.match(ui.$('out').textContent,/not comparable units or model importance/);assert.match(ui.$('out').textContent,/not a probability/);assert.equal(ui.$('out').querySelector('.bar'),null);assert.ok(ui.$('out').textContent.includes(data.responses[1].response.risk_score.toFixed(3)));input(ui,'sender_id','\"><img src=x onerror="globalThis.compromised=true">');await run(ui);assert.equal(ui.d.querySelector('main img'),null);assert.equal(ui.w.compromised,undefined);}finally{ui.close();}
 });
 test('Fraud: network failure is uncertain, never automatically retried or added to history',async()=>{
- const ui=await setup('fraud-graph',{post:()=>{throw new Error('Connection interrupted');}});try{await run(ui);await tick();assert.equal(ui.calls.length,1);assert.match(ui.$('status').textContent,/may already have recorded/);assert.equal(ui.$('copy').disabled,true);}finally{ui.close();}
+ const ui=await setup('fraud-graph',{post:()=>{throw new Error('Connection interrupted');}});try{await run(ui);await tick();assert.equal(ui.calls.length,1);assert.match(ui.$('status').textContent,/baseline is unchanged/);assert.equal(ui.$('copy').disabled,true);}finally{ui.close();}
 });
 for(const name of ['smt-verify','fraud-graph'])test(`${name}: leaving clears retained run data`,async()=>{const ui=await setup(name);try{await run(ui);ui.w.dispatchEvent(new ui.w.Event('pagehide'));assert.equal(ui.$('out').textContent,'');assert.equal(ui.$('copy').disabled,true);assert.equal(ui.$('history').disabled,true);}finally{ui.close();}});
 
@@ -98,3 +98,24 @@ test('Leaving during a suite prevents further requests and discards its late res
  const data=fixture('smt-verify');let finish;const ui=await setup('smt-verify',{post:()=>new Promise(r=>finish=r)});try{ui.$('suite-run').click();await until(()=>ui.calls.length===1);ui.w.dispatchEvent(new ui.w.Event('pagehide'));finish(clone(data.responses[0].response));await until(()=>!ui.$('suite-run').disabled);assert.equal(ui.calls.length,1);assert.equal(ui.$('out').textContent,'');assert.equal(ui.$('copy').disabled,true);assert.equal(ui.$('suite-rows').querySelectorAll('[data-state="matched"]').length,0);}finally{ui.close();}
 });
 for(const name of ['smt-verify','fraud-graph'])test(`${name}: workspace tabs support arrow-key navigation and a roving tab stop`,async()=>{const ui=await setup(name);try{ui.$('tab-input').focus();ui.$('tab-input').dispatchEvent(new ui.w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert.equal(ui.$('workspace').dataset.mobilePanel,'result');assert.equal(ui.$('tab-result').tabIndex,0);assert.equal(ui.$('tab-input').tabIndex,-1);ui.$('tab-result').dispatchEvent(new ui.w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert.equal(ui.$('workspace').dataset.mobilePanel,'input');}finally{ui.close();}});
+
+test('Elliptic aggregate rows agree with the downloadable benchmark and update per period',async()=>{
+ const result=JSON.parse(readFileSync(new URL('../fraud-graph/research/results.json',import.meta.url),'utf8'));
+ const ui=await setup('fraud-graph');
+ try {
+   assert.equal(ui.$('bench-best').textContent,result.selected);
+   assert.equal(ui.$('bench-plot').children.length,5);
+   const select=(id,x)=>{ui.$(id).value=x;ui.$(id).dispatchEvent(new ui.w.Event('change'))};
+   for(const period of ['', '35','42','44','45','49']) {
+     select('bench-period',period);
+     for(const metric of ['ap','auc','precision','recall']) {
+       select('bench-measure',metric);
+       if(period==='44' && metric==='recall')assert.match(ui.$('bench-reading').textContent,/tie for first/);
+       const expected=Object.values(result.methods).map(m=>period?m.by_step.find(v=>v.step===Number(period)):m.test)
+         .map(v=>v[metric]).sort((a,b)=>b-a).map(v=>v.toFixed(3));
+       assert.deepEqual([...ui.$('bench-plot').querySelectorAll('b')].map(e=>e.textContent),expected);
+     }
+   }
+   assert.equal(ui.calls.length,0);
+ } finally {ui.close()}
+});

@@ -1,6 +1,6 @@
 """deid — stateless PHI/PII de-identification over HTTP.
 
-Two detector layers run over the submitted text: spaCy `en_core_web_sm` for
+A local shape-based tagger and explicit form rules complement spaCy `en_core_web_sm` for
 PERSON / ORG / GPE / LOC / DATE, and a deterministic regex library for structured
 identifiers (SSN, MRN, credit card, IBAN, street, ZIP, ...). Overlaps are resolved
 by priority, then a per-label policy decides mask / hash / redact.
@@ -26,6 +26,7 @@ import os
 import secrets
 import sys
 from pathlib import Path
+from time import perf_counter_ns
 
 from async_worker import run_serialized
 
@@ -37,8 +38,8 @@ from pydantic import BaseModel, Field
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "vendor"))
 
-from app.deid.engine import POLICY_MAP, DeidEngine, _canonical_label  # noqa: E402
-from app.deid.policies import hash_value, mask_value, redact_value  # noqa: E402
+from app.deid.engine import POLICY_MAP, DeidEngine  # noqa: E402
+from app.deid.context_tagger import model as context_model  # noqa: E402
 from app.deid.recognizers import detect_entities  # noqa: E402
 
 MAX_TEXT_CHARS = int(os.getenv("DEID_MAX_TEXT_SIZE", "6000"))
@@ -122,6 +123,7 @@ def warm_up() -> None:
     Warming up also matters on its own: the first call costs ~148 ms against 6-7 ms
     once the model is resident.
     """
+    context_model()  # Refuse to start without the reviewed local weights.
     probe = "Warm-up sentence for Jane Doe in Toronto on 01/02/2020."
     found = {e.label for e in detect_entities(probe) if e.detector == "spacy"}
     if not {"PERSON", "GPE"} & found:
@@ -148,11 +150,10 @@ def examples() -> dict:
 
 def _analyse(text: str, mode: str) -> dict:
     engine = ENGINES[mode]
-    result = engine.deidentify(text)
-
-    # Return the already-applied replacement so a browser can review/remove a
-    # detected span without learning the ephemeral salt or reimplementing policy.
-    by_span = {(e.start, e.end): e for e in detect_entities(text)}
+    started = perf_counter_ns()
+    result = engine.deidentify(text, review=True)
+    # The engine supplies the exact replacement and detector during its one
+    # pass. Independently validate bounds and replay the transformation below.
     cursor = 0
     rebuilt = []
     for item in result["entities"]:
@@ -166,25 +167,20 @@ def _analyse(text: str, mode: str) -> dict:
         if not isinstance(item.get("label"), str):
             raise ValueError("Invalid review label metadata")
         value = text[start:end]
-        label = _canonical_label(item["label"])
-        action = item.get("action")
-        if action == "mask":
-            replacement = mask_value(value)
-        elif action == "redact":
-            replacement = redact_value(label)
-        elif action == "hash":
-            replacement = hash_value(value, engine.salt, label)
-        else:
+        if item.get("action") not in {"mask", "redact", "hash"}:
             raise ValueError("Unsupported review transformation")
-        source = by_span.get((start, end))
-        item["detector"] = source.detector if source else "unknown"
+        replacement = item.get("replacement", "")
+        if not isinstance(replacement, str):
+            raise ValueError("Invalid review replacement")
         item["surface"] = value
-        item["replacement"] = replacement
         rebuilt.extend((text[cursor:start], replacement))
         cursor = end
     rebuilt.append(text[cursor:])
-    if "".join(rebuilt) != result["result_text"]:
+    if "".join(rebuilt) != result["result_text"] or any(not e.get("replacement") for e in result["entities"]):
         raise ValueError("Review replacements do not match the transformed output")
+    result["engine_ms"] = result["time_ms"]
+    result["time_ms"] = round((perf_counter_ns() - started) / 1e6, 3)
+    result["detector_passes"] = 1
     return result
 
 

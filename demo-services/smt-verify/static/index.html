@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMT verifier · Stelios Zacharioudakis</title><meta name="description" content="A compact Z3 workspace with editable constraints, actual proof evidence and a sequential example-verification suite."><meta property="og:title" content="SMT verifier"><meta property="og:description" content="A compact Z3 workspace with editable constraints, actual proof evidence and a sequential example-verification suite."><meta property="og:url" content="https://stelioszach.com/demos/smt-verify/"><meta property="og:type" content="website"><meta name="theme-color" content="#0a192f"><link rel="icon" href="/favicon.ico?v=658c0aee6f5f" type="image/x-icon"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=17f05e49a500" sizes="180x180"><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMT verifier · Stelios Zacharioudakis</title><meta name="description" content="Try live Z3 checks, translate a small English grammar into integer constraints and compare recorded claims from a controlled LLM pilot."><meta property="og:title" content="SMT verifier"><meta property="og:description" content="Try live Z3 checks, translate a small English grammar into integer constraints and compare recorded claims from a controlled LLM pilot."><meta property="og:url" content="https://stelioszach.com/demos/smt-verify/"><meta property="og:type" content="website"><meta name="theme-color" content="#0a192f"><link rel="icon" href="/favicon.ico?v=658c0aee6f5f" type="image/x-icon"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=17f05e49a500" sizes="180x180"><style>
 :root{color-scheme:dark;--bg:#0a192f;--surface:#112240;--deep:#020c1b;--line:#233554;--title:#ccd6f6;--text:#a8b2d1;--accent:#64ffda;--white:#e6f1ff;--warn:#ffd08a;--bad:#ffaaaa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}a{color:var(--accent);text-underline-offset:4px}button,a,input,select,textarea,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent)}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a,button{touch-action:manipulation}.skip{position:absolute;left:18px;top:-60px;z-index:4;background:var(--deep);padding:10px}.skip:focus{top:10px}.topbar{border-bottom:1px solid var(--line);padding:20px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{text-decoration:none;display:flex;align-items:center;gap:14px;color:var(--title);font-weight:650}.monogram{display:block;width:36px;height:36px;object-fit:contain;flex-shrink:0}.toplinks{display:flex;gap:24px;font-size:13px}.toplinks a{text-decoration:none}.shell{max-width:1440px;margin:auto;padding:28px 32px 46px}.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.035em;line-height:1.18;color:var(--white);margin:0 0 10px}h2{color:var(--title);font-size:18px;margin:0}h3{color:var(--title);font-size:14px;margin:22px 0 8px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}.intro p{max-width:690px;margin:0}.mode{font:12px var(--mono);white-space:nowrap;color:var(--accent);padding-bottom:4px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.input-pane{padding:22px;background:var(--bg)}.output-pane{padding:22px;background:var(--surface);border-left:1px solid var(--line);min-width:0}.section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}.step{font:12px var(--mono);color:var(--accent)}label,.label{display:block;color:var(--title);font-size:13px;font-weight:550;margin-bottom:7px}.field{min-width:0;margin-bottom:16px}input,select,textarea{width:100%;min-width:0;color:var(--white);background:var(--deep);border:1px solid var(--line);border-radius:5px;padding:10px 12px;transition:border-color .15s}input:hover,select:hover,textarea:hover{border-color:#51688c}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;font:12px/1.65 var(--mono);tab-size:2}#problem{height:180px}#candidate{height:140px}.hint,.micro{font-size:12px;color:var(--text)}.hint{margin:8px 0 0}.blurb{font-size:13px;min-height:0;margin:10px 0 12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.assignment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:10px;margin:12px 0}.assignment-grid label{font:12px var(--mono)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.primary,.secondary,.text-button{border-radius:5px;padding:10px 15px;min-height:42px;font-size:13px;font-weight:600;transition:background .16s,color .16s,transform .16s}.primary{background:var(--accent);border:1px solid var(--accent);color:var(--deep)}.primary:hover:not(:disabled){background:#92ffe6;transform:translateY(-1px)}.secondary{background:transparent;border:1px solid var(--line);color:var(--title)}.secondary:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.text-button{color:var(--accent);border:0;background:none;padding:6px 0;min-height:36px}.subbar{display:flex;justify-content:space-between;gap:12px;align-items:center}.subbar .text-button{font-size:12px}.rule{border:0;border-top:1px solid var(--line);margin:22px 0}.scope{font-size:12px;padding-left:13px;border-left:2px solid var(--line);margin:22px 0 0}.error{color:var(--bad);border-left:2px solid var(--bad);padding:9px 12px;margin:18px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.error:empty{display:none}.status-line{font:12px var(--mono);color:var(--text);margin:0 0 18px}.status-line[data-tone="busy"]{color:var(--accent)}.empty-state{min-height:305px;display:flex;flex-direction:column;justify-content:center;align-items:start;max-width:350px}.empty-symbol{font:32px var(--mono);color:var(--accent);margin-bottom:20px}.empty-state h3{font-size:23px;margin:0 0 10px}.empty-state p{font-size:14px;margin:0}.result{animation:arrive .22s ease-out}.result-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.outcome{color:var(--accent);font-size:26px;font-weight:650;line-height:1.3;margin:5px 0 0}.outcome[data-tone="bad"]{color:var(--bad)}.outcome[data-tone="warn"]{color:var(--warn)}.run-label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}.explanation{font-size:14px;margin:14px 0 0}.metrics{display:flex;gap:22px;flex-wrap:wrap;border-block:1px solid var(--line);padding:16px 0;margin:20px 0}.metric span{display:block;font-size:11px}.metric b{display:block;color:var(--title);font:500 20px var(--mono);margin-top:3px}.table-wrap{overflow:auto;max-width:100%;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;font-weight:550;color:var(--text);font-size:11px}th,td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}td{color:var(--title);overflow-wrap:anywhere}td.code{font-family:var(--mono)}.tone-note{color:var(--warn);font-size:12px}.list{padding-left:18px;font-size:13px}.list li{margin-bottom:8px}details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}summary{cursor:pointer;color:var(--title);font-size:13px;padding:4px 0}pre{margin:10px 0 0;padding:14px;background:var(--deep);border-radius:5px;max-height:280px;overflow:auto;font:11px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.history{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;display:flex;align-items:end;gap:18px}.history .field{flex:1;max-width:480px;margin:0}.history p{font-size:12px;margin:0;flex:1}.footer{display:flex;justify-content:space-between;gap:18px;margin-top:32px;font-size:12px;color:var(--text)}.footer p{margin:0;max-width:720px}.score-number{font:500 48px/1.1 var(--mono);color:var(--accent);letter-spacing:-.05em}.score-caption{font-size:12px;margin-top:6px}.flow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;font:12px var(--mono);color:var(--title);overflow-wrap:anywhere}.flow span{min-width:0}.flow .arrow{color:var(--accent);font-size:20px}button[hidden],div[hidden],p[hidden],section[hidden]{display:none!important}@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.output-pane{border-left:0;border-top:1px solid var(--line)}.intro{display:block}.mode{margin-top:16px}.empty-state{min-height:200px}.history{align-items:stretch;flex-wrap:wrap}.history .field{max-width:none;flex-basis:100%}.footer{display:block}.footer a{display:inline-block;margin-top:12px}}@media(max-width:500px){.topbar{padding:16px 18px}.brand span:last-child{display:none}.toplinks{gap:16px}.shell{padding:24px 16px}.input-pane,.output-pane{padding:20px 16px}.form-grid{grid-template-columns:1fr 1fr;gap:0 10px}.toolbar .primary{flex:1}.metrics{gap:18px}.history{gap:12px}.history p{flex-basis:100%}.mode{white-space:normal}#problem{height:190px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -10,27 +10,374 @@
 
 select{appearance:none;-webkit-appearance:none;min-height:44px;height:44px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2364ffda' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:12px 8px}
 @media(max-width:760px){input,select,textarea{font-size:16px!important}.assignment-grid input{font-size:16px}input{height:44px}}
-</style></head><body><a class="skip" href="#workspace">Skip to workspace</a><header class="topbar"><a class="brand" href="/" aria-label="Stelios Zacharioudakis / Labs — portfolio"><img class="monogram" src="/assets/personal-logo.png?v=1537a439d4da" alt="" width="36" height="36"><span>Stelios Zacharioudakis <span style="font-weight:400;color:var(--text)">/ Labs</span></span></a><nav class="toplinks" aria-label="Demo navigation"><a href="/">← Portfolio</a><a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning">Source ↗</a></nav></header><main class="shell"><section class="intro"><div><h1>SMT verifier</h1><p>Check one answer or run the example suite against Z3.</p></div><div class="mode">Fixed grammar · bounded solver · no LLM calls</div></section><nav class="mobile-switch" role="tablist" aria-label="Workspace panel"><button id="tab-input" role="tab" aria-selected="true" aria-controls="input-pane">Inputs</button><button id="tab-result" role="tab" aria-selected="false" aria-controls="output-pane">Results</button></nav><div class="workspace" id="workspace" data-mobile-panel="input"><section class="input-pane" id="input-pane" aria-labelledby="input-title"><div class="section-title"><span class="step">01</span><h2 id="input-title">Verification input</h2></div><div class="field"><label for="preset">Example</label><select id="preset" data-lock disabled><option>Loading examples…</option></select><button class="text-button" id="retry">Reload cases</button></div><h3 style="margin-top:0">Problem</h3><div id="problem-preview" class="problem-preview" tabindex="0" role="region" aria-label="Constraint preview">Loading constraints…</div><div class="subbar"><h2 class="compact-title">Proposed answer</h2></div><div id="assignment" class="assignment-grid"></div><p id="validation" class="validation-note" role="status"></p><p class="limits" id="limits">Loading service limits…</p><div class="toolbar"><button class="primary" id="go" data-lock disabled>Verify answer →</button><button class="secondary" id="reset" data-lock>Reset</button></div><button class="secondary" id="suite-run" data-lock style="width:100%;margin-top:8px">Run all examples</button><p class="error" id="error" role="alert"></p><details class="editor-details"><summary>Advanced JSON &amp; example notes</summary><h3>Problem JSON</h3><div class="subbar"><label for="problem">Variables and constraints</label><button class="micro-action" id="format" data-lock>Format JSON</button></div><textarea id="problem" maxlength="32768" data-lock spellcheck="false" aria-describedby="validation limits"></textarea><h3>Candidate JSON</h3><label for="candidate">SAT assignment or UNSAT claim</label><textarea id="candidate" maxlength="32768" data-lock spellcheck="false" aria-describedby="validation"></textarea><h3>Example note</h3><p class="blurb" id="blurb"></p></details><p class="scope">Synthetic inputs only. Verification concerns the supplied mathematical encoding, not a natural-language interpretation.</p></section><section class="output-pane" id="output-pane" aria-labelledby="result-title"><div class="section-title"><span class="step">02</span><h2 id="result-title" tabindex="-1">Verification report</h2></div><nav class="inspection-nav" role="tablist" aria-label="Report view"><button id="view-analysis" role="tab" aria-controls="analysis-view" aria-selected="true">Single result</button><button id="view-suite" role="tab" aria-controls="suite-view" aria-selected="false">Example suite</button></nav><p class="status-line" id="status" role="status" aria-live="polite">Loading examples…</p><div id="analysis-view"><div class="empty-state" id="empty"><div class="empty-symbol" aria-hidden="true">⊢</div><h3>No verification yet</h3><p>Choose an example and check its assignment. Evidence appears only after a solver response.</p></div><div id="out"></div><div class="toolbar"><button class="secondary" id="copy" disabled>Copy run JSON</button><button class="secondary" id="witness" data-lock disabled>Use returned witness</button></div></div><div id="suite-view" hidden><div class="suite-intro"><p class="suite-summary" id="suite-summary">No suite has run.</p><button class="secondary" id="suite-stop" hidden>Stop after current</button></div><div id="suite-rows"></div><p class="hint">Each case makes a real, sequential verification request. “Matched” means the returned outcome matches that bundled example’s expected code; it is not a general benchmark result.</p></div></section></div><section class="history" aria-label="Recent analyses"><div class="field"><label for="history">Recent runs · this tab only</label><select id="history" disabled><option>No completed runs</option></select></div><p>Up to six completed runs, kept in memory. Reloading or leaving clears the history. Nothing is saved to browser storage.</p><button class="secondary" id="clear" disabled>Clear history</button></section><footer class="footer"><p>Conflicting cores are not necessarily minimal. Timeout and unknown results are not proofs.</p><a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning">Source & limitations ↗</a></footer></main><script>(()=>{'use strict';
+/* Examples use a single request after an explicit choice. */
+.intro{margin-bottom:16px}
+.intro h1{font-size:clamp(25px,2.5vw,32px);letter-spacing:-.04em;line-height:1.2}
+.intro p:not(.eyebrow){font-size:14px}
+.sample-row{display:flex;align-items:center;gap:24px;margin-bottom:18px;padding:12px 0;border-block:1px solid var(--line)}
+.sample-label{min-width:156px;max-width:240px;color:var(--title);font-weight:600;font-size:14px;margin:0;line-height:1.45}
+.sample-label small{display:block;font-weight:400;font-size:12px;color:var(--text);margin-top:4px}
+#samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+#samples button{display:flex;justify-content:space-between;align-items:center;gap:5px;font:inherit;text-align:left;padding:10px 14px;border-radius:5px;border:1px solid var(--line);background:var(--surface);min-height:52px;line-height:1.45;color:var(--white)}
+#samples button:hover:not(:disabled),#samples button:focus-visible{border-color:var(--accent);background:var(--deep)}
+#samples strong{display:block;font-size:14px;font-weight:600}
+#samples small{display:block;color:var(--text);font-size:12px}
+#samples i{font:18px var(--mono);color:var(--accent)}
+.workspace{grid-template-columns:minmax(310px,32%) minmax(0,1fr)}
+.output-pane{scroll-margin-block-start:74px}
+#result-title{scroll-margin-top:102px}
+.primary,.secondary,.inspection-nav button,.result-tabs button{font-size:13px;min-height:44px}
+[hidden]{display:none!important}
+.status-line,.scope,.hint,.history p,.limits,.blurb,.footer,.suite-code,.run-label{font-size:12px;line-height:1.55}
+.empty-state{max-width:none;min-height:240px;align-items:stretch;text-align:left;margin:0}
+.empty-state p{max-width:560px}
+.empty-state h3{font-size:21px;color:var(--white);font-weight:600}
+#draft-info{padding:16px 0 0}
+.draft-grid{display:flex;align-items:stretch;gap:28px;border-block:1px solid var(--line);padding:18px 0;margin-bottom:16px}
+.draft-grid div{flex:1;min-width:0}
+.draft-grid b{font:500 clamp(18px,2vw,28px)/1.4 var(--mono);color:var(--title);overflow-wrap:anywhere}
+.draft-grid small,.draft-note{font-size:13px;color:var(--text);display:block}
+.draft-note{margin:0 0 6px}
+.draft-path{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--title)}
+.draft-path>span{min-width:0;overflow-wrap:anywhere}
+.draft-path>span:last-child{text-align:right}
+.draft-path b{color:var(--accent);text-align:center;font-size:13px}
+.draft-path b::after{content:'⟶';display:block;font-size:24px;line-height:1}
+.output-pane:has(#empty:not([hidden])) .toolbar{display:none}
+.output-pane:has(#empty:not([hidden])) .status-line:not([data-tone=busy]){display:none}
+.output-pane:has(#empty:not([hidden])):has(#suite-view:not([hidden])) .status-line{display:block}
+.status-line[data-tone=busy]{padding-left:12px;border-left:3px solid var(--accent)}
+.run-summary{font-size:14px;color:var(--title);overflow-wrap:anywhere;margin:8px 0}
+.report-table{margin:16px 0 20px}
+.report-table h3{margin:0 0 5px}
+.calculation{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.calculation>div{min-width:0}
+.calculation small{display:block;color:var(--text);font:12px/1.6 var(--mono)}
+.calculation b{color:var(--white);font-weight:500}
+.calculation span{color:var(--accent);font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.calculation[data-conflict=true] span{color:var(--bad)}
+.problem-preview{max-height:195px}
+.problem-preview .variable-summary,.suite-badge,.suite-index,.metric span{font-size:12px}
+.graph-figure svg{height:auto;max-height:350px;display:block}
+.graph-node{cursor:pointer}
+.graph-node:hover,.graph-node.selected{stroke:var(--white);stroke-width:4}
+.graph-edge.connected:not(.pair){stroke:var(--title);stroke-width:2}
+.graph-legend{position:static;display:block;padding:10px 12px 0;font:12px/1.5 var(--mono)}
+.graph-label{font-size:15px;fill:var(--white);paint-order:stroke;stroke:var(--deep);stroke-width:5px}
+.graph-layout-note,.node-detail,.score-top span,.score-top small{font-size:12px}
+.score-top small{line-height:1.4}
+.inspection-nav,.result-tabs{margin-bottom:14px}
+table,summary{font-size:13px}
+summary{min-height:36px;overflow-wrap:anywhere}
+@media(max-width:1000px){.sample-row{align-items:stretch;gap:10px}.sample-label{max-width:172px}#samples button{padding:10px}.workspace{grid-template-columns:minmax(290px,37%) minmax(0,1fr)}}
+@media(max-width:760px){
+  .shell{padding:18px 14px 24px}.intro p:not(.eyebrow){font-size:13px}
+  .sample-row{display:block;margin:0 0 10px;padding:10px 0;border-bottom:0}
+  .sample-label{max-width:none;font-size:13px;margin:0 0 9px}.sample-label small{font-size:12px;margin-top:2px}
+  #samples{gap:6px}#samples button{display:block;padding:8px 6px;text-align:center;min-height:54px}#samples i{display:none}
+  #samples strong{font-size:12px}#samples small{font-size:11px}
+  .workspace{display:block}.field label,.limits,.scope,.history p,.status-line,.result-tabs button,.inspection-nav button,.metric span{font-size:12px}
+  .draft-grid{gap:9px}.draft-grid small,.draft-note,.draft-path{font-size:12px}.draft-path{gap:4px}
+  .draft-grid b{font-size:17px}.draft-path b{font-size:12px}.empty-state{min-height:200px;margin:12px 0}
+  .input-pane,.output-pane{padding:14px}
+  .output-pane .toolbar button{flex:1 0 auto;font-size:12px}
+  .graph-label{font-size:22px}.graph-inspector{grid-template-columns:minmax(0,1fr)}
+  .score-top strong{font-size:clamp(19px,6vw,26px)}.score-top span,.score-top small{font-size:11px}
+  .graph-figure svg{min-height:148px}.graph-legend{font-size:11px}
+  .calculation{font-size:12px}.calculation small{font-size:11px}
+  .history .field{min-width:0}.mobile-switch button{min-height:44px}
+}
+@media(max-width:359px){.shell{padding-inline:10px}.input-pane,.output-pane{padding:12px}#samples small{font-size:10px}.score-top{gap:4px}.score-top strong{font-size:19px}.result-tabs button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.result{animation:none}}
+.draft-path{position:relative;padding:8px 0;margin:10px 0 22px}
+.draft-path::before{content:'';position:absolute;left:0;right:0;height:1px;background:var(--line);top:50%}
+.draft-path span,.draft-path b{position:relative;background:var(--surface);width:fit-content}
+.draft-path span:first-child{padding-right:12px}.draft-path span:last-child{justify-self:end;padding-left:12px}
+.draft-path b{padding-inline:10px}.draft-path b:after{line-height:.8}
+.graph-figure svg{overflow:visible}
+.run-summary span{display:inline-block;white-space:nowrap}
+#samples button:active{background:var(--deep)}
+@media(max-width:760px){.draft-path span:first-child{padding-right:2px}.draft-path span:last-child{padding-left:2px}.draft-path b{padding-inline:3px}.equation{font-size:12px}}
+[aria-label="Conflicting constraints"] th:first-child{min-width:3.6rem}
+[aria-label="Conflicting constraints"] td:first-child{min-width:3.6rem}
+@media(max-width:760px){
+  #result-title{scroll-margin-top:75px}
+  .calculation{line-height:1.4}.metric b{font-size:15px}
+  .run-summary{font-size:13px}
+}
+
+html{background-color:var(--bg)}
+/* Guided tools use the existing palette, solver and result history. */
+.lab-modes,.seed-choice>div,.event-key,.rule-top,.research-links,.study-heading,.trace-title,.origin-bar {
+  display:flex;
+  align-items:center;
+}
+.lab-modes {gap:28px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.lab-modes button {
+  appearance:none;
+  background:none;
+  color:var(--text);
+  font-size:15px;
+  min-height:46px;
+  font-weight:600;
+  border:0;
+  padding:0 2px;
+  border-bottom:2px solid transparent;
+}
+.lab-modes button[aria-selected=true] {border-color:var(--accent);color:var(--accent)}
+.lab-modes button:hover {color:var(--white)}
+.sample-row {border-top:0;padding-top:0}
+#rules-pane,#study-pane {font-size:14px;line-height:1.55}
+#rules-pane p,#study-pane p {margin:6px 0 12px}
+#study-pane .hint,#rules-pane .hint {font-size:13px}
+#study-pane h2,#rules-pane h2 {font-size:20px;letter-spacing:-.025em;color:var(--white)}
+#study-pane details,#rules-pane details {margin:10px 0;border:0;padding:0}
+#study-pane details p,#rules-pane details p {max-width:84ch}
+#study-pane summary,#rules-pane summary {font-size:14px;color:var(--title);line-height:1.6}
+#study-pane summary:hover,#rules-pane summary:hover {color:var(--accent)}
+.rule-workshop,#traces,.pilot-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.rule-workshop,#traces {border:1px solid var(--line);border-radius:8px;overflow:hidden;gap:0}
+.rule-workshop>div,#traces>section {padding:24px;min-width:0}
+.rule-workshop>div+div {border-left:1px solid var(--line);background:var(--surface)}
+.rule-top,.study-heading,.trace-title,.origin-bar {justify-content:space-between;gap:14px}
+.rule-top label {margin:0}
+#rules {font-size:14px;line-height:1.9}
+#rules[aria-invalid=true] {border-color:var(--bad)}
+#rule-status {color:var(--accent)}
+#rule-status[data-error=true] {color:var(--bad)}
+.formal-line {display:flex;align-items:baseline;padding:8px 0;gap:14px;font:14px/1.55 var(--mono);color:var(--white);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.formal-line small {color:var(--accent);min-width:26px}
+#study-problem {max-width:880px}
+#study-pane .study-problem {margin-bottom:0}
+.study-heading p {max-width:74ch}
+.seed-choice>span {display:block;font-size:13px;font-weight:600;color:var(--title);margin-bottom:5px}
+.seed-choice button {background:var(--surface);color:var(--title);border:1px solid var(--line);min-width:53px;min-height:42px;font:14px var(--mono)}
+.seed-choice button:first-child {border-radius:6px 0 0 6px}
+.seed-choice button:last-child {border-radius:0 6px 6px 0}
+.seed-choice button[aria-pressed=true],.seed-choice button:hover {color:var(--accent);border-color:var(--accent);background:var(--deep)}
+.event-key,.research-links {gap:8px 20px;flex-wrap:wrap;font-size:13px;margin:8px 0 14px}
+.event-key b {font:600 17px/1 var(--mono)}
+.ok {color:var(--accent)}
+.bad {color:var(--bad)}
+#traces {background:var(--surface)}
+#traces>section+section {border-left:1px solid #324768}
+.trace-title h3 {font-size:17px;line-height:1.35;margin:0;color:var(--white)}
+.trace-title span {font-size:13px;text-align:right;font-weight:600}
+.trace-key {display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0}
+.trace-round>span {display:block;font:12px var(--mono);color:var(--text);margin-bottom:7px}
+.trace-round>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.trace-round i {background:#1e3659;border:1px solid #2c4263;font:500 16px/29px var(--mono);text-align:center;border-radius:3px}
+.trace-round .inactive i {background:transparent;border-style:dashed;opacity:.55}
+.trace-round i.ok {background:var(--accent);color:var(--deep);font-weight:bold}
+.trace-round i.bad {border-color:var(--bad);color:var(--bad)}
+.trace-round i.skipped {background:var(--deep)}
+.trace-body {display:flex;flex-direction:column;align-items:flex-start}
+.trace-body b {color:var(--title)}
+.trace-math {font:13px/1.6 var(--mono);color:var(--white);overflow-wrap:anywhere}
+.trace-body .secondary {border-color:#5f789d;color:var(--white)}
+#study-pane .takeaway,.repair-note {padding:4px 12px;border-left:2px solid var(--accent);color:var(--title);margin:18px 0 6px;font-size:15px}
+.pilot-results {border-top:1px solid var(--line);padding-top:20px;margin:24px 0 10px}
+.pilot-results>section {min-width:0}
+.study-bar {display:grid;align-items:center;grid-template-columns:160px minmax(0,1fr) 56px;gap:14px;margin:14px 0;font-size:14px;color:var(--title)}
+.study-bar span {height:7px;border-radius:1px;background:var(--surface)}
+.study-bar span i {display:block;background:#90a7ce;height:100%;border-radius:1px}
+.study-bar[data-paired=true] span i {background:var(--accent)}
+.study-bar b {font:14px var(--mono);text-align:right}
+#study-pane .audit-note {padding-top:15px;border-top:1px solid var(--line)}
+#audit-totals .study-bar {grid-template-columns:180px minmax(0,1fr) 45px;max-width:600px}
+.origin-bar {margin-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;padding-bottom:8px}
+.origin-bar button {flex-shrink:0}
+#repair {margin:12px 0 2px}
+#repair-error:empty {display:none}
+#repair:not([hidden])+.hint {margin-bottom:12px}
+#quick-study {align-self:flex-start;font-size:14px;text-align:left}
+#empty .draft-grid {margin-bottom:8px}
+@media(max-width:950px) {
+  #traces>section,.rule-workshop>div {padding:18px}
+  .pilot-results {gap:18px}
+  .trace-round>span {font-size:11px}
+  .trace-key {gap:6px}
+  .trace-round>div {gap:2px}
+}
+@media(max-width:760px){
+  .lab-modes {gap:4px;justify-content:space-between;margin-bottom:14px}
+  .lab-modes button {font-size:13px}
+  .rule-workshop,#traces,.pilot-results {grid-template-columns:1fr}
+  .rule-workshop>div+div,#traces>section+section {border:0;border-top:1px solid #324768}
+  #rules,#formal,.formal-line {font-size:13px;line-height:1.65}
+  #rules {min-height:172px}
+  #traces>section,.rule-workshop>div {padding:14px}
+  .study-heading {display:block}
+  .seed-choice {display:flex;align-items:center;justify-content:space-between}
+  .seed-choice>span {margin:0}
+  .event-key {display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px}
+  .trace-key {margin:11px 0}
+  .trace-round i {font-size:14px;line-height:24px}
+  .trace-title span {font-size:12px}
+  #study-pane h2,#rules-pane h2 {font-size:18px}
+  .trace-title h3 {font-size:15px}
+  .trace-math {font-size:12px}
+  .study-bar,#audit-totals .study-bar {grid-template-columns:135px 1fr 44px;gap:8px;font-size:13px}
+  .study-bar b {font-size:13px}
+  .origin-bar {margin-bottom:6px}
+  .origin-bar button {font-size:12px}
+  #rules-pane .toolbar button,#traces button {width:100%}
+}
+@media(max-width:359px) {
+  .lab-modes button {font-size:12px}
+  .trace-round i {font-size:12px}
+  .trace-key {gap:4px}
+}
+.trace-round .inactive i {height:31px}
+#status {overflow-wrap:anywhere}
+.origin-bar {scroll-margin-top:48px}
+@media(max-width:760px){.trace-round .inactive i {height:26px}}
+#study-pane #repair-example {margin-top:20px;scroll-margin-top:18px}
+#repair-example summary {color:var(--accent);min-height:42px}
+#repair-equation .formal-line {border:0;padding:2px 0 12px}
+#repair-trace {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-radius:6px;margin-bottom:14px}
+.repair-step {min-width:0;padding:18px;color:var(--title)}
+.repair-step+.repair-step {border-left:1px solid #324768}
+.repair-step>div {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.repair-step span {font:15px var(--mono)}
+.repair-step .secondary {border-color:#5f789d}
+@media(max-width:960px){
+  #repair-trace {grid-template-columns:1fr}
+  .repair-step {padding:14px}
+  .repair-step+.repair-step {border-left:0;border-top:1px solid #324768}
+}
+.repair-checks {margin:8px 0 14px}.repair-step span{font-size:14px}
+</style></head><body><a class="skip" href="#lab-modes">Skip to verifier tools</a><header class="topbar"><a class="brand" href="/" aria-label="Stelios Zacharioudakis / Labs portfolio"><img class="monogram" src="/assets/personal-logo.png?v=1537a439d4da" alt="" width="36" height="36"><span>Stelios Zacharioudakis <span style="font-weight:400;color:var(--text)">/ Labs</span></span></a><nav class="toplinks" aria-label="Demo navigation"><a href="/">← Portfolio</a><a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning">Source ↗</a></nav></header><main class="shell"><section class="intro"><div><h1>SMT verifier</h1><p>Test a proposed answer, turn simple rules into equations or replay a recorded LLM study.</p></div><div class="mode">Live Z3 checks · no model calls</div></section><nav class="lab-modes" role="tablist" aria-label="Verifier tools" id="lab-modes">
+  <button id="open-verify" role="tab" aria-selected="true" aria-controls="verify-pane" data-lock>Check an answer</button>
+  <button id="open-rules" role="tab" aria-selected="false" aria-controls="rules-pane" data-lock>Write rules</button>
+  <button id="open-study" role="tab" aria-selected="false" aria-controls="study-pane" data-lock>LLM study</button>
+</nav>
+<section id="rules-pane" role="tabpanel" aria-labelledby="open-rules" hidden>
+  <div class="rule-workshop">
+    <div>
+      <h2>Describe an integer problem</h2>
+      <p>How many red and blue tiles fit? Try the example, then change a rule.</p>
+      <div class="rule-top">
+        <label for="rules">One sentence per line</label>
+        <button id="rules-reset" class="text-button" data-lock>Reset example</button>
+      </div>
+      <textarea id="rules" data-lock rows="6" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="1500" aria-describedby="rule-help rule-error">Red is between 0 and 9.
+Blue is between 0 and 9.
+Red plus blue equals 10.
+Red is at least 4.
+2 times red plus blue is at most 16.</textarea>
+      <p class="hint" id="rule-help">Use synthetic examples only. This fixed English grammar runs in the browser. Only the formal problem goes to Z3 when you click.</p>
+      <details>
+        <summary>Supported words and limits</summary>
+        <p>Declare each integer first using “red is between 0 and 9”. Bounds include both ends. Use names of up to 16 letters or digits starting with a letter. Case is ignored.</p>
+        <p>Use “plus”, “minus” and coefficients like “2 times red”. End with “equals”, “is at least” or “is at most” and an integer. Try “Blue minus red equals -2.”</p>
+        <p>Up to 8 integers, 12 comparisons, 8 terms per comparison and 1,500 characters. All numbers must be whole and within ±1,000. Each line must match a single rule.</p>
+      </details>
+    </div>
+    <div>
+      <h2>Check the translation</h2>
+      <p>Confirm that the equations match your intention. Z3 checks these equations only.</p>
+      <p id="rule-error" class="error" role="status"></p>
+      <div id="formal" aria-label="Translation preview"></div>
+      <div class="toolbar">
+        <button class="primary" id="rules-solve" data-lock>Find and verify a solution →</button>
+        <button class="secondary" id="rules-try" data-lock>Try my own values</button>
+      </div>
+      <p class="hint">The first check asks whether a solution exists. If Z3 finds one, a second request verifies its values. This loads the problem into the answer editor.</p>
+      <p role="status" id="rule-status"></p>
+    </div>
+  </div>
+</section>
+<section id="study-pane" role="tabpanel" aria-labelledby="open-study" hidden>
+  <div class="study-heading">
+    <div>
+      <h2>Two strategies, one problem</h2>
+      <p>Can feedback help GPT-OSS-20B find five integers that satisfy ten rules? Change the requested seed to compare recorded attempts.</p>
+    </div>
+    <div class="seed-choice">
+      <span id="seed-label">Requested seed</span>
+      <div role="group" aria-labelledby="seed-label" id="seed">
+        <button type="button" aria-pressed="true" data-lock>43</button>
+        <button type="button" aria-pressed="false" data-lock>29</button>
+        <button type="button" aria-pressed="false" data-lock>17</button>
+      </div>
+    </div>
+  </div>
+  <details class="study-problem">
+    <summary>See the problem · linear-sat-0063</summary>
+    <div id="study-problem"></div>
+  </details>
+  <div class="event-key">
+    <span><b>×</b> Invalid format</span><span><b class="bad">∅</b> False UNSAT claim</span>
+    <span><b class="ok">✓</b> Verified</span><span><b>·</b> Skipped</span>
+  </div>
+  <div id="traces"></div>
+  <p class="takeaway" id="insight" aria-live="polite"></p>
+  <p class="hint">Recorded on 24 September 2026. Each solid cell represents a generated answer, in batches of four. Rechecking loads the original claim in the editor and runs Z3 now. No new model calls.</p>
+  <details id="repair-example">
+    <summary>See a failed equation corrected over three rounds</summary>
+    <p>On a second problem, linear-sat-0184, core ranking produced three assignments in 12 attempts with requested seed 43. The other nine failed the format check. The first two assignments both broke rule c3.</p>
+    <div id="repair-equation"></div>
+    <div id="repair-trace"></div>
+    <p>The recorded second-round conflict identified c3 alone. Substitution also exposes a new error in c6. A solver can explain failure with a subset of the rules. Rechecking may return a different subset.</p>
+    <p>Across the pilot, only eight evaluated assignments violated a constraint. Four came from three core-ranking runs. This example cannot show that feedback caused the improvement.</p>
+  </details>
+  <div class="pilot-results">
+    <section>
+      <h2>How often did each strategy succeed?</h2>
+      <p>Verified assignments across 90 satisfiable task and seed pairs.</p>
+      <div id="bars"></div>
+    </section>
+    <section>
+      <h2>Six wins each, 78 ties</h2>
+      <p>Core ranking and repeated generation both reached 55 of 90. This small pilot establishes neither superiority nor equivalence. The task above was chosen because the winner changes.</p>
+      <p>Direct Z3 matched all 500 formal problem labels without a model. The pilot offers no demonstrated advantage over solving these problems directly.</p>
+      <details>
+        <summary>Study design and limitations</summary>
+        <p>50 synthetic tasks × 3 requested seeds × 5 strategies. The 11 deadline stops count as failures. The remaining 739 runs finished. Only the 30 satisfiable tasks count in this chart. Z3 checks infeasibility on the other 20.</p>
+        <p>One shot allowed just one answer. The other arms allowed up to four rounds of four. The model received no full solver solution. Requested seeds do not ensure reproducible outputs.</p>
+      </details>
+    </section>
+  </div>
+  <details class="audit-note">
+    <summary>Offline audit · 819 of 819 recorded verdicts matched</summary>
+    <p>Across 739 completed runs, 2,324 evaluated answers failed the format check and lacked a typed candidate. The other 819 could be rechecked using the demo verifier. No model was queried and invalid text was never repaired.</p>
+    <div id="audit-totals"></div>
+    <p>The original evaluator skipped 1,227 more answers after success in a batch. Of those, 1,139 had the required format and 1,087 passed a new offline check. These extra answers add no task wins and are excluded from the chart.</p>
+    <a href="https://github.com/stelioszach03/stelioszach-portfolio/tree/main/demo-services/smt-verify#reproduce-the-candidate-audit">Reproduce the audit ↗</a>
+  </details>
+  <div class="research-links">
+    <a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning/tree/main/artifacts/openrouter-pilot-v1">Pilot report ↗</a>
+    <a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning/blob/main/artifacts/openrouter-pilot-v1/episodes.csv">Episode data ↗</a>
+  </div>
+</section>
+<section id="verify-pane" role="tabpanel" aria-labelledby="open-verify">
+<div id="sample-row" class="sample-row" hidden><p class="sample-label" id="sample-label">Verify a sample<small>Choose a case to load and check it with Z3.</small></p><div id="samples" role="group" aria-labelledby="sample-label"></div></div><div class="origin-bar" id="origin-bar" hidden>
+  <span id="origin-name"></span><button id="return-tool" class="text-button" data-lock>← Back</button>
+</div>
+<nav class="mobile-switch" role="tablist" aria-label="Workspace panel"><button id="tab-input" role="tab" aria-selected="true" aria-controls="input-pane">Inputs</button><button id="tab-result" role="tab" aria-selected="false" aria-controls="output-pane">Results</button></nav><div class="workspace" id="workspace" data-mobile-panel="input"><section class="input-pane" id="input-pane" aria-labelledby="input-title"><div class="section-title"><span class="step">01</span><h2 id="input-title">Verification input</h2></div><div class="field"><label for="preset">Problem source</label><select id="preset" data-lock disabled><option>Loading examples…</option></select><button class="text-button" id="retry">Reload cases</button></div><h3 style="margin-top:0">Problem</h3><div id="problem-preview" class="problem-preview" tabindex="0" role="region" aria-label="Constraint preview">Loading constraints…</div><div class="subbar"><h2 class="compact-title">Proposed answer</h2></div><div id="assignment" class="assignment-grid"></div><p id="validation" class="validation-note" role="status"></p><p class="limits" id="limits">Loading service limits…</p><div class="toolbar"><button class="primary" id="go" data-lock disabled>Verify answer →</button><button class="secondary" id="reset" data-lock>Reset</button></div><button class="secondary" id="suite-run" data-lock style="width:100%;margin-top:8px">Run all examples</button><p class="error" id="error" role="alert"></p><details class="editor-details"><summary>Advanced JSON &amp; example notes</summary><h3>Problem JSON</h3><div class="subbar"><label for="problem">Variables and constraints</label><button class="micro-action" id="format" data-lock>Format JSON</button></div><textarea id="problem" maxlength="32768" data-lock spellcheck="false" aria-describedby="validation limits"></textarea><h3>Candidate JSON</h3><label for="candidate">SAT assignment or UNSAT claim</label><textarea id="candidate" maxlength="32768" data-lock spellcheck="false" aria-describedby="validation"></textarea><h3>Example note</h3><p class="blurb" id="blurb"></p></details><p class="scope">Synthetic inputs only. Verification concerns the supplied mathematical encoding, not a natural-language interpretation.</p></section><section class="output-pane" id="output-pane" aria-labelledby="result-title"><div class="section-title"><span class="step">02</span><h2 id="result-title" tabindex="-1">Verification report</h2></div><nav class="inspection-nav" role="tablist" aria-label="Report view"><button id="view-analysis" role="tab" aria-controls="analysis-view" aria-selected="true">Single result</button><button id="view-suite" role="tab" aria-controls="suite-view" aria-selected="false">Example suite</button></nav><p class="status-line" id="status" role="status" aria-live="polite">Loading examples…</p><div id="analysis-view"><div class="empty-state" id="empty"><h3>What will Z3 check?</h3><p>Verify the assignment or choose a sample. The report shows the verdict, the arithmetic and any conflicting constraints returned by Z3.</p><div id="draft-info"></div><button class="text-button" id="quick-study" data-lock>Compare recorded LLM answers →</button></div><button id="repair" class="primary" hidden data-lock>Find and verify a solution →</button>
+<p role="status" class="error" id="repair-error"></p><div id="out"></div><div class="toolbar"><button class="secondary" id="copy" disabled>Copy run JSON</button><button class="secondary" id="download-run" disabled>Download JSON</button><button class="secondary" id="witness" data-lock disabled>Use returned witness</button></div></div><div id="suite-view" hidden><div class="suite-intro"><p class="suite-summary" id="suite-summary">No suite has run.</p><button class="secondary" id="suite-stop" hidden>Stop after current</button></div><div id="suite-rows"></div><p class="hint">Each case makes a real, sequential verification request. “Matched” means the returned outcome matches that bundled example’s expected code; it is not a general benchmark result.</p></div></section></div><section class="history" aria-label="Recent analyses"><div class="field"><label for="history">Recent runs · this tab only</label><select id="history" disabled><option>No completed runs</option></select></div><p>Up to six completed runs, kept in memory. Reloading or leaving clears the history. Nothing is saved to browser storage.</p><button class="secondary" id="clear" disabled>Clear history</button></section></section><footer class="footer"><p>Conflicting cores are not necessarily minimal. Timeout and unknown results are not proofs.</p><a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning">Source & limitations ↗</a></footer></main><script type="application/json" id="pilot-data">{"conflicts":{"per_arm":{"cd_vgs_core_rank":4,"multi_no_feedback":1,"multi_unsat_core_feedback":3},"ranked_episodes":3},"counts":{"evaluated":{"CERTIFIED_SAT":249,"CERTIFIED_UNSAT":299,"FAILED_CERTIFICATION":8,"FAILED_SCHEMA_VALIDATION":2324,"FALSE_UNSAT_CLAIM":263},"unused":{"CERTIFIED_SAT":367,"CERTIFIED_UNSAT":720,"FAILED_CERTIFICATION":5,"FAILED_SCHEMA_VALIDATION":88,"FALSE_UNSAT_CLAIM":47}},"pairs":[6,78,6],"repair":{"answers":[{"candidate":{"assignment":{"x1":1,"x2":11,"x3":3,"x4":0,"x5":8,"x6":7},"status":"sat"},"code":"FAILED_CERTIFICATION","round":1,"slot":2},{"candidate":{"assignment":{"x1":1,"x2":12,"x3":3,"x4":1,"x5":8,"x6":6},"status":"sat"},"code":"FAILED_CERTIFICATION","round":2,"slot":2},{"candidate":{"assignment":{"x1":1,"x2":9,"x3":3,"x4":1,"x5":8,"x6":8},"status":"sat"},"code":"CERTIFIED_SAT","round":3,"slot":4}],"task":{"constraints":[{"constraint_id":"c1","kind":"linear_ineq","offset":0.0,"relation":"\u003c=","rhs":93,"terms":[{"coefficient":1,"variable":"x1"},{"coefficient":2,"variable":"x2"},{"coefficient":4,"variable":"x3"},{"coefficient":2,"variable":"x4"},{"coefficient":4,"variable":"x5"},{"coefficient":3,"variable":"x6"}]},{"constraint_id":"c2","kind":"linear_ineq","offset":0.0,"relation":"\u003c=","rhs":78,"terms":[{"coefficient":3,"variable":"x1"},{"coefficient":2,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":2,"variable":"x4"},{"coefficient":2,"variable":"x5"},{"coefficient":3,"variable":"x6"}]},{"constraint_id":"c3","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":62,"terms":[{"coefficient":5,"variable":"x1"},{"coefficient":1,"variable":"x2"},{"coefficient":4,"variable":"x3"},{"coefficient":4,"variable":"x4"},{"coefficient":3,"variable":"x5"},{"coefficient":1,"variable":"x6"}]},{"constraint_id":"c4","kind":"linear_ineq","offset":0.0,"relation":">=","rhs":95,"terms":[{"coefficient":3,"variable":"x1"},{"coefficient":4,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":4,"variable":"x4"},{"coefficient":3,"variable":"x5"},{"coefficient":2,"variable":"x6"}]},{"constraint_id":"c5","kind":"linear_ineq","offset":0.0,"relation":">=","rhs":84,"terms":[{"coefficient":2,"variable":"x1"},{"coefficient":3,"variable":"x2"},{"coefficient":4,"variable":"x3"},{"coefficient":3,"variable":"x4"},{"coefficient":4,"variable":"x5"},{"coefficient":1,"variable":"x6"}]},{"constraint_id":"c6","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":116,"terms":[{"coefficient":1,"variable":"x1"},{"coefficient":4,"variable":"x2"},{"coefficient":1,"variable":"x3"},{"coefficient":4,"variable":"x4"},{"coefficient":5,"variable":"x5"},{"coefficient":4,"variable":"x6"}]},{"constraint_id":"c7","kind":"linear_ineq","offset":0.0,"relation":"\u003c=","rhs":101,"terms":[{"coefficient":4,"variable":"x1"},{"coefficient":1,"variable":"x2"},{"coefficient":1,"variable":"x3"},{"coefficient":3,"variable":"x4"},{"coefficient":5,"variable":"x5"},{"coefficient":5,"variable":"x6"}]}],"problem_id":"linear-sat-0184","variables":[{"bounds":{"lower":0,"upper":8},"domain":"int","name":"x1"},{"bounds":{"lower":0,"upper":12},"domain":"int","name":"x2"},{"bounds":{"lower":0,"upper":12},"domain":"int","name":"x3"},{"bounds":{"lower":0,"upper":9},"domain":"int","name":"x4"},{"bounds":{"lower":0,"upper":10},"domain":"int","name":"x5"},{"bounds":{"lower":0,"upper":8},"domain":"int","name":"x6"}]}},"sat":{"cd_vgs_core_rank":55,"multi_generic_feedback":52,"multi_no_feedback":55,"multi_unsat_core_feedback":50,"one_shot":37},"task":{"constraints":[{"constraint_id":"c1","kind":"linear_ineq","offset":0.0,"relation":"\u003c=","rhs":64,"terms":[{"coefficient":5,"variable":"x1"},{"coefficient":3,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":4,"variable":"x4"},{"coefficient":2,"variable":"x5"}]},{"constraint_id":"c2","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":50,"terms":[{"coefficient":1,"variable":"x1"},{"coefficient":5,"variable":"x2"},{"coefficient":1,"variable":"x3"},{"coefficient":1,"variable":"x4"},{"coefficient":4,"variable":"x5"}]},{"constraint_id":"c3","kind":"linear_ineq","offset":0.0,"relation":">=","rhs":61,"terms":[{"coefficient":5,"variable":"x1"},{"coefficient":3,"variable":"x2"},{"coefficient":4,"variable":"x3"},{"coefficient":5,"variable":"x4"},{"coefficient":3,"variable":"x5"}]},{"constraint_id":"c4","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":47,"terms":[{"coefficient":1,"variable":"x1"},{"coefficient":4,"variable":"x2"},{"coefficient":4,"variable":"x3"},{"coefficient":5,"variable":"x4"},{"coefficient":3,"variable":"x5"}]},{"constraint_id":"c5","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":67,"terms":[{"coefficient":5,"variable":"x1"},{"coefficient":4,"variable":"x2"},{"coefficient":2,"variable":"x3"},{"coefficient":4,"variable":"x4"},{"coefficient":3,"variable":"x5"}]},{"constraint_id":"c6","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":55,"terms":[{"coefficient":1,"variable":"x1"},{"coefficient":4,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":3,"variable":"x4"},{"coefficient":5,"variable":"x5"}]},{"constraint_id":"c7","kind":"linear_ineq","offset":0.0,"relation":">=","rhs":47,"terms":[{"coefficient":3,"variable":"x1"},{"coefficient":1,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":2,"variable":"x4"},{"coefficient":5,"variable":"x5"}]},{"constraint_id":"c8","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":64,"terms":[{"coefficient":4,"variable":"x1"},{"coefficient":3,"variable":"x2"},{"coefficient":5,"variable":"x3"},{"coefficient":5,"variable":"x4"},{"coefficient":4,"variable":"x5"}]},{"constraint_id":"c9","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":35,"terms":[{"coefficient":2,"variable":"x1"},{"coefficient":2,"variable":"x2"},{"coefficient":1,"variable":"x3"},{"coefficient":5,"variable":"x4"},{"coefficient":3,"variable":"x5"}]},{"constraint_id":"c10","kind":"linear_ineq","offset":0.0,"relation":"=","rhs":52,"terms":[{"coefficient":2,"variable":"x1"},{"coefficient":5,"variable":"x2"},{"coefficient":2,"variable":"x3"},{"coefficient":3,"variable":"x4"},{"coefficient":2,"variable":"x5"}]}],"problem_id":"linear-sat-0063","variables":[{"bounds":{"lower":0,"upper":10},"domain":"int","name":"x1"},{"bounds":{"lower":0,"upper":9},"domain":"int","name":"x2"},{"bounds":{"lower":0,"upper":9},"domain":"int","name":"x3"},{"bounds":{"lower":0,"upper":7},"domain":"int","name":"x4"},{"bounds":{"lower":0,"upper":9},"domain":"int","name":"x5"}]},"traces":{"17":{"cd_vgs_core_rank":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"candidate":{"assignment":{"x1":6,"x2":6,"x3":2,"x4":0,"x5":3},"status":"sat"},"code":"CERTIFIED_SAT"},{"code":"SKIPPED"}],"multi_no_feedback":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"}]},"29":{"cd_vgs_core_rank":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"candidate":{"status":"unsat"},"code":"FALSE_UNSAT_CLAIM"},{"code":"FAILED_SCHEMA_VALIDATION"}],"multi_no_feedback":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"candidate":{"assignment":{"x1":6,"x2":6,"x3":2,"x4":0,"x5":3},"status":"sat"},"code":"CERTIFIED_SAT"},{"code":"SKIPPED"},{"code":"SKIPPED"},{"code":"SKIPPED"}]},"43":{"cd_vgs_core_rank":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"candidate":{"assignment":{"x1":6,"x2":6,"x3":2,"x4":0,"x5":3},"status":"sat"},"code":"CERTIFIED_SAT"},{"code":"SKIPPED"}],"multi_no_feedback":[{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"candidate":{"status":"unsat"},"code":"FALSE_UNSAT_CLAIM"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"},{"code":"FAILED_SCHEMA_VALIDATION"}]}}}</script>
+<script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=3)=>typeof n==='number'&&Number.isFinite(n)?n.toFixed(d):'Unavailable';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 let viewGeneration=0;let examples=[],limits={},runs=[],selected=null,busy=false,nextRun=1,loaded=false;
-function setBusy(value){busy=value;document.querySelectorAll('[data-lock]').forEach(el=>el.disabled=value);$('go').disabled=value||!loaded;$('retry').disabled=value;controls();}
-function controls(){if($('suite-run'))$('suite-run').disabled=busy||!loaded;$('copy').disabled=busy||!selected;$('history').disabled=busy||!runs.length;$('clear').disabled=busy||!runs.length;if($('witness'))$('witness').disabled=busy||!selected||!object(selected.response.sat_witness);}
+function setBusy(value){busy=value;document.querySelectorAll('[data-lock]').forEach(el=>el.disabled=value);$('go').disabled=value||!loaded;$('retry').disabled=value;controls();toolLocks();}
+function controls(){$('download-run').disabled=busy||!selected;if($('suite-run'))$('suite-run').disabled=busy||!loaded;$('copy').disabled=busy||!selected;$('history').disabled=busy||!runs.length;$('clear').disabled=busy||!runs.length;if($('witness'))$('witness').disabled=busy||!selected||!object(selected.response.sat_witness);}
 function error(message){$('error').textContent=message;}
 function status(message,tone=''){$('status').textContent=message;$('status').dataset.tone=tone;}
 function detail(data){const d=data?.detail;if(Array.isArray(d))return d.map(e=>[Array.isArray(e.loc)?e.loc.join('.'):null,e.msg].filter(Boolean).join(': ')).join('\n');return typeof d==='string'?d:'Request rejected. Review the input and try again.';}
 async function api(path,options={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(path,{cache:'no-store',...options,signal:controller.signal});let data;try{data=await response.json();}catch{throw new Error(`Service returned HTTP ${response.status} without a readable result.`);}if(!response.ok)throw new Error(`HTTP ${response.status}: ${detail(data)}`);return data;}finally{clearTimeout(timer);}}
 function table(headers,rows,label){return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${headers.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td class="code">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
-function dirty(){if(selected)status(`Result #${selected.id} is a saved run. Edited inputs have not been submitted.`);}
+function dirty(){if(selected)repairButton(null);if(selected)status(`Result #${selected.id} is a saved run. Edited inputs have not been submitted.`);}
 function remember(input,response,elapsed){const run={id:nextRun++,input:JSON.parse(JSON.stringify(input)),response:JSON.parse(JSON.stringify(response)),elapsed,at:new Date().toISOString()};runs.unshift(run);runs=runs.slice(0,6);selected=run;renderHistory();render(run);controls();}
 function renderHistory(){const select=$('history');select.replaceChildren();if(!runs.length){const o=document.createElement('option');o.textContent='No completed runs';select.appendChild(o);}for(const run of runs){const o=document.createElement('option');o.value=String(run.id);o.textContent=`#${run.id} · ${runLabel(run)} · ${new Date(run.at).toLocaleTimeString()}`;select.appendChild(o);}if(selected)select.value=String(selected.id);controls();}
 $('history').addEventListener('change',()=>{selected=runs.find(r=>String(r.id)===$('history').value)||null;if(selected){render(selected);if(typeof setInspection==='function')setInspection('analysis');status(`Inspecting saved result #${selected.id}. Current draft is unchanged.`);}controls();});
-function clearHistory(){runs=[];selected=null;$('out').replaceChildren();$('empty').hidden=false;renderHistory();status('Session history cleared. Inputs remain in the editor.');}
+function clearHistory(){repairButton(null);runs=[];selected=null;$('out').replaceChildren();$('empty').hidden=false;refreshDraft();renderHistory();status('Session history cleared. Inputs remain in the editor.');}
 $('clear').addEventListener('click',clearHistory);
 $('copy').addEventListener('click',async()=>{const snapshot=selected;if(!snapshot)return;try{await navigator.clipboard.writeText(JSON.stringify(snapshot,null,2));status(`Copied result #${snapshot.id} and its submitted input.`);}catch{status('Clipboard unavailable. Open Run data to select and copy the JSON manually.');}});
-window.addEventListener('pagehide',()=>{viewGeneration++;clearHistory();if(typeof clearSuite==='function')clearSuite();});
+window.addEventListener('pagehide',()=>{viewGeneration++;$('rule-status').textContent='';clearHistory();if(typeof clearSuite==='function')clearSuite();});
 function resultFooter(run){return `<details><summary>Run data · submitted input and API response</summary><pre tabindex="0">${esc(JSON.stringify(run,null,2))}</pre></details>`;}
 function showResult(html){$('empty').hidden=true;switchPanel('result');$('out').innerHTML=`<div class="result">${html}</div>`;}
 function loadPresets(items){examples=items;const select=$('preset');select.replaceChildren();items.forEach((item,index)=>{const o=document.createElement('option');o.value=String(index);o.textContent=item.title;select.appendChild(o);});}
@@ -47,14 +394,14 @@ $('tab-input').addEventListener('click',()=>switchPanel('input'));$('tab-result'
 
 const labels={CERTIFIED_SAT:'Assignment verified',CERTIFIED_UNSAT:'Infeasibility verified',FAILED_CERTIFICATION:'Constraint conflict',REJECTED_DOMAIN:'Domain check failed',FALSE_UNSAT_CLAIM:'A solution exists',VERIFIER_TIMEOUT:'Solver timed out',VERIFIER_UNKNOWN:'Solver returned unknown'};
 function runLabel(run){return labels[run.response.verified_outcome]||'Verifier response';}
-function show(i){const e=examples[i];if(!e||busy)return;$('problem').value=JSON.stringify({variables:e.problem.variables,constraints:e.problem.constraints},null,2);$('candidate').value=JSON.stringify(e.candidate,null,2);$('blurb').textContent=e.blurb;error('');$('validation').textContent='';assignmentEditor();problemPreview();dirty();}
+function show(i){const e=i===-1?guided:examples[i];if(!e||busy)return;showOrigin(e);$('preset').value=String(i);$('problem').value=JSON.stringify({variables:e.problem.variables,constraints:e.problem.constraints},null,2);$('candidate').value=JSON.stringify(e.candidate,null,2);$('blurb').textContent=e.blurb;error('');$('validation').textContent='';assignmentEditor();problemPreview();dirty();refreshDraft();}
 function assignmentEditor(){const container=$('assignment');container.replaceChildren();let candidate;try{candidate=JSON.parse($('candidate').value);}catch{return;}if(candidate.status!=='sat'||!object(candidate.assignment)){const p=document.createElement('p');p.className='hint';p.textContent='UNSAT claim: the solver checks whether any solution exists. Edit candidate JSON to change the claim.';container.appendChild(p);return;}Object.entries(candidate.assignment).forEach(([key,value],index)=>{const field=document.createElement('div');const label=document.createElement('label');label.htmlFor=`answer-${index}`;label.textContent=key;const input=document.createElement(typeof value==='boolean'?'select':'input');input.id=`answer-${index}`;input.dataset.lock='';input.dataset.answer='';if(typeof value==='boolean'){for(const v of ['true','false']){const option=document.createElement('option');option.value=v;option.textContent=v;input.appendChild(option);}}else{input.type='text';input.inputMode='numeric';}input.value=String(value);input.addEventListener('change',()=>{try{input.setCustomValidity('');const current=JSON.parse($('candidate').value);const v=typeof value==='boolean'?input.value==='true':Number(input.value);if(typeof v!=='boolean'&&(!input.value.trim()||!Number.isSafeInteger(v)))throw new Error('Enter a safe integer assignment or edit the candidate JSON.');current.assignment[key]=v;$('candidate').value=JSON.stringify(current,null,2);error('');dirty();}catch(e){input.setCustomValidity(e.message);error(e.message);}});field.append(label,input);container.appendChild(field);});}
-async function boot(){if(busy)return;setBusy(true);error('');try{const d=await api('api/examples');if(!Array.isArray(d.examples)||!d.examples.length||!object(d.limits))throw new Error('The service returned no usable cases.');limits=d.limits;loadPresets(d.examples);loaded=true;$('retry').hidden=true;setBusy(false);show(0);$('suite-run').textContent=`Run all ${examples.length} examples`;renderSuite();$('limits').textContent=`${limits.max_variables} variables · ${limits.max_constraints} constraints · ${limits.solver_timeout_ms} ms solver timeout`;status('Ready. Choose a case or edit an answer.');}catch(e){loaded=false;$('retry').hidden=false;error(e.message);status('Cases unavailable. Reload to try again.');}finally{setBusy(false);}}
-function render(run){setInspection('analysis');const r=run.response;const outcome=r.verified_outcome;const tone=['CERTIFIED_SAT','CERTIFIED_UNSAT'].includes(outcome)?'ok':['VERIFIER_TIMEOUT','VERIFIER_UNKNOWN'].includes(outcome)?'warn':'bad';let html=`<div class="result-head"><div><span class="run-label">Run #${run.id} · saved result</span><div class="outcome" data-tone="${tone}">${esc(runLabel(run))}</div></div></div><p class="explanation">${esc(r.explanation||'Inspect the returned evidence below.')}</p><div class="metrics"><div class="metric"><span>Solver time</span><b>${fmt(r.solver_time_ms,2)} ms</b></div><div class="metric"><span>Request round trip</span><b>${fmt(run.elapsed,0)} ms</b></div><div class="metric"><span>Outcome code</span><span style="font-family:var(--mono);margin-top:8px">${esc(outcome)}</span></div></div>`;if(Array.isArray(r.unsat_core)&&r.unsat_core.length)html+='<h3>Conflicting subset</h3><p class="hint">Returned by Z3; not guaranteed to be minimal.</p>'+table(['ID','Constraint'],r.unsat_core.map(x=>[x.constraint_id,x.constraint_text]),'Conflicting constraints');const d=r.diagnostics||{};for(const [key,title]of [['precheck_errors','Domain checks'],['violated_constraint_texts','Violated constraints']])if(Array.isArray(d[key])&&d[key].length)html+=`<h3>${title}</h3><ul class="list">${d[key].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;for(const [key,title]of [['certified_assignment','Verified assignment'],['sat_witness','Satisfying counter-witness']])if(object(r[key]))html+=`<h3>${title}</h3>`+table(['Variable','Value'],Object.entries(r[key]),title);showResult(html+resultFooter(run));controls();}
+async function boot(){if(busy)return;setBusy(true);error('');try{const d=await api('api/examples');if(!Array.isArray(d.examples)||!d.examples.length||!object(d.limits))throw new Error('The service returned no usable cases.');limits=d.limits;loadPresets(d.examples);loaded=true;sampleChoices();$('retry').hidden=true;setBusy(false);show(0);refreshDraft();$('suite-run').textContent=`Run all ${examples.length} examples`;renderSuite();$('limits').textContent=`${limits.max_variables} variables · ${limits.max_constraints} constraints · ${limits.solver_timeout_ms} ms solver timeout`;status('Ready. Choose a case or edit an answer.');}catch(e){loaded=false;$('retry').hidden=false;error(e.message);status('Cases unavailable. Reload to try again.');}finally{setBusy(false);}}
+function render(run){setInspection('analysis');const r=run.response;const outcome=r.verified_outcome;repairButton(outcome);const tone=['CERTIFIED_SAT','CERTIFIED_UNSAT'].includes(outcome)?'ok':['VERIFIER_TIMEOUT','VERIFIER_UNKNOWN'].includes(outcome)?'warn':'bad';let html=`<div class="result-head"><div><span class="run-label">Run #${run.id} · saved result</span><div class="outcome" data-tone="${tone}">${esc(runLabel(run))}</div></div></div><p class="explanation">${esc(r.explanation||'Inspect the returned evidence below.')}</p><div class="metrics"><div class="metric"><span>Solver time</span><b>${fmt(r.solver_time_ms,2)} ms</b></div><div class="metric"><span>Request round trip</span><b>${fmt(run.elapsed,0)} ms</b></div><div class="metric"><span>Outcome code</span><span style="font-family:var(--mono);margin-top:8px">${esc(outcome)}</span></div></div>`;html+=arithmetic(run);if(Array.isArray(r.unsat_core)&&r.unsat_core.length)html+='<h3>Conflicting subset</h3><p class="hint">A solver conflict can differ from the exact list of broken rules. It may include redundant constraints.</p>'+table(['ID','Constraint'],r.unsat_core.map(x=>[x.constraint_id,x.constraint_text]),'Conflicting constraints');const d=r.diagnostics||{};for(const [key,title]of [['precheck_errors','Domain checks'],['violated_constraint_texts','Violated constraints']])if(Array.isArray(d[key])&&d[key].length)html+=`<h3>${title}</h3><ul class="list">${d[key].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;for(const [key,title]of [['certified_assignment','Verified assignment'],['sat_witness','Satisfying counter-witness']])if(object(r[key]))html+=`<h3>${title}</h3>`+table(['Variable','Value'],Object.entries(r[key]),title);showResult(html+resultFooter(run));controls();}
 $('format').addEventListener('click',()=>{try{$('problem').value=JSON.stringify(JSON.parse($('problem').value),null,2);$('candidate').value=JSON.stringify(JSON.parse($('candidate').value),null,2);assignmentEditor();problemPreview();error('');}catch(e){error('JSON could not be formatted: '+e.message);}});
 $('problem').addEventListener('input',()=>{dirty();problemPreview();});$('candidate').addEventListener('input',()=>{dirty();assignmentEditor();});
 $('witness').addEventListener('click',()=>{if(!selected||!object(selected.response.sat_witness))return;$('problem').value=JSON.stringify({variables:selected.input.variables,constraints:selected.input.constraints},null,2);$('candidate').value=JSON.stringify({status:'sat',assignment:selected.response.sat_witness},null,2);assignmentEditor();problemPreview();switchPanel('input');status(`Loaded the actual witness and problem from run #${selected.id}. Verify to make a new request.`);});
-$('go').addEventListener('click',async()=>{if(busy||!loaded)return;error('');for(const field of document.querySelectorAll('[data-answer]'))if(!field.reportValidity())return;let input,body;try{const {problem,candidate}=readEditors();if(!object(problem)||!Array.isArray(problem.variables)||!Array.isArray(problem.constraints)||!object(candidate))throw new Error('Provide a problem object with variables and constraints arrays, and a candidate object.');if(!problem.variables.length||problem.variables.length>limits.max_variables||problem.constraints.length>limits.max_constraints)throw new Error('The problem exceeds the displayed variable or constraint limits.');if(candidate.assignment&&Object.values(candidate.assignment).some(v=>typeof v==='number'&&!Number.isSafeInteger(v)))throw new Error('Numeric assignments must be safe integers.');input={variables:problem.variables,constraints:problem.constraints,candidate};body=checkBody(input,limits.max_body_bytes||32768);}catch(e){error('Check input: '+e.message);return;}setBusy(true);status('Verifying with Z3…','busy');const generation=viewGeneration;const started=performance.now();try{const response=await api('api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body});if(generation!==viewGeneration)return;if(typeof response.verified_outcome!=='string')throw new Error('The service returned an incomplete verifier response.');remember(input,response,performance.now()-started);status(`Verification #${selected.id} completed: ${runLabel(selected)}.`);$('result-title').focus();}catch(e){error(e.message);status('No new result recorded. Your input is preserved.');}finally{setBusy(false);}});
+$('go').addEventListener('click',async()=>{if(busy||!loaded)return;error('');for(const field of document.querySelectorAll('[data-answer]'))if(!field.reportValidity())return;let input,body;try{const {problem,candidate}=readEditors();if(!object(problem)||!Array.isArray(problem.variables)||!Array.isArray(problem.constraints)||!object(candidate))throw new Error('Provide a problem object with variables and constraints arrays, and a candidate object.');if(!problem.variables.length||problem.variables.length>limits.max_variables||problem.constraints.length>limits.max_constraints)throw new Error('The problem exceeds the displayed variable or constraint limits.');if(candidate.assignment&&Object.values(candidate.assignment).some(v=>typeof v==='number'&&!Number.isSafeInteger(v)))throw new Error('Numeric assignments must be safe integers.');input={variables:problem.variables,constraints:problem.constraints,candidate};body=checkBody(input,limits.max_body_bytes||32768);}catch(e){error('Check input: '+e.message);return;}setBusy(true);status('Verifying with Z3…','busy');const generation=viewGeneration;const started=performance.now();try{const response=await api('api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body});if(generation!==viewGeneration)return;if(typeof response.verified_outcome!=='string')throw new Error('The service returned an incomplete verifier response.');remember(input,response,performance.now()-started);status(`Verification #${selected.id} completed: ${runLabel(selected)}.`);focusReport();}catch(e){error(e.message);status('No new result recorded. Your input is preserved.');$('error').scrollIntoView?.({block:'center'});}finally{setBusy(false);}});
 
 function parseEditor(text,label){try{return JSON.parse(text,(_,v)=>{if(typeof v==='number'&&!Number.isFinite(v))throw new Error('Numbers must be finite.');return v;});}catch(e){throw new Error(`${label}: ${e.message}`);}}
 function validateProblem(problem){if(!object(problem)||!Array.isArray(problem.variables)||!Array.isArray(problem.constraints))throw new Error('Problem needs variables and constraints arrays.');const names=new Set();for(const [i,v]of problem.variables.entries()){if(!object(v)||typeof v.name!=='string'||!v.name.length||v.name.length>64)throw new Error(`variables[${i}].name must contain 1–64 characters.`);if(names.has(v.name))throw new Error(`Duplicate variable name at variables[${i}].`);names.add(v.name);}for(const [i,c]of problem.constraints.entries()){if(!object(c)||typeof c.kind!=='string')throw new Error(`constraints[${i}] needs an object with a kind.`);if('terms'in c&&(!Array.isArray(c.terms)||c.terms.some(t=>!object(t))))throw new Error(`constraints[${i}].terms must be an array of objects.`);}return problem;}
@@ -64,8 +411,428 @@ let suite=[],suiteActive=false,stopSuite=false;
 function clearSuite(){stopSuite=true;suite=[];renderSuite();}
 function setInspection(view){$('analysis-view').hidden=view!=='analysis';$('suite-view').hidden=view!=='suite';$('view-analysis').setAttribute('aria-selected',String(view==='analysis'));$('view-suite').setAttribute('aria-selected',String(view==='suite'));updateTabFocus(document.querySelector('.inspection-nav'));}
 $('clear').addEventListener('click',clearSuite);$('view-analysis').addEventListener('click',()=>setInspection('analysis'));$('view-suite').addEventListener('click',()=>setInspection('suite'));updateTabFocus(document.querySelector('.inspection-nav'));
-function renderSuite(){const rows=suite.length?suite:examples.map(e=>({title:e.title,state:'pending',expected:e.expect}));const completed=rows.filter(r=>r.response).length,matched=rows.filter(r=>r.state==='matched').length;$('suite-summary').textContent=suite.length?`${completed}/${rows.length} responses · ${matched} matched expectations`:`${rows.length} examples · not run`;$('suite-rows').innerHTML=rows.map((row,i)=>`<div class="suite-row"><span class="suite-index">${String(i+1).padStart(2,'0')}</span><div><span class="suite-title">${esc(row.title)}</span><span class="suite-code">${esc(row.response?.verified_outcome||row.error||row.expected||'No expected code')}</span></div><span class="suite-badge" data-state="${row.state}">${({pending:'Not run',running:'Running…',matched:'Matched',mismatch:'Different',recorded:'Recorded',error:'Error',skipped:'Stopped'})[row.state]}${row.response?`<br>${fmt(row.response.solver_time_ms,2)} ms`:''}${row.run?`<br><button class="micro-action" data-suite-inspect="${i}" aria-label="Inspect example ${i+1} result">Inspect →</button>`:''}</span></div>`).join('');$('suite-rows').querySelectorAll('[data-suite-inspect]').forEach(button=>button.addEventListener('click',()=>{const row=suite[Number(button.dataset.suiteInspect)];if(!row?.run)return;selected=row.run;render(selected);setInspection('analysis');$('history').value=String(selected.id);status('Inspecting an actual suite response. Your draft is unchanged.');controls();}));}
+function renderSuite(){const rows=suite.length?suite:examples.map(e=>({title:e.title,state:'pending',expected:e.expect}));const completed=rows.filter(r=>r.response).length,matched=rows.filter(r=>r.state==='matched').length;$('suite-summary').textContent=suite.length?`${completed}/${rows.length} responses · ${matched} matched expectations`:`${rows.length} examples · not run`;$('suite-rows').innerHTML=rows.map((row,i)=>`<div class="suite-row"><span class="suite-index">${String(i+1).padStart(2,'0')}</span><div><span class="suite-title">${esc(row.title)}</span><span class="suite-code">${esc(row.response?.verified_outcome||row.error||row.expected||'No expected code')}</span></div><span class="suite-badge" data-state="${row.state}">${({pending:'Not run',running:'Running…',matched:'Matched',mismatch:'Different',recorded:'Recorded',error:'Error',skipped:'Stopped'})[row.state]}${row.response?`<br>${fmt(row.response.solver_time_ms,2)} ms`:''}${row.run?`<br><button class="micro-action" data-suite-inspect="${i}" aria-label="Inspect example ${i+1} result">Inspect →</button>`:''}</span></div>`).join('');$('suite-rows').querySelectorAll('[data-suite-inspect]').forEach(button=>button.addEventListener('click',()=>{const row=suite[Number(button.dataset.suiteInspect)];if(!row?.run)return;selected=row.run;render(selected);setInspection('analysis');$('history').value=String(selected.id);status('Inspecting an actual suite response. Your draft is unchanged.');controls();$('result-title').focus();}));}
 $('suite-stop').addEventListener('click',()=>{stopSuite=true;$('suite-stop').disabled=true;status('Stopping after the current response. The in-flight solver is not cancelled.');});
-$('suite-run').addEventListener('click',async()=>{if(busy||!loaded)return;if(examples.length>8){error('This workspace limits an example suite to eight cases.');return;}error('');suite=examples.map(e=>({title:e.title,state:'pending',expected:e.expect}));suiteActive=true;stopSuite=false;const generation=viewGeneration;setBusy(true);$('suite-stop').hidden=false;$('suite-stop').disabled=false;setInspection('suite');switchPanel('result');try{for(let i=0;i<examples.length;i++){if(stopSuite){suite.slice(i).forEach(r=>r.state='skipped');break;}const e=examples[i];suite[i].state='running';renderSuite();status(`Verifying example ${i+1} of ${examples.length}…`,'busy');const started=performance.now();try{const p=validateProblem(e.problem);const input={variables:p.variables,constraints:p.constraints,candidate:e.candidate};const response=await api('api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:checkBody(input,limits.max_body_bytes||32768)});if(generation!==viewGeneration)break;if(typeof response.verified_outcome!=='string')throw new Error('Missing verifier outcome');remember(input,response,performance.now()-started);suite[i].run=selected;setInspection('suite');suite[i].response=response;suite[i].state=typeof e.expect==='string'?(response.verified_outcome===e.expect?'matched':'mismatch'):'recorded';}catch(e){if(generation!==viewGeneration)break;suite[i].state='error';suite[i].error=e.message;stopSuite=true;}}renderSuite();if(generation===viewGeneration)status(stopSuite?'Suite stopped. Unsent cases are marked Stopped.':'Suite complete. Inspect each actual outcome below.');}finally{suiteActive=false;$('suite-stop').hidden=true;setBusy(false);}});
+$('suite-run').addEventListener('click',async()=>{if(busy||!loaded)return;if(examples.length>8){error('This workspace limits an example suite to eight cases.');return;}error('');suite=examples.map(e=>({title:e.title,state:'pending',expected:e.expect}));suiteActive=true;stopSuite=false;const generation=viewGeneration;setBusy(true);$('suite-stop').hidden=false;$('suite-stop').disabled=false;setInspection('suite');switchPanel('result');$('result-title').focus();try{for(let i=0;i<examples.length;i++){if(stopSuite){suite.slice(i).forEach(r=>r.state='skipped');break;}const e=examples[i];suite[i].state='running';renderSuite();status(`Verifying example ${i+1} of ${examples.length}…`,'busy');const started=performance.now();try{const p=validateProblem(e.problem);const input={variables:p.variables,constraints:p.constraints,candidate:e.candidate};const response=await api('api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:checkBody(input,limits.max_body_bytes||32768)});if(generation!==viewGeneration)break;if(typeof response.verified_outcome!=='string')throw new Error('Missing verifier outcome');remember(input,response,performance.now()-started);suite[i].run=selected;setInspection('suite');suite[i].response=response;suite[i].state=typeof e.expect==='string'?(response.verified_outcome===e.expect?'matched':'mismatch'):'recorded';}catch(e){if(generation!==viewGeneration)break;suite[i].state='error';suite[i].error=e.message;stopSuite=true;}}renderSuite();if(generation===viewGeneration)status(stopSuite?'Suite stopped. Unsent cases are marked Stopped.':'Suite complete. Inspect each actual outcome below.');}finally{suiteActive=false;$('suite-stop').hidden=true;setBusy(false);}});
+
+// Only explicit clicks submit bundled examples. Draft previews never call the server.
+function sampleChoices(){
+  const area=$('samples');
+  area.replaceChildren();
+  for(const {item,caption,detail} of availableSamples()){
+    if(!item)continue;
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.lock='';
+    button.innerHTML='<span><strong>'+esc(caption)+'</strong><small>'+esc(detail)+'</small></span><i aria-hidden="true">→</i>';
+    button.setAttribute('aria-description',$('sample-label').innerText);
+    button.addEventListener('click',()=>{
+      if(!loaded||busy)return;
+      const index=examples.indexOf(item);
+      if(index<0)return;
+      $('preset').value=String(index);
+      show(index);
+      switchPanel('input');
+      $('go').click();
+    });
+    area.appendChild(button);
+  }
+  $('sample-row').hidden=!area.childElementCount;
+}
+function previewStats(rows){
+  return '<div class="draft-grid">'+rows.map(([value,label])=>'<div><b>'+esc(value)+'</b><small>'+esc(label)+'</small></div>').join('')+'</div>';
+}
+function refreshDraft(){
+  if(!loaded||!$('empty')||$('empty').hidden)return;
+  $('draft-info').innerHTML=draftPreview();
+}
+$('input-pane').addEventListener('input',refreshDraft);
+$('input-pane').addEventListener('change',refreshDraft);
+$('download-run').addEventListener('click',()=>{
+  if(!selected||busy)return;
+  const uri=URL.createObjectURL(new Blob([JSON.stringify(selected,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=uri;
+  a.download='smt-verify-run-'+selected.id+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(uri),1000);
+});
+function availableSamples(){
+  const find=id=>examples.find(item=>item.id===id);
+  return [
+    {item:find('certified'),caption:'Assignment',detail:'Check values'},
+    {item:find('violation'),caption:'Conflict',detail:'Find the error'},
+    {item:find('false_unsat'),caption:'No solution?',detail:'Test the claim'}
+  ];
+}
+function draftPreview(){
+  try{
+    const {problem,candidate}=readEditors();
+    return previewStats([[problem.variables.length,'Variables'],[problem.constraints.length,'Constraints'],[candidate.status.toUpperCase(),'Claim']]);
+  }catch{return '<p class="draft-note">Correct the draft to preview its constraints.</p>';}
+}
+// The submitted integers can be displayed exactly. The solver response is
+// authoritative for all other cases, including constraints omitted here.
+function arithmetic(run){
+  const witness=run.response.sat_witness;
+  const values=object(witness)?witness:run.input.candidate?.assignment;
+  if(!object(values)||!Array.isArray(run.input.constraints))return '';
+  const relation={'=':(a,b)=>a===b,'<=':(a,b)=>a<=b,'>=':(a,b)=>a>=b,'<':(a,b)=>a<b,'>':(a,b)=>a>b,'!=':(a,b)=>a!==b};
+  const rows=[];
+  for(const [index,c] of run.input.constraints.entries()){
+    if(!object(c)||c.kind!=='linear_ineq'||!Array.isArray(c.terms)||!Object.hasOwn(relation,c.relation)||
+       !Number.isSafeInteger(c.rhs)||!Number.isSafeInteger(c.offset??0)||
+       !c.terms.every(t=>object(t)&&Number.isSafeInteger(t.coefficient)&&Number.isSafeInteger(values[t.variable])))continue;
+    const terms=c.terms.map(t=>BigInt(t.coefficient)*BigInt(values[t.variable]));
+    if(c.offset||!terms.length)terms.push(BigInt(c.offset||0));
+    const total=terms.reduce((a,b)=>a+b,0n);
+    const valid=relation[c.relation](total,BigInt(c.rhs));
+    const expression=terms.map((n,i)=>i===0?String(n):n<0?' − '+String(-n):' + '+String(n)).join('');
+    const label=c.constraint_id||'c'+(index+1);
+    rows.push('<div class="calculation" data-conflict="'+(!valid)+'"><div><b>'+esc(label)+' · '+String(total)+' '+esc(c.relation)+' '+String(c.rhs)+'</b><small>'+expression+' = '+String(total)+'</small></div><span>'+(valid?'Holds':'Conflict')+'</span></div>');
+  }
+  if(!rows.length)return '';
+  return '<section class="report-table"><h3>'+ (object(witness)?'Check the returned witness':'Check the submitted values')+'</h3><p class="hint">Substitution into the integer constraints below. The solver verdict also accounts for variable bounds.</p>'+rows.join('')+'</section>';
+}
+
+
+// Keep the browser-side grammar deliberately small. Reject the entire draft
+// on the first invalid line. The solver receives typed data only.
+function parseRules(text) {
+  if(text.length>1500) throw new Error('Keep the text under 1,501 characters.');
+  const names=new Map(), constraints=[];
+  const relations={'equals':'=', 'is at least':'>=', 'is at most':'<='};
+  for(const [index,raw] of text.split('\n').entries()) {
+    if(!raw.trim())continue;
+    const line=raw.trim().replace(/\.$/,'').replace(/\s+/g,' ').toLowerCase();
+    const fail=msg=>{throw new Error(`Line ${index+1}. ${msg}`);};
+    const integer=token=>{
+      const number=Number(token);
+      if(!Number.isSafeInteger(number)||Math.abs(number)>1000)fail('Use integers from -1000 to 1000.');
+      return number;
+    };
+    const bounds=/^([a-z][a-z0-9]{0,15}) is between (-?\d+) and (-?\d+)$/.exec(line);
+    if(bounds) {
+      const name=bounds[1];
+      if(names.size>=8)fail('Use up to 8 variables.');
+      if(names.has(name))fail(`${name} is already declared.`);
+      if(Object.hasOwn(Object.prototype,name))fail('Choose a different variable name.');
+      const lower=integer(bounds[2]),upper=integer(bounds[3]);
+      if(lower>upper)fail('Put the lower bound first.');
+      names.set(name,{name,domain:'int',bounds:{lower,upper}});
+      continue;
+    }
+    const comparison=/^(.+) (equals|is at least|is at most) (-?\d+)$/.exec(line);
+    if(!comparison)fail('Use a range or a supported comparison. Check the grammar below.');
+    if(constraints.length>=12)fail('Use up to 12 comparisons.');
+    const parts=comparison[1].split(/ (plus|minus) /);
+    if(parts.length>15)fail('Use up to 8 terms in a comparison.');
+    const terms=[];
+    for(let i=0;i<parts.length;i+=2) {
+      const term=/^(?:(-?\d+) times )?([a-z][a-z0-9]{0,15})$/.exec(parts[i]);
+      if(!term)fail('Use a name or a term such as “2 times red”.');
+      const variable=term[2];
+      if(!names.has(variable))fail(`Declare ${variable} first with “${variable} is between 0 and 9”.`);
+      const sign=parts[i-1]==='minus'?-1:1;
+      terms.push({variable,coefficient:sign*integer(term[1]??'1')});
+    }
+    constraints.push({constraint_id:`c${constraints.length+1}`,kind:'linear_ineq',terms,
+      relation:relations[comparison[2]],offset:0,rhs:integer(comparison[3])});
+  }
+  if(!constraints.length)throw new Error('Declare an integer and add at least one comparison.');
+  return {variables:[...names.values()],constraints};
+}
+function equations(problem) {
+  const row=(id,body)=>`<div class="formal-line"><small>${esc(id)}</small>${esc(body)}</div>`;
+  let html=problem.variables.map(v=>row('ℤ',`${v.bounds.lower} ≤ ${v.name} ≤ ${v.bounds.upper}`)).join('');
+  for(const c of problem.constraints) {
+    const expression=c.terms.map(({coefficient:n,variable:v},i)=>{
+      const sign=i===0?(n<0?'−':''):(n<0?' − ':' + ');
+      return sign+(Math.abs(n)===1?'':Math.abs(n)+'·')+v;
+    }).join('');
+    const relation={'=':'=', '<=':'≤', '>=':'≥'}[c.relation];
+    html+=row(c.constraint_id,`${expression} ${relation} ${c.rhs}`);
+  }
+  return html;
+}
+function previewRules(){
+  $('rule-status').textContent='';
+  try{
+    const problem=parseRules($('rules').value);
+    $('formal').innerHTML=equations(problem);
+    $('rules').removeAttribute('aria-invalid');
+    $('rule-error').textContent='';
+  }catch(e){
+    $('formal').replaceChildren();
+    $('rules').setAttribute('aria-invalid','true');
+    $('rule-error').textContent=e.message;
+  }
+  toolLocks();
+}
+function toolLocks(){
+  const blocked=busy||!loaded||!!$('rule-error').textContent;
+  $('rules-solve').disabled=blocked;
+  $('rules-try').disabled=blocked;
+  document.querySelectorAll('[data-replay]').forEach(b=>b.disabled=busy||!loaded);
+}
+$('rules').addEventListener('input',previewRules);
+$('rules-reset').addEventListener('click',()=>{
+  $('rules').value=$('rules').defaultValue;
+  previewRules();
+  $('rules').focus();
+});
+
+const tools=['verify','rules','study'];
+function openTool(active,focus=false){
+  for(const name of tools){
+    $(name+'-pane').hidden=name!==active;
+    $('open-'+name).setAttribute('aria-selected',String(name===active));
+  }
+  updateTabFocus($('lab-modes'));
+  if(focus){
+    $('open-'+active).focus();
+    if(active==='study'&&guided?.title.includes('0184'))$('repair-example').scrollIntoView?.({block:'start'});
+  }
+}
+for(const name of tools)$('open-'+name).addEventListener('click',()=>openTool(name));
+$('quick-study').addEventListener('click',()=>openTool('study',true));
+updateTabFocus($('lab-modes'));
+
+// A guided case is separate from the fixed regression suite. Reset restores
+// its original claim, even after editing. Never label edited values as recorded.
+let guided=null;
+function loadGuided(problem,candidate,source,title){
+  guided={problem,candidate,source,title,blurb:title};
+  let option=$('guided-option');
+  if(!option){
+    option=document.createElement('option');
+    option.id='guided-option';
+    option.value='-1';
+    $('preset').append(option);
+  }
+  option.textContent=title;
+  show(-1);
+  switchPanel('input');
+  setInspection('analysis');
+  openTool('verify');
+}
+function showOrigin(item){
+  $('origin-bar').hidden=item!==guided||item.source==='verify';
+  $('sample-row').hidden=!$('samples').childElementCount;
+  if(item!==guided)return;
+  $('origin-name').textContent=item.title;
+  $('return-tool').textContent=item.source==='rules'?'← Back to rules':'← Back to study';
+}
+$('return-tool').addEventListener('click',()=>openTool(guided.source,true));
+$('rules-try').addEventListener('click',()=>{
+  if(busy||!loaded)return;
+  const problem=parseRules($('rules').value);
+  const assignment=Object.fromEntries(problem.variables.map(v=>[v.name,v.bounds.lower]));
+  loadGuided(problem,{status:'sat',assignment},'rules','Your rules · starts at lower bounds');
+  $('answer-0').focus();
+});
+function focusReport(){
+  $('result-title').focus();
+  const target=$('origin-bar').hidden?$('result-title'):$('origin-bar');target.scrollIntoView?.({block:'start'});
+}
+
+// Check impossibility first to obtain a counter-witness through the bounded
+// API. Verify that witness independently. Retain actual responses in history.
+async function solveAndCheck(previous=null){
+  if(busy||!loaded)return;
+  const fromRules=!previous;
+  const note=$(fromRules?'rule-status':'repair-error');
+  const generation=viewGeneration;
+  const {variables,constraints}=previous?.input||parseRules($('rules').value);
+  const problem={variables,constraints};
+  const verify=async(candidate)=>{
+    const input={...problem,candidate};
+    const body=checkBody(input,limits.max_body_bytes||32768);
+    const started=performance.now();
+    const response=await api('api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body});
+    if(generation!==viewGeneration)return null;
+    if(typeof response.verified_outcome!=='string')throw new Error('Incomplete response from Z3.');
+    return {input,response,elapsed:performance.now()-started};
+  };
+  setBusy(true);
+  note.dataset.error='false';
+  note.textContent='Looking for a solution…';
+  try{
+    let probe=null,result=null;
+    let witness=previous?.response.sat_witness;
+    if(!object(witness)){
+      probe=await verify({status:'unsat'});
+      if(!probe)return;
+      witness=probe.response.sat_witness;
+      if(probe.response.verified_outcome==='FALSE_UNSAT_CLAIM'){
+        if(!object(witness))throw new Error('Z3 did not return an assignment. Try again.');
+      }else{
+        result=probe;
+      }
+    }
+    if(!result){
+      note.textContent='Checking the returned values…';
+      result=await verify({status:'sat',assignment:witness});
+      if(!result)return;
+    }
+    const sameProblem=guided&&JSON.stringify(guided.problem)===JSON.stringify(problem);
+    const source=fromRules?'rules':sameProblem?guided.source:'verify';
+    const label=fromRules?'Your rules':`Solver check of run #${previous.id}`;
+    note.textContent='';
+    // Nothing replaces a draft before all expected requests have finished.
+    setBusy(false);
+    loadGuided(problem,result.input.candidate,source,label);
+    if(probe&&probe!==result)remember(probe.input,probe.response,probe.elapsed);
+    remember(result.input,result.response,result.elapsed);
+    let message='The solver tested whether a solution exists.';
+    if(result.response.verified_outcome==='CERTIFIED_SAT'){
+      message='Z3 found a solution and a separate check verified its values.';
+      const before=previous?.input.candidate.assignment;
+      if(object(before)){
+        const changes=Object.entries(witness).filter(([key,value])=>before[key]!==value)
+          .map(([key,value])=>`${key} ${before[key]??'missing'} → ${value}`);
+        const extra=Object.keys(before).filter(key=>!Object.hasOwn(witness,key)).map(key=>key+' removed');
+        message+=' Changes from run #'+previous.id+' · '+changes.concat(extra).join(', ')+'. This need not be the closest solution.';
+      }
+    }else if(result.response.verified_outcome!=='CERTIFIED_UNSAT'){
+      message='The check did not certify a solution. Inspect the solver outcome below.';
+    }
+    status(message);
+    focusReport();
+  }catch(e){
+    if(generation===viewGeneration){
+      note.dataset.error='true';
+      note.textContent=e.message+' No new result saved.';
+    }
+  }finally{
+    setBusy(false);
+  }
+}
+$('rules-solve').addEventListener('click',()=>solveAndCheck());
+$('repair').addEventListener('click',()=>solveAndCheck(selected));
+function repairButton(outcome){
+  const hasWitness=outcome==='FALSE_UNSAT_CLAIM';
+  $('repair').hidden=!hasWitness&&!['FAILED_CERTIFICATION','REJECTED_DOMAIN'].includes(outcome);
+  $('repair').textContent=hasWitness?'Verify the returned solution →':'Find and verify a solution →';
+  $('repair-error').textContent='';
+}
+
+
+// The embedded payload is reproduced by replay_pilot.py from pinned evidence.
+// Only evaluated, typed pilot claims have a live recheck action.
+const study=JSON.parse($('pilot-data').textContent);
+const strategies={
+  one_shot:'One shot', multi_no_feedback:'No feedback', multi_generic_feedback:'Generic feedback',
+  multi_unsat_core_feedback:'Conflict feedback', cd_vgs_core_rank:'Core ranking'
+};
+const armPair=['cd_vgs_core_rank','multi_no_feedback'];
+const symbols={
+  FAILED_SCHEMA_VALIDATION:['×','Invalid format',''],
+  CERTIFIED_SAT:['✓','Verified assignment','ok'],
+  FALSE_UNSAT_CLAIM:['∅','False claim of impossibility','bad'],
+  SKIPPED:['·','Skipped after success','skipped']
+};
+function timeline(moves){
+  let html='';
+  for(let r=0;r<4;r++){
+    const group=moves.slice(r*4,r*4+4);
+    const labels=group.map(m=>symbols[m.code][1]);
+    const cells=group.length?group.map(({code})=>{
+      const [glyph,title,tone]=symbols[code];
+      return `<i class="${tone}" title="${title}">${glyph}</i>`;
+    }).join(''):'<i></i>'.repeat(4);
+    html+=`<div class="trace-round" role="img" aria-label="Round ${r+1}. ${labels.join(', ')||'Not run'}">
+      <span>Round ${r+1}</span><div aria-hidden="true" class="${group.length?'':'inactive'}">${cells}</div></div>`;
+  }
+  return html;
+}
+function plotSeed(seed){
+  for(const b of $('seed').children)b.setAttribute('aria-pressed',String(b.textContent===seed));
+  const pair=study.traces[seed];
+  const winner=armPair.find(arm=>pair[arm].some(m=>m.code==='CERTIFIED_SAT'));
+  $('traces').replaceChildren();
+  for(const arm of armPair){
+    const moves=pair[arm];
+    const index=moves.findIndex(m=>m.candidate);
+    const candidate=moves[index]?.candidate;
+    const won=arm===winner;
+    const title=strategies[arm];
+    const round=Math.floor(index/4)+1,slot=index%4+1;
+    const caption=arm===armPair[0]?'Use ranked failures to guide the next round.':'Generate again without solver feedback.';
+    const where=candidate?`Round ${round} · answer ${slot}`:'All 16 answers failed the format check.';
+    const values=won?Object.entries(candidate.assignment).map(([name,n])=>`${name}=${n}`).join('  '):
+      candidate?'Claimed no solution exists.':'No eligible claim reached Z3.';
+    const card=document.createElement('section');
+    card.innerHTML=`<div class="trace-title"><h3>${title}</h3>
+        <span class="${won?'ok':'bad'}">${won?'Verified':'Limit reached'}</span></div>
+      <p class="hint">${caption}</p><div class="trace-key">${timeline(moves)}</div>
+      <div class="trace-body"><b>${where}</b><p class="trace-math">${esc(values)}</p></div>`;
+    if(candidate){
+      const button=document.createElement('button');
+      button.className=won?'primary':'secondary';
+      button.dataset.lock='';
+      button.dataset.replay=arm;
+      button.textContent=won?'Recheck assignment →':'Challenge the claim →';
+      button.addEventListener('click',()=>{
+        if(!loaded||busy)return;
+        const {variables,constraints}=study.task;
+        loadGuided({variables,constraints},candidate,'study',`Seed ${seed} · ${title} · ${where}`);
+        $('go').click();
+      });
+      card.append(button);
+    }
+    $('traces').append(card);
+  }
+  $('insight').textContent=seed==='17'?
+    'Without feedback, all 16 answers failed the format check. Core ranking found the same assignment as in seed 43.':
+    `${strategies[winner]} succeeded on seed ${seed}. Try seed ${seed==='43'?'29':'43'} to see the winner change.`;
+  toolLocks();
+}
+function bar(label,n,total,paired=false,ratio=false){
+  return `<div class="study-bar" data-paired="${paired}">${esc(label)}
+    <span aria-hidden="true"><i style="width:${100*n/total}%"></i></span>
+    <b>${n}${ratio?'/'+total:''}</b></div>`;
+}
+for(const button of $('seed').children)button.addEventListener('click',()=>plotSeed(button.textContent));
+$('study-problem').innerHTML=equations(study.task);
+$('bars').innerHTML=Object.entries(strategies).map(([arm,label])=>bar(label,study.sat[arm],90,armPair.includes(arm),true)).join('');
+const verdicts={
+  CERTIFIED_SAT:'Valid assignment', CERTIFIED_UNSAT:'Infeasible problem',
+  FALSE_UNSAT_CLAIM:'False UNSAT claim', FAILED_CERTIFICATION:'Invalid assignment'
+};
+$('audit-totals').innerHTML=Object.entries(verdicts).map(([code,label])=>bar(label,study.counts.evaluated[code],819)).join('');
+function renderRepairTrace() {
+  const {task,answers}=study.repair;
+  const equationsToTrack=task.constraints.filter(c=>['c3','c6'].includes(c.constraint_id));
+  $('repair-equation').innerHTML=equations({variables:[],constraints:equationsToTrack});
+  for(const {round,slot,candidate} of answers) {
+    const values=candidate.assignment;
+    const checks=equationsToTrack.map(c=>{
+      const left=c.terms.reduce((sum,t)=>sum+t.coefficient*values[t.variable],c.offset);
+      return `<span class="${left===c.rhs?'ok':'bad'}">${esc(c.constraint_id)} · ${left} ${left===c.rhs?'=':'≠'} ${c.rhs}</span>`;
+    }).join('');
+    const row=document.createElement('div');
+    row.className='repair-step';
+    row.innerHTML=`<b>Round ${round} · answer ${slot}</b>
+      <p class="trace-math">${esc(Object.entries(values).map(([k,v])=>k+'='+v).join(' '))}</p>
+      <div class="repair-checks">${checks}</div>`;
+    const button=document.createElement('button');
+    button.dataset.replay='repair';
+    button.dataset.lock='';
+    button.className='secondary';
+    button.textContent=`Recheck round ${round} →`;
+    button.addEventListener('click',()=>{
+      const {variables,constraints}=task;
+      loadGuided({variables,constraints},candidate,'study',`Core ranking · 0184 · Round ${round} · answer ${slot}`);
+      $('go').click();
+    });
+    row.append(button);
+    $('repair-trace').append(row);
+  }
+}
+renderRepairTrace();
+plotSeed('43');
+previewRules();
+
 
 boot();})();</script></body></html>

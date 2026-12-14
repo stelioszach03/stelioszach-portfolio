@@ -9,13 +9,13 @@
   "files": [
     {
       "destination": "NOTICE",
-      "bytes": 2809,
-      "sha256": "627f260a7db5be54e4e0ab9af15fd3e54ea1f2403f972e72000dbee6a302f62b"
+      "bytes": 3160,
+      "sha256": "1e596b1359e71b03dea7ef46f1744af26e6ce1269070a8690d5fdc137f58312a"
     },
     {
       "destination": "README.md",
-      "bytes": 15644,
-      "sha256": "bb088893fb6dc498427674be064aca4fe41cd48c67767ab1936abb7424d87028"
+      "bytes": 17021,
+      "sha256": "e733a06148a44267909f3f7de5885a3144f5f96fbd9f5725650219246de5f43d"
     },
     {
       "destination": "deid/LICENSE.upstream",
@@ -29,8 +29,8 @@
     },
     {
       "destination": "deid/data/examples.json",
-      "bytes": 2029,
-      "sha256": "b6b1a6cfbfd0918ab4c3643bcc6d6706b7dab4d0f716abce4659c5f4c32e248c"
+      "bytes": 3385,
+      "sha256": "15418acf84cf8daa2a0c404290c438186fa1010f39130eae787b200b5b73a6ec"
     },
     {
       "destination": "deid/requirements.txt",
@@ -39,13 +39,13 @@
     },
     {
       "destination": "deid/service.py",
-      "bytes": 8405,
-      "sha256": "436479cde4b4f23431ef382530902cb3bf6d95e8efce8b988e0f2aedf3c47666"
+      "bytes": 8402,
+      "sha256": "4608d5e5d778e83b724fb6de72fbea31f4f507d8d05a330739d45837631f4ed6"
     },
     {
       "destination": "deid/static/index.html",
-      "bytes": 40903,
-      "sha256": "e106f675300d03d3076077e764789654e15969537b552a268a062cd50d51b72c"
+      "bytes": 55577,
+      "sha256": "084b9fa93c9ef34729bbde59f39c002da8c2f1715e193fd7da09b51210f6ee9f"
     },
     {
       "destination": "deid/vendor/app/__init__.py",
@@ -69,8 +69,8 @@
     },
     {
       "destination": "deid/vendor/app/deid/engine.py",
-      "bytes": 5355,
-      "sha256": "f1a07599873b1e4affccb105c62c16ae4d48702405bd404a1be22d29036e3ed9"
+      "bytes": 5534,
+      "sha256": "6f9582a9e52ff8840514209faed2bd555f3d5e28fd0b0c009234b0b9016e6b98"
     },
     {
       "destination": "deid/vendor/app/deid/policies.py",
@@ -79,8 +79,8 @@
     },
     {
       "destination": "deid/vendor/app/deid/recognizers.py",
-      "bytes": 6807,
-      "sha256": "bdbb1633e18eabde7576b3e4cd19e3e1dec82c011453e19c044776899c2afe19"
+      "bytes": 11101,
+      "sha256": "6c8d12a3bb5c95ec29efaa0b83557844ceea5528330c98d0f1ae82c22ec3d203"
     },
     {
       "destination": "deid/vendor/app/deid/regex_rules.py",
@@ -94,8 +94,8 @@
     },
     {
       "destination": "fraud-graph/artifacts/models/edge_model.pt",
-      "bytes": 8806,
-      "sha256": "3ba36ca9c297d3756bc5f03277e473260c475b2572705e7b59c3f2eef473ae89"
+      "bytes": 9209,
+      "sha256": "68ddc82c4d19741e2d617b570daab0254dd2a9de612ace9a3ba85cc39b817023"
     },
     {
       "destination": "fraud-graph/async_worker.py",
@@ -114,18 +114,18 @@
     },
     {
       "destination": "fraud-graph/service.py",
-      "bytes": 11713,
-      "sha256": "e4061d20b883e6e2865bd0e076fe54aa5cf2c067a3ca3340b64fa10338181177"
+      "bytes": 10345,
+      "sha256": "548ba36eecdfab319528a2337ce9228d715e415630d7107917f6964759966a3e"
     },
     {
       "destination": "fraud-graph/static/index.html",
-      "bytes": 38289,
-      "sha256": "1400db35b62b884f639f2d7f6218890574e6b0ccba5b0e69dc81d915d56feabf"
+      "bytes": 71905,
+      "sha256": "1941b92794c9ec1784a4ae02128adb2c6a10e575b564fc42ab8773976db79a68"
     },
     {
       "destination": "fraud-graph/train_model.py",
-      "bytes": 3000,
-      "sha256": "9c4996d3e7605ede32889b9cef423abb1e65453881ca41af1eb995e2b045f33e"
+      "bytes": 3292,
+      "sha256": "063145eaa301a70f71b986c4cd4a268f6bdbc43b8db372e8321338beeb428c4e"
     },
     {
       "destination": "fraud-graph/vendor/app/__init__.py",
@@ -139,28 +139,28 @@
     },
     {
       "destination": "fraud-graph/vendor/app/services/explain.py",
-      "bytes": 1574,
-      "sha256": "7dc45a0b15b08d83e13b933ff232556d81fa70d32b9c6028aa37f0d8686751d5"
+      "bytes": 2194,
+      "sha256": "fceca32402c0ed2fbd2c36faa9a83592dd9fb1c3d5e852e503bf647710ce208f"
     },
     {
       "destination": "fraud-graph/vendor/app/services/feature_engineering.py",
-      "bytes": 3516,
-      "sha256": "ce2e9748886e773203a002b8a4d44371e6c3efb06d6ed0ed02c15e4ab7065547"
+      "bytes": 3767,
+      "sha256": "6783e8a3fc727adcb800c0fb40ab661604c70dc78861a76810cf6cc2b1c430ba"
     },
     {
       "destination": "fraud-graph/vendor/app/services/graph_store.py",
-      "bytes": 11080,
-      "sha256": "46b297b4992ba17c3242f2a0cea12c460e1c64f4c047d700de9a14c6137fb01e"
+      "bytes": 11287,
+      "sha256": "01c905a1cf0fdf923074225e16df4c5296c778df4c119e26157f01aa26d8e204"
     },
     {
       "destination": "fraud-graph/vendor/app/services/scoring.py",
-      "bytes": 4859,
-      "sha256": "f20e191af22d24d70c2db9ce13fc8d252fb88b5662f58a0d90e4c3093851bc1c"
+      "bytes": 4937,
+      "sha256": "ed0e4353d77fea849d572df6806e32c5cce711c2f4c3f4a5af17f84854bcf149"
     },
     {
       "destination": "fraud-graph/vendor/app/services/simulator.py",
-      "bytes": 1822,
-      "sha256": "e2e9536118ca16fff08074f6b79d42317bcd449b3316216bcd905ab14db31969"
+      "bytes": 1986,
+      "sha256": "d03cb3f40a32969f5163ccfaf4e847473e9ab5a58c96f4a979a9921eef4b77fd"
     },
     {
       "destination": "fraud-graph/vendor/app/settings.py",
@@ -344,8 +344,8 @@
     },
     {
       "destination": "mta-scan/static/index.html",
-      "bytes": 132928,
-      "sha256": "2b6d17bc5448d9cb51b587121913e53b09daf10cfebaaa5071358817b31ea9e6"
+      "bytes": 137706,
+      "sha256": "46655f2299f1f122b597f405331505f5ccca9d84a021717d793b570c00a19657"
     },
     {
       "destination": "mta-scan/static/map-config.example.json",
@@ -445,7 +445,7 @@
     {
       "destination": "package-lock.json",
       "bytes": 21090,
-      "sha256": "e23ce32e55f6d1f7d24c360721beaec24cf9de364d5b9863d4a662946a2466d1"
+      "sha256": "c1d970721c346599223be2779e310fa81e845f0d98fd386291512bb3de508bf7"
     },
     {
       "destination": "package.json",
@@ -474,8 +474,8 @@
     },
     {
       "destination": "service-tests/test_fraud_neighborhood.py",
-      "bytes": 2679,
-      "sha256": "aaf1ee82eb6c6c248c230c0f0ee14c3b313ff0940d3fce18aea11503d25fcebb"
+      "bytes": 2825,
+      "sha256": "e4c469d1db62020b51e5cff7e2dbbfdb3b3f9234c1982b460cd22e71ebb5da97"
     },
     {
       "destination": "service-tests/test_fraud_snapshot_routes.py",
@@ -514,8 +514,8 @@
     },
     {
       "destination": "smt-verify/static/index.html",
-      "bytes": 42828,
-      "sha256": "eb95b5e43b3f82604b5d6d49f60abfd68bb0a5dc6127ace7272f8a1cd7acd180"
+      "bytes": 95778,
+      "sha256": "071b0737b00547697c99d7afe8069fbe8419622fa1597de0c498d75f16948842"
     },
     {
       "destination": "smt-verify/vendor/cegvr/__init__.py",
@@ -569,13 +569,13 @@
     },
     {
       "destination": "tests/temporal-ui.test.mjs",
-      "bytes": 3381,
-      "sha256": "71eeb65a0fc57db1ebe06d1fb8961115c664309a500d7fd2382fae8161ae2487"
+      "bytes": 3826,
+      "sha256": "c24c9f049b63fda2ac4e772491b8ab4f395f92e350aad8b7d55531339c28696a"
     },
     {
       "destination": "tests/test_sources.py",
       "bytes": 4119,
-      "sha256": "4086cb3cff44e123eb4788f14bf195dfa101b4ef152001588442f82574320a3c"
+      "sha256": "9a0579c6bd3b40e1dedb815150b1709b7263d03a2d80f190be21bb1949674de5"
     },
     {
       "destination": "tests/test_worker_serialization.py",
@@ -599,18 +599,18 @@
     },
     {
       "destination": "tests/ui/mta-map-ui.test.mjs",
-      "bytes": 8290,
-      "sha256": "e73b1ef0d7e37335108f0cadc55270c5afa2d6ba607283f4a4e24159e0cce48c"
+      "bytes": 8278,
+      "sha256": "0561a30913518cfa7518184d2409b1bd620cd9742b21fd70818742d44a7a442c"
     },
     {
       "destination": "tests/ui/workspace-ui.test.mjs",
-      "bytes": 14754,
-      "sha256": "3303fe267efb765f0184014d8535a28e1d51c50833690f1fb93d4d179d377e03"
+      "bytes": 14962,
+      "sha256": "82707698003950c2cb3c81926cf5cc4636b599b5817000c1d2e213f56dc942d7"
     },
     {
       "destination": "tests/workspace-ui.test.mjs",
-      "bytes": 14591,
-      "sha256": "cd54297e8cd17fb52b3cb33bfc570c4998f52c155551183dd8fae3f879427eeb"
+      "bytes": 15727,
+      "sha256": "112be026ab86df7e2e5311c8b7c8367d539e65a0afe980cc9c174a865263f3f6"
     },
     {
       "destination": "tests/test_deid_structured_precedence.py",
@@ -684,23 +684,23 @@
     },
     {
       "destination": "mta-scan/static/graph-study.js",
-      "bytes": 9388,
-      "sha256": "156397942bd9649d1bf57fa99f2c6f64addcb894b6636019a1694aa64eefbd6a"
+      "bytes": 15534,
+      "sha256": "ec4e865d4ba61f4c94ce2a0f6d1d17ce41f29d09c4897e9e62a0c300af8dbcbd"
     },
     {
       "destination": "mta-scan/static/history.css",
-      "bytes": 13462,
-      "sha256": "43f3ce47b95b6ef8f2910ec60be0ce5a41bb9755863a236316d8f92362a0d23a"
+      "bytes": 13954,
+      "sha256": "9371b6a5b5e439ec8a9a99da69361cea2614b80084626dab0c0a1f17bcbf5759"
     },
     {
       "destination": "mta-scan/static/history.js",
-      "bytes": 27232,
-      "sha256": "9b7c478e58cab3cc669e715581dcda4a5b68245e5c64fa37c5e634016ca0b15b"
+      "bytes": 28048,
+      "sha256": "9a51c6afc7a186a28112ded7d8e5d2910d9e95399d217405dc96768c482d8eaf"
     },
     {
       "destination": "mta-scan/static/results.js",
-      "bytes": 10677,
-      "sha256": "52e891a6c9c4be6c85d564c0a04256032d34cb2470ffeaeafd24d0778216e005"
+      "bytes": 10878,
+      "sha256": "468c7b32babaa103579196a6f48cf2dc0613bae168d27f7c0a46db6e9a3c0f0d"
     },
     {
       "destination": "mta-scan/tests/test_collector_identity.py",
@@ -714,13 +714,13 @@
     },
     {
       "destination": "tests/mta-study-views.test.mjs",
-      "bytes": 10552,
-      "sha256": "002ad581bd3491969d4192f8c82c8902581e173d9a5421c8001f6aa218babcb6"
+      "bytes": 13323,
+      "sha256": "1b47123f66988319ca6edd3cd568d5ab1b529f23b342cf6d0fbbcc95dfb67bb8"
     },
     {
       "destination": "tests/ui/mta-history-ui.test.mjs",
-      "bytes": 12325,
-      "sha256": "03e4443b48dd53093a372e139b20a2216e6f4b1cc2fca370c3675f0d1a269577"
+      "bytes": 13139,
+      "sha256": "1a887716e365eb3088d8f6a9f586497cddc928d8d3c3946e8b64ebc8309f1d6e"
     },
     {
       "destination": "mta-scan/service_alerts_view.py",
@@ -766,6 +766,106 @@
       "destination": "mta-scan/tests/test_startup_history.py",
       "bytes": 4035,
       "sha256": "bb399a88e61296397b489d2df902b76a231e95f3652862b632dba7868eb73670"
+    },
+    {
+      "destination": "deid/vendor/app/deid/context_tagger.py",
+      "bytes": 5532,
+      "sha256": "8eda2b29881ad30b3afa15ed9eadb00392a051f1dd473793de305c93afdd9bd3"
+    },
+    {
+      "destination": "deid/vendor/app/deid/context_weights.json",
+      "bytes": 184490,
+      "sha256": "18dfc249e4b64cf6f1dc2dadaa209ffd0104130c955acfac9dcb7da0ce239d92"
+    },
+    {
+      "destination": "fraud-graph/research/PROTOCOL.md",
+      "bytes": 1370,
+      "sha256": "982d80f51c19e611d99922f41e4c3ee5a8baae96b22110061911a580d6de9237"
+    },
+    {
+      "destination": "fraud-graph/research/README.md",
+      "bytes": 5463,
+      "sha256": "9a0e18ba345ddff7efd02e43dc653b6ed7cb5e190709851114cfa4dded999723"
+    },
+    {
+      "destination": "fraud-graph/research/benchmark.py",
+      "bytes": 5818,
+      "sha256": "e837616143ae40c874229b54c9244f5e7fabfc9148c8805709f759701cce4597"
+    },
+    {
+      "destination": "fraud-graph/research/prepare_elliptic.py",
+      "bytes": 1524,
+      "sha256": "273521bef37c0462f91bf0921f5367b038a37a0b42a3751b466b621637478617"
+    },
+    {
+      "destination": "fraud-graph/research/results.json",
+      "bytes": 24758,
+      "sha256": "2a774ca8c8bf5bae32f71911a60df0d1c407bb3730a9e9b6f883bb617301457c"
+    },
+    {
+      "destination": "fraud-graph/research/test_benchmark.py",
+      "bytes": 1015,
+      "sha256": "64e75e26a6044d312e64d90123d7995778b5feb582d350132668126a45b2c4f5"
+    },
+    {
+      "destination": "mta-scan/static/data/network-results.json",
+      "bytes": 21318,
+      "sha256": "ed0c395c4ebd1301bac4b6872dd0ada65e205de7270c6a944f5aefb13a2f1e7d"
+    },
+    {
+      "destination": "mta-scan/static/data/stop-reports.json",
+      "bytes": 1279,
+      "sha256": "624c2bca39807f3c6b22238fd2e7db0f4ff30ed829b881f2a95187216fce87e0"
+    },
+    {
+      "destination": "service-tests/test_fraud_clock.py",
+      "bytes": 1366,
+      "sha256": "4ae82ff017af35ce9e5d86e40122e3bc2a18c692244dfbeabe5048dcaa35a093"
+    },
+    {
+      "destination": "smt-verify/README.md",
+      "bytes": 3480,
+      "sha256": "96931ced5096c6f124a789ab755dfef25d35088696e9b203af4bf4dfedb7b8ba"
+    },
+    {
+      "destination": "smt-verify/replay_pilot.py",
+      "bytes": 8100,
+      "sha256": "09ba67a5407280847f0ed8502e7ea41eca28bc96c1bec94b1dd453935dd8d736"
+    },
+    {
+      "destination": "tests/deid-adapter-timing.py",
+      "bytes": 3270,
+      "sha256": "fa1d3a7907e96bd49697b628b18545e7ff53714c07cab236c04c2bba028a1920"
+    },
+    {
+      "destination": "tests/deid-challenge.mjs",
+      "bytes": 5488,
+      "sha256": "fecbde42841d42f1f9cc4d41ea705e6f95b10a713b4c2c5c3643b5ae70a98f15"
+    },
+    {
+      "destination": "tests/deid-single-pass.py",
+      "bytes": 1587,
+      "sha256": "bb27c62c7dd77a0a9e2142c8f5e1c7da8a37354ec23e29e2ada87166e383cdef"
+    },
+    {
+      "destination": "tests/results-ui.test.mjs",
+      "bytes": 5304,
+      "sha256": "9ebf281a1c45a375c56e00f1ea0c3526b7da01c0e3ef6a04ffc134eec7d6ea85"
+    },
+    {
+      "destination": "tests/service-alerts-ui.test.mjs",
+      "bytes": 3431,
+      "sha256": "a6c364dfe6ea2bee4116ab93d46099f1f095f5055c099cf73c575d200ffdb107"
+    },
+    {
+      "destination": "tests/smt-explorer.test.mjs",
+      "bytes": 7455,
+      "sha256": "0ccf3008ad6484986cfe3a6f65ff30950d1bc5b6a489d09e77f09eb503faacf1"
+    },
+    {
+      "destination": "tests/test_fraud_explanations.py",
+      "bytes": 2190,
+      "sha256": "be24f77602fc3ebef5f50919d02b5c66825567bcb35b1b5f136302d5b322caea"
     }
   ],
   "upstream_visibility": {

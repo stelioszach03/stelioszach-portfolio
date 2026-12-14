@@ -36,11 +36,20 @@ class NeighborhoodTests(unittest.TestCase):
         self.assertEqual(len(result['nodes']), 1)
         self.assertEqual(result['edges'], [{'source':'SAME','target':'SAME','count':2,'submitted_pair':True}])
 
-    def test_score_captures_graph_before_a_reseed(self):
-        req=service.ScoreRequest(sender_id='SENDER',receiver_id='RECEIVER',amount=10)
-        with patch.object(service.scorer,'score',return_value={'risk_score':.5}), patch.object(service,'RESEED_AFTER',1), patch.object(service,'_visitor_events',0), patch.object(service,'_rebuilds',0), patch.object(service,'_seed_graph',side_effect=self.store.graph.clear):
-            response=service._score(req)
-        self.assertTrue(response['graph_reset_after_snapshot'])
-        self.assertIn('SENDER',{n['id'] for n in response['neighborhood']['nodes']})
-        self.assertEqual(response['graph']['nodes_total'],0)
-        self.assertEqual(response['neighborhood']['snapshot'],'after_transaction_before_reseed')
+    def test_snapshot_isolated_after_payment(self):
+        stocked=service.store
+        clean=service.GraphStore()
+        with patch.object(service,'store',clean):
+            before=clean.summary()
+            req=service.ScoreRequest(sender_id='FIRST',receiver_id='SECOND',amount=10)
+            a=service._score(req)
+            b=service._score(req)
+            for key in ['risk_score','features','neighborhood','graph','repeat']:
+                self.assertEqual(a[key],b[key])
+            self.assertEqual(a["neighborhood"]["snapshot"],"isolated_after_payment")
+            self.assertEqual(a["features"]["is_new_pair"],1)
+            self.assertEqual(a["repeat"]["features"]["is_new_pair"],0)
+            self.assertEqual(a["graph"]["events_total"],1)
+            self.assertEqual(clean.summary(),before)
+            self.assertNotIn('FIRST',clean.graph)
+        self.assertIs(service.store,stocked)

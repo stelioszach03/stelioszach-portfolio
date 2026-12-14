@@ -1,5 +1,11 @@
 # MTA-Scan | NYC subway monitor
 
+## Coverage beyond the original study
+
+[Compare 19 additional lines](https://stelioszach.com/demos/mta-scan/?view=network#results). The extension selects between a historical platform median, the last reading and a blend. This adds 908 route-platform pairs to the original 214, with a separate prospective ledger. Actual coverage depends on the latest feed. At 30 minutes, the median slightly beat the validation-selected rule on the historical test.
+
+[Check vehicle stop reports](https://stelioszach.com/demos/mta-scan/?view=stops#results). For 131,542 of 187,536 eligible pairs we could match both trips to later STOPPED_AT reports. The median absolute difference in estimated and reported gaps was 41 seconds. Vehicle timestamps while stopped do not identify the exact instant of arrival. These paired estimates are a different measurement from the 15- and 30-minute model forecasts.
+
 [Live workspace](https://stelioszach.com/demos/mta-scan/) · [Deployed API and interface](../demo-services/mta-scan) · [Collection and evaluation workers](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection)
 
 ## See one forecast, then inspect the whole test

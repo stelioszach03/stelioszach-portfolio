@@ -1,5 +1,11 @@
 # ForgeRL / ForgeBench — inspectable routing for coding agents
 
+## Compare the same repair
+
+[Open a pair of recorded patches](https://stelioszach.com/demos/forgerl/?version=v0.3-pilot1&task=edit_distance-repair-2&run=bf3d0fe898ac434ebc3e988b3d88986d&compare=272a9d1f1a6240bdba5399a7a3fca08b&file=service.py#compare-runs). Both pass two visible and two supplemental checks. One passes five of six hidden tests and the other passes six. Switch the policy or source file to inspect the changes. Shareable URLs preserve the selected run and view.
+
+In the [follow-up audit](https://stelioszach.com/demos/forgerl/#verification-study), 58 of 428 final green comparisons still failed a hidden check. A retrospective rule flagged these failures and 155 passing attempts. It uses related tasks from a previously seen catalog and does not establish performance on new codebases.
+
 [Evidence dashboard](https://stelioszach.com/demos/forgerl/) · [Source](https://github.com/stelioszach03/forgerl) · [Four-seed replication](https://github.com/stelioszach03/forgerl/blob/main/artifacts/forgebench/exposed-replication-v1/RESULTS.md) · [v0.2 protocol](https://github.com/stelioszach03/forgerl/blob/main/docs/forgebench/PROTOCOL.md)
 
 I built ForgeRL to make coding-agent execution, routing decisions and costs inspectable. The platform combines a learned routing controller, isolated execution, durable budget accounting and a public evidence dashboard. Its practical question is when an agent should retry, repair, escalate or stop after test feedback.

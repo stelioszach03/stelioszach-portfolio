@@ -36,7 +36,7 @@ test("every same-page destination exists and IDs are unique", () => {
     assert.ok(ids.includes(hash), hash);
 });
 
-test("three selected demos and local assets resolve while all five service routes remain documented", async () => {
+test("three featured demos and two additional tools link to all five live routes", async () => {
   const local = [...html.matchAll(/(?:href|src)="(\/[^"#?]+)[^"]*"/g)].map(
     (m) => m[1],
   );
@@ -44,8 +44,10 @@ test("three selected demos and local assets resolve while all five service route
   assert.deepEqual([...demoLinks].sort(), [
     "/demos/deid/",
     "/demos/forgerl/",
+    "/demos/fraud-graph/",
     "/demos/mta-scan/",
     "/demos/mta-scan/data/mta-scan-study.pdf",
+    "/demos/smt-verify/",
   ]);
   const study = await readFile(new URL("../demo-services/mta-scan/static/data/mta-scan-study.pdf", publicRoot));
   assert.equal(study.subarray(0, 5).toString(), "%PDF-");
@@ -60,7 +62,9 @@ test("three selected demos and local assets resolve while all five service route
   assert.ok(sitemap.includes("/demos/forgerl/"), "the separately maintained ForgeRL service stays discoverable");
   assert.equal((html.match(/class="demo-row"/g) || []).length, 3);
   assert.match(html, /Three selected live demos/);
-  for (const retired of ["TrustQueryNet", "EuroSAT", "fraud-graph", "smt-verify"]) {
+  assert.match(html, /aria-label="More live demos"/);
+  assert.ok(html.includes('/demos/fraud-graph/#elliptic'));
+  for (const retired of ["TrustQueryNet", "EuroSAT"]) {
     assert.ok(!html.includes(retired), `${retired} is not actively promoted`);
   }
   for (const asset of new Set(

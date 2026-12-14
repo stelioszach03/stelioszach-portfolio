@@ -18,6 +18,64 @@
       "title": "Referral letter",
       "blurb": "Mostly prose. Shows the statistical NER layer carrying the load where no regex fires.",
       "text": "Dear Dr. Amelia Rourke,\n\nThank you for seeing Thomas Beaumont, whom I referred from the Riverside Family Practice in Portland last month. He was previously under the care of St. Anne's Medical Centre in Halifax.\n\nHis employer, Northgate Logistics, has requested a fitness-for-duty note. Please copy me at c.mendez@example.com when the assessment is complete.\n\nKind regards,\nDr. Carla Mendez"
+    },
+    {
+      "id": "challenge",
+      "title": "Review challenge",
+      "blurb": "Protect five private fields. Leave the public branch code visible.",
+      "text": "Όνομα: Άννα Δείγμα\nΤηλέφωνο: +30 210 000 0000\nDirección: Calle Prueba 12\nEmail: alpha@example.invalid\nDispatch code: qzvxreview\nBranch code: 90210",
+      "challenge": {
+        "required": [
+          {
+            "id": "name",
+            "label": "Name",
+            "span": [
+              7,
+              18
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone",
+            "span": [
+              29,
+              45
+            ]
+          },
+          {
+            "id": "address",
+            "label": "Address",
+            "span": [
+              57,
+              72
+            ]
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "span": [
+              80,
+              101
+            ]
+          },
+          {
+            "id": "dispatch",
+            "label": "Dispatch code",
+            "span": [
+              117,
+              127
+            ]
+          }
+        ],
+        "preserve": {
+          "id": "branch",
+          "label": "Public branch code",
+          "span": [
+            141,
+            146
+          ]
+        }
+      }
     }
   ]
 }

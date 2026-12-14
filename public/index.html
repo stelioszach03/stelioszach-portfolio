@@ -687,16 +687,9 @@
                   >ForgeRL · Agent evaluation workspace
                   <span aria-hidden="true">↗</span></a>
               </h3>
-              <p>
-                Explore 50 authored scenarios and the experiments recorded for
-                each task. Follow prompts, patches, tests and routing decisions;
-                inspect the full JSON trajectory and accounted cost.
-              </p>
-              <p class="demo-limit">
-                Read-only evidence dashboard; browsing makes no inference requests.
-                Catalog size and measured evaluation coverage are reported separately.
-              </p>
-              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Compare recorded policy results and coverage, then filter tasks by category or split. Choose an available recorded run to inspect its trajectory, patch, test outcomes and final files. Tasks without published runs are labeled explicitly.</p></details>
+              <p>Compare two agents repairing the same code. Both pass the visible tests. One misses a hidden case.</p>
+              <p class="demo-limit">Inspect six policies across 162 recorded attempts. Browsing the results uses no model credits.</p>
+              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Select Compare repairs. Follow the changed lines, check the hidden result and switch policies on the same task. Open the verification study to see which failures escaped the checks.</p></details>
             </div>
             <a class="source-link" href="https://github.com/stelioszach03/forgerl"
               aria-label="Source code for ForgeRL · Agent evaluation workspace"
@@ -713,15 +706,9 @@
                   <span aria-hidden="true">↗</span></a
                 >
               </h3>
-              <p>
-                Replay a day of New York subway estimates, inspect individual
-                platforms and compare ten forecasting methods.
-              </p>
-              <p class="demo-limit">
-                The model forecasts arrival estimates. Official service notices
-                appear separately.
-              </p>
-              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Open History and select a stop. Compare the 30-minute forecast with the later feed, then try Next notice. Under Results, choose Station models to see the 15-minute comparison.</p></details>
+              <p>Select a platform, replay a forecast and compare it with the later feed. Explore a separate check against vehicle stop reports.</p>
+              <p class="demo-limit">Forecasts cover eligible platforms across 23 lines. The four-line graph study and the additional lines use separate models.</p>
+              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Choose Explore a stop to inspect a live reading. In Results, compare Station models with 19 more lines, then open Stop reports to check how often trips could be matched.</p></details>
             </div>
             <a
               class="source-link"
@@ -740,15 +727,9 @@
                   >DeID · Text review tool <span aria-hidden="true">↗</span></a
                 >
               </h3>
-              <p>
-                Review detected entities, correct missed or unwanted redactions,
-                and export the transformed text with your review decisions.
-              </p>
-              <p class="demo-limit">
-                English NER and explicit transformation policies. Human review
-                supports correction; it does not guarantee anonymity.
-              </p>
-              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Analyse a supplied document. Review a detected span, redact a missed selection, then export your decisions.</p><p><a href="https://github.com/stelioszach03/stelioszach-portfolio/blob/main/case-studies/deid-review.md">Read the engineering decisions and test evidence <span aria-hidden="true">↗</span></a></p></details>
+              <p>Find a missed identifier, restore a public code and see the corrected document before exporting it.</p>
+              <p class="demo-limit">Use synthetic text only. Detection can miss identifiers, even after review.</p>
+              <details class="demo-walkthrough"><summary>Quick walkthrough</summary><p>Choose Try review challenge. Inspect the missed reference and the unnecessary redaction. Correct both, undo one decision and check how the preview changes.</p><p><a href="https://github.com/stelioszach03/stelioszach-portfolio/blob/main/case-studies/deid-review.md">Read the engineering decisions and test evidence <span aria-hidden="true">↗</span></a></p></details>
             </div>
             <a
               class="source-link"
@@ -760,6 +741,11 @@
             ></a>
           </article>
         </div>
+        <nav class="case-links" aria-label="More live demos">
+          <a class="text-link" href="/demos/smt-verify/">Check an LLM answer with Z3 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/demos/fraud-graph/">Inspect a payment graph <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/demos/fraud-graph/#elliptic">Compare five models on Bitcoin data <span aria-hidden="true">↗</span></a>
+        </nav>
       </section>
 
       <section

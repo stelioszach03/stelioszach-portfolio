@@ -16,24 +16,154 @@ header.top{border-bottom:1px solid var(--line)}.top-inner{max-width:1700px;margi
 @media(max-width:900px){.small-button,.confirm,.ghost,.primary,.export-options button{min-height:44px}.confirm{width:44px}.top nav a,.method summary{display:flex;align-items:center;min-height:44px}.entity-table th:first-child{width:54px}.entity-table th:last-child{width:54px}.workspace{display:block;height:clamp(400px,calc(100svh - 300px),700px)}.pane{height:100%;border-left:0!important}.pane-head small{display:block}.mobile-tabs{display:flex;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;overflow:hidden;background:var(--panel)}.mobile-tabs button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--text);min-height:44px;font-size:12px}.mobile-tabs button:last-child{border-right:0}.mobile-tabs button[aria-pressed=true]{color:var(--accent);background:rgba(100,255,218,.055);box-shadow:inset 0 -2px var(--accent)}.workspace{border-radius:0 0 6px 6px}body[data-pane=source] #pane-output,body[data-pane=source] #pane-review,body[data-pane=output] #pane-source,body[data-pane=output] #pane-review,body[data-pane=review] #pane-source,body[data-pane=review] #pane-output{display:none}.source-body textarea,.doc{font-size:12px;padding:16px}.entity-table th:last-child{width:56px}.confirm{width:42px;min-height:44px}.entity-open,.apply-check{min-height:44px}.inspector{max-height:220px}.decision-actions button,.source-tools .ghost,.review-footer button{min-height:44px}.toolbar select{min-width:170px}.shortcut{display:none}.output-tools .primary,.export-menu summary{min-height:44px}}
 @media(max-width:520px){.top-inner{padding:10px 13px}.top nav{gap:12px}.top nav a.source-link{display:none}main{padding:14px 13px 24px}.heading{align-items:start;margin-bottom:10px}.heading h1{font-size:22px;margin-bottom:4px}.heading p{max-width:230px;font-size:11px}.service{font-size:9px;padding-top:4px}.service span{display:none}.notice{font-size:10px;padding:6px 9px;margin-bottom:10px}.toolbar{display:grid;grid-template-columns:1fr 1fr 48px;gap:7px}.toolbar label{min-width:0;font-size:9px}.toolbar label:first-child{grid-column:1/2}.toolbar label:nth-child(2){grid-column:2/4}.toolbar select{width:100%;min-width:0;font-size:11px;min-height:44px}.toolbar .primary{grid-column:1/3;min-height:44px}.toolbar .ghost{padding:6px;font-size:10px;min-height:44px}.message{font-size:10px;line-height:1.5;min-height:16px;margin:7px 0 9px}.workspace{height:clamp(360px,calc(100svh - 317px),620px)}.source-tools .counter{font-size:9px}.source-tools{gap:4px}.source-tools .ghost{padding:6px 7px;font-size:10px}.source-body textarea,.doc{font-size:11px}.afterbar{display:block;font-size:10px}.runtime-summary{display:block;margin-top:9px;font-size:9px}.review-progress{font-size:11px}.review-filter select{min-height:40px}.inspector{max-height:205px}.decision-actions .primary,.decision-actions .ghost{flex:1}.pane-head{min-height:51px}.pane-head h2{font-size:12px}.pane-head small{font-size:9px}.export-options{min-width:200px}.fine-warning{font-size:10px}.review-filter{padding-bottom:8px}.entity-open{font-size:11px}.entity-open small{font-size:10px}}
 @media(max-width:900px){.source-body textarea,.toolbar select,.review-filter select{font-size:16px}.toolbar select,.review-filter select{height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 14px) 19px,calc(100% - 10px) 19px;background-size:4px 4px;background-repeat:no-repeat}.confirm{width:44px}.entity-table th:first-child,.entity-table th:last-child{width:54px}}
+#pane-review{overflow-y:auto}
+@media(max-width:900px){
+  body[data-pane=review] .workspace,#pane-review{height:auto}
+  .entity-scroll{flex:none;height:clamp(170px,calc(100svh - 565px),310px)}
+}
+@media(max-width:520px){
+  .toolbar label:first-child,.toolbar label:nth-child(2){grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Reading, review and local export tools */
+.heading h1{font-size:clamp(25px,2.2vw,31px);letter-spacing:-.035em}
+.heading p{font-size:14px}
+.service{font-size:12px}
+.toolbar label{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--title)}
+.toolbar .primary,.toolbar .ghost,.toolbar select{min-height:44px;font-size:14px}
+.toolbar .primary{padding-inline:22px}
+#workspace .pane-head h2{font-size:14px}
+#workspace .pane-head small,.review-label,.counter,.small-button,.review-progress,.entity-open,.review-filter select,.review-footer button,.decision-actions button,.selection-hint,.fine-warning,.output-tools .ghost,.preview-status{font-size:12px}
+#workspace .review-label{font-size:11px}
+.empty strong{font-size:18px;line-height:1.35;color:var(--white)}
+.empty p{max-width:295px;font-size:13px;line-height:1.7}
+#previewStatus[data-state='']{color:var(--text)}
+.source-body textarea,.doc{font-size:13px;line-height:1.8}
+.entity-open small,.entity-table th{font-size:11px}
+.inspector{max-height:250px}
+.inspector h3{font-size:13px;margin-bottom:4px}
+.inspector .context{font-size:12px;margin-bottom:8px}
+.inspector .meta{font-size:11px}
+.inspector .transform{display:flex;align-items:baseline;gap:12px;background:var(--deep);border-radius:4px;padding:7px 9px;margin:0}
+.transform span{font-size:12px;color:var(--text)}
+.transform code{font:12px/1.6 var(--mono);color:var(--accent);overflow-wrap:anywhere;min-width:0}
+.transform[data-kept=true] code{color:var(--warn)}
+.decision-actions button{min-height:38px}
+.review-footer{flex-wrap:wrap}
+#jumpPreview,#jumpReview{color:var(--accent);min-height:40px}
+#jumpPreview{border-inline:0;border-radius:0;border-bottom:0}
+#jumpReview{font-size:12px;border:0;border-radius:0;text-align:left;padding:4px 14px}
+#pane-output:has(#result[hidden]) .output-tools,#pane-output:has(#result[hidden]) #exportWarning{display:none}
+#previewStatus:has(+ #jumpReview[hidden]){display:none}
+@media(min-width:901px){
+  .workspace{height:clamp(510px,calc(100svh - 319px),830px)}
+  .toolbar select{min-width:230px}
+  #jumpPreview{display:none}
+}
+@media(max-width:1100px){
+  .toolbar select{min-width:180px}
+  .decision-actions button,.review-footer button{padding:6px;font-size:11px}
+}
+@media(max-width:900px){
+  .workspace{min-height:430px}
+  .mobile-tabs{position:sticky;top:0;z-index:12}
+  #workspace,#result,#inspector,.decision-actions button,.entity-open{scroll-margin-top:65px}
+  .toolbar select,.review-filter select,.source-body textarea{font-size:16px}
+  .toolbar select{min-width:0}
+  .review-filter select{padding-left:7px}
+  .decision-actions button,#jumpPreview,#jumpReview,.review-footer button{min-height:44px}
+  .entity-scroll{height:clamp(155px,calc(100svh - 610px),300px)}
+  .inspector{max-height:none}
+  .review-footer{justify-content:flex-start}
+  .heading h1{font-size:24px}
+  .heading p{font-size:13px}
+}
+@media(max-width:520px){
+  .service{font-size:10px}
+  .notice,.message{font-size:12px;line-height:1.55}
+  .heading h1{font-size:22px}
+  .heading p{font-size:12px}
+  .heading{gap:8px}
+  .toolbar .ghost{font-size:11px;padding:5px 6px}
+  .toolbar .primary{padding:8px}
+  .toolbar label{font-size:12px}
+  .toolbar{grid-template-columns:1fr 1fr 54px}
+  .review-filter{padding-inline:10px}
+  .output-tools{padding:9px}
+  .review-footer button,.decision-actions button{font-size:12px}
+  .mobile-tabs button{font-size:12px}
+}
+@media(max-width:345px){
+  .heading{display:block}
+  .heading p{max-width:none}
+  .service{padding-top:8px}
+  #workspace .pane-head h2{font-size:12px}
+  .mobile-tabs button{font-size:11px}
+  .review-footer button{font-size:11px}
+}
+
+html{background-color:var(--bg)}
+@media(min-width:901px) and (pointer:coarse){select{height:44px;font-size:16px!important}}
+/* Mobile WebKit may leave CSS variables unresolved on untouched form fields. */
+.toolbar label{color:#ccd6f6;background-color:#0a192f}
+.toolbar select{color:#ccd6f6;background-color:#112240}
+/* One labelled fictional case. The ordinary review workspace stays available. */
+#challenge{color:var(--accent);border-color:#376566;min-height:44px}
+#challengePanel{background:var(--deep);border:1px solid #35516c;border-radius:7px;margin-bottom:14px;padding:15px 17px;display:flex;gap:15px 25px;flex-wrap:wrap;align-items:center;scroll-margin-top:10px}
+#challengePanel h2{color:var(--white);font-size:16px;letter-spacing:-.02em;margin:0}
+#challengePanel p{margin:3px 0 0;line-height:1.6;font-size:12px}
+.challenge-intro{flex:1 1 260px}
+.challenge-stats{flex:1 1 320px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.challenge-stats>div{border-left:2px solid var(--line);padding-left:12px;font-size:12px}
+.challenge-stats strong{display:block;color:var(--white);font-size:14px;font-weight:600}
+.challenge-stats span{display:block;color:var(--warn)}
+.challenge-stats span[data-ok=true]{color:var(--accent)}
+.challenge-actions{display:flex;flex-wrap:wrap;gap:7px}
+.challenge-actions button{min-height:44px}
+.challenge-actions .ghost{color:var(--white)}
+.challenge-actions .ghost:disabled{color:var(--accent);opacity:.9}
+@media(max-width:1170px){.shortcut{display:none}}
+@media(max-width:600px){
+  #challengePanel{padding:13px;gap:13px}
+  .challenge-stats>div{padding-left:8px}
+  #challenge{grid-column:1/-1;width:100%;font-size:13px}
+  .challenge-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .challenge-actions button{padding:7px 6px}
+  #challengePreview{grid-column:1/-1}
+}
 </style>
 </head>
 <body data-pane="source">
 <a class="skip" href="#workspace">Skip to workspace</a>
 <header class="top"><div class="top-inner"><a class="brand" href="https://stelioszach.com"><img class="brand-logo" src="/assets/personal-logo.png?v=1537a439d4da" alt="" width="32" height="32"> DeID Studio</a><nav aria-label="Demo navigation"><a class="source-link" href="https://github.com/stelioszach03/deid-privacy-studio">Source code ↗</a><a href="https://stelioszach.com">← Portfolio</a></nav></div></header>
 <main>
-<div class="heading"><div><h1>Review the details.</h1><p>Compare text. Correct detections. Export your decisions.</p></div><div class="service" id="service" role="status" data-state="loading">Connecting<span> to analyser</span></div></div>
+<div class="heading"><div><h1>Review redactions</h1><p>Inspect each suggestion, correct missed spans and export your review.</p></div><div class="service" id="service" role="status" data-state="loading">Connecting<span> to analyser</span></div></div>
 <div class="notice"><strong>Synthetic text only.</strong> Never submit private records. Human review helps inspect model errors; it does not guarantee anonymity.</div>
-<div class="toolbar"><label for="preset">Synthetic example<select id="preset" disabled><option>Loading examples…</option></select></label><label for="mode">Suggested transformations<select id="mode"><option value="policy">Configured per-label policy</option><option value="redact">Redact detected spans</option><option value="mask">Mask detected spans</option><option value="hash">Hash detected spans</option></select></label><button class="primary" id="run" disabled>Analyse text</button><button class="ghost" id="clear">Clear</button><span class="shortcut">⌘ / Ctrl + Enter to analyse</span></div>
+<div class="toolbar"><label for="preset">Synthetic example<select id="preset" disabled><option>Loading examples…</option></select></label><label for="mode">Suggested transformations<select id="mode"><option value="policy">Configured per-label policy</option><option value="redact">Redact detected spans</option><option value="mask">Mask detected spans</option><option value="hash">Hash detected spans</option></select></label><button class="primary" id="run" disabled>Analyse text</button><button class="ghost" id="clear">Clear</button><button class="ghost" id="challenge" hidden>Try review challenge</button><span class="shortcut">⌘ / Ctrl + Enter to analyse</span></div>
 <p class="message" id="message" role="status" aria-live="polite">Loading the server's synthetic examples…</p><button class="ghost" id="retry" hidden>Retry connection</button>
+<section id="challengePanel" aria-labelledby="challengeTitle" hidden>
+  <div class="challenge-intro">
+    <h2 id="challengeTitle">Two codes, different rules</h2>
+    <p>The dispatch code is private. Keep the public branch code, even if it looks like a ZIP. Compare the draft against six labels in this fictional case.</p>
+    <p id="challengeHint"></p>
+  </div>
+  <div class="challenge-stats" aria-live="polite" aria-atomic="true">
+    <div>Automatic draft<div id="challengeBefore"></div></div>
+    <div>Your draft<div id="challengeNow"></div></div>
+  </div>
+  <div class="challenge-actions">
+    <button id="fixMiss" class="ghost">Redact dispatch code</button>
+    <button id="fixKeep" class="ghost">Keep branch code</button>
+    <button id="challengePreview" class="primary">See preview</button>
+  </div>
+</section>
 <nav class="mobile-tabs" aria-label="Workspace views"><button id="tab-source" data-pane="source" aria-pressed="true" aria-controls="pane-source">1 · Source</button><button id="tab-output" data-pane="output" aria-pressed="false" aria-controls="pane-output">2 · Preview</button><button id="tab-review" data-pane="review" aria-pressed="false" aria-controls="pane-review">3 · Review <span id="tabPending"></span></button></nav>
 <div class="workspace" id="workspace" tabindex="-1">
 <section class="pane" id="pane-source" aria-labelledby="sourceTitle"><div class="pane-head"><h2 id="sourceTitle"><span class="step">01</span>Source document</h2><div class="views" role="group" aria-label="Source view"><button class="small-button" id="editView" aria-pressed="true">Text</button><button class="small-button" id="inspectView" aria-pressed="false" disabled>Highlights</button></div></div><div class="source-body"><label class="sr-only" for="text">Synthetic document text</label><textarea id="text" spellcheck="false" autocomplete="off" placeholder="Choose a synthetic example or write fictional text."></textarea><pre class="doc" id="annotated" tabindex="0" aria-label="Source with detected spans" hidden></pre></div><div class="source-tools"><button class="ghost" id="manual" disabled>Redact selection</button><span class="counter" id="counter">0 characters</span></div><p class="selection-hint">Missed something? Select text in the Text view, then redact it locally.</p></section>
-<section class="pane" id="pane-output" aria-labelledby="outputTitle"><div class="pane-head"><h2 id="outputTitle"><span class="step">02</span>Output preview</h2><span class="review-label">Review required</span></div><div class="preview-status" id="previewStatus">No analysis yet.</div><div class="preview-body"><div class="empty" id="empty"><div><strong>See the transformation.</strong><p>Analyse the synthetic source to preview suggestions. Then apply or keep each detection in Review.</p></div></div><pre class="doc" id="result" tabindex="0" hidden></pre></div><div class="output-tools"><button class="primary" id="copyOutput" disabled>Copy draft</button><details class="export-menu" id="exportMenu"><summary>Export ▴</summary><div class="export-options"><button id="copySummary" disabled>Copy review metadata</button><button id="downloadText" disabled>Download output text</button><button id="downloadReview" disabled>Download review JSON</button></div></details></div><p class="fine-warning" id="exportWarning">No automatic storage. Exports happen only when you choose them.</p></section>
-<section class="pane" id="pane-review" aria-labelledby="reviewTitle"><div class="pane-head"><h2 id="reviewTitle"><span class="step">03</span>Detection review</h2><small id="entityCount">Waiting for analysis</small></div><div class="empty" id="reviewEmpty"><div><strong>Make the call.</strong><p>Confirm a transformation, keep a false positive, or add a missed span. Proposed detections start unreviewed.</p></div></div><div class="review-inner" id="review" hidden><div class="review-progress"><span><b id="reviewCount">0</b> decisions reviewed</span><span id="pendingCount">0 pending</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="review-filter"><label class="sr-only" for="labelFilter">Filter entity labels</label><select id="labelFilter"><option value="all">All labels</option></select><label class="sr-only" for="detector">Filter by detector</label><select id="detector"><option value="all">All detectors</option><option value="spacy">Statistical NER</option><option value="regex">Identifier rules</option><option value="manual">Manual selections</option><option value="pending">Unreviewed only</option></select></div><div class="entity-scroll"><table class="entity-table"><caption class="sr-only">Review decisions for detected spans</caption><thead><tr><th>Apply</th><th>Detection</th><th>Check</th></tr></thead><tbody id="entities"></tbody></table><p class="empty-filter" id="noEntities" hidden></p></div><aside class="inspector" id="inspector" aria-label="Selected detection" tabindex="0"></aside><div class="review-footer"><button class="ghost" id="nextPending">Next pending</button><button class="ghost" id="undo" disabled>Undo</button><button class="ghost" id="resetReview" disabled>Reset choices</button></div></div></section>
+<section class="pane" id="pane-output" aria-labelledby="outputTitle"><div class="pane-head"><h2 id="outputTitle"><span class="step">02</span>Output preview</h2><span id="reviewLabel" class="review-label">Review required</span></div><div class="preview-status" id="previewStatus">No analysis yet.</div><button class="ghost" type="button" id="jumpReview" hidden>Review choices</button><div class="preview-body"><div class="empty" id="empty"><div><strong>Compare the output</strong><p>Analyse the example to see what changes. Each decision updates this preview before you export.</p></div></div><pre class="doc" id="result" tabindex="0" hidden></pre></div><div class="output-tools"><button class="primary" id="copyOutput" disabled>Copy draft</button><details class="export-menu" id="exportMenu"><summary>Export ▴</summary><div class="export-options"><button id="copySummary" disabled>Copy review metadata</button><button id="downloadText" disabled>Download output text</button><button id="downloadReview" disabled>Download review JSON</button></div></details></div><p class="fine-warning" id="exportWarning">No automatic storage. Exports happen only when you choose them.</p></section>
+<section class="pane" id="pane-review" aria-labelledby="reviewTitle"><div class="pane-head"><h2 id="reviewTitle"><span class="step">03</span>Detection review</h2><small id="entityCount">Waiting for analysis</small></div><div class="empty" id="reviewEmpty"><div><strong>Check each detection</strong><p>Compare the original text with its replacement. Apply the change or keep the original. You can undo either choice.</p></div></div><div class="review-inner" id="review" hidden><div class="review-progress"><span><b id="reviewCount">0</b> decisions reviewed</span><span id="pendingCount">0 pending</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="review-filter"><label class="sr-only" for="labelFilter">Filter entity labels</label><select id="labelFilter"><option value="all">All labels</option></select><label class="sr-only" for="detector">Filter by detector</label><select id="detector"><option value="all">All detectors</option><option value="spacy">English NER</option><option value="context">Sequence model</option><option value="field">Form rules</option><option value="regex">Identifier rules</option><option value="manual">Manual selections</option><option value="pending">Unreviewed only</option></select></div><div class="entity-scroll"><table class="entity-table"><caption class="sr-only">Review decisions for detected spans</caption><thead><tr><th>Apply</th><th>Detection</th><th>Check</th></tr></thead><tbody id="entities"></tbody></table><p class="empty-filter" id="noEntities" hidden></p></div><aside class="inspector" id="inspector" aria-label="Selected detection" tabindex="0"></aside><button class="ghost" id="jumpPreview" type="button" hidden>Preview draft</button><div class="review-footer"><button class="ghost" id="nextPending">Next pending</button><button class="ghost" id="undo" disabled>Undo</button><button class="ghost" id="resetReview" disabled>Reset choices</button></div></div></section>
 </div>
-<div class="afterbar"><details class="method"><summary>Scope, policies and privacy</summary><p>This prototype combines English statistical NER with prioritized identifier patterns. Both can miss or mislabel information. Proposed transformations come from the server's configured policy; apply/keep choices and manual redactions are assembled locally without another analysis request. Confirming detections does not verify the whole document.</p><p>Input and review choices stay in memory: no browser storage or analytics. Editing the source or changing policy clears the previous review. The server processes text in memory without deliberate storage; cancelled inference may still finish. Hashes use an ephemeral server salt and remain pseudonyms, not anonymous data. An export may contain identifiers you chose to keep or the detectors missed.</p><p>Output text exports include the current preview. Review JSON additionally contains labels, offsets and review status, but not a separate copy of the original source or matched values. Metadata-only copy excludes output text too.</p><p id="policyList"></p></details><span class="runtime-summary" id="runtimeSummary">English · CPU inference · Synthetic examples</span></div>
+<div class="afterbar"><details class="method"><summary>Scope, policies and privacy</summary><p>The server runs English spaCy NER, a small trained sequence model and rules for structured values. A limited set of exact field labels in Greek, Spanish and other languages also works on separate lines. Free text in those languages is outside the evaluation. All detectors can miss or mislabel information.</p><p>On 361 held-out synthetic records, strict span and label F1 rose from 44.60% to 53.15%. The updated engine missed 293 of 597 mapped spans. <a href="https://github.com/stelioszach03/deid-privacy-studio/blob/main/artifacts/template-comparison-v2/REPORT.md">Inspect the paired evaluation</a>.</p><p>The review challenge counts private values fully covered by proposed or manually added transformations, plus one public value that should stay untouched. It measures one fictional example only. Checking expected fields does not verify the rest of the document. Apply, keep and manual redactions update the preview locally.</p><p>Analysis sends synthetic text to the server. Review decisions stay in memory without browser storage or analytics. Editing the source or changing policy clears the previous review. The server processes text in memory. Cancelled inference may still finish. The server uses an ephemeral salt for hashes. Hashes remain linkable within one server process. An export may contain identifiers you chose to keep or the detectors missed.</p><p>Output text exports include the current preview. Review JSON additionally contains labels, offsets and review status, but not a separate copy of the original source or matched values. Metadata-only copy excludes output text too.</p><p id="policyList"></p></details><span class="runtime-summary" id="runtimeSummary">English NER + sequence model · CPU</span></div>
 </main>
 <script>
 (function(){
@@ -41,36 +171,209 @@ header.top{border-bottom:1px solid var(--line)}.top-inner{max-width:1700px;margi
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const points=text=>Array.from(text);
+const initialSummary=$('runtimeSummary').textContent;
 let examples=[],limit=6000,configured=false,busy=false,revision=0,controller=null,current=null,selected=null,history=[],manualId=0,choiceVersion=0;
 function message(text,kind=''){ $('message').textContent=text;$('message').dataset.kind=kind; }
 function pane(name){document.body.dataset.pane=name;document.querySelectorAll('.mobile-tabs button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pane===name)));}
 function sourceView(highlights){$('text').hidden=highlights;$('annotated').hidden=!highlights;$('editView').setAttribute('aria-pressed',String(!highlights));$('inspectView').setAttribute('aria-pressed',String(highlights));}
-function controls(){const size=points($('text').value).length;$('counter').textContent=size.toLocaleString()+' / '+limit.toLocaleString();$('counter').classList.toggle('over',size>limit);$('run').disabled=!configured||busy||!$('text').value.trim()||size>limit;$('run').textContent=busy?'Analysing…':'Analyse text';$('workspace').setAttribute('aria-busy',String(busy));$('workspace').classList.toggle('busy',busy);$('manual').disabled=!current;['copyOutput','copySummary','downloadText','downloadReview'].forEach(id=>$(id).disabled=!current);}
-function invalidate(note=''){revision++;choiceVersion++;controller?.abort();controller=null;busy=false;current=null;selected=null;history=[];$('review').hidden=true;$('reviewEmpty').hidden=false;$('empty').hidden=false;$('result').hidden=true;$('result').textContent='';$('annotated').textContent='';$('inspectView').disabled=true;$('previewStatus').textContent='No current review draft.';$('previewStatus').dataset.state='';$('entityCount').textContent='Waiting for analysis';$('tabPending').textContent='';$('copyOutput').textContent='Copy draft';$('exportWarning').textContent='No automatic storage. Exports happen only when you choose them.';$('exportMenu').open=false;sourceView(false);message(note);controls();}
+function controls(){const size=points($('text').value).length;$('counter').textContent=size.toLocaleString()+' / '+limit.toLocaleString();$('counter').classList.toggle('over',size>limit);$('run').disabled=!configured||busy||!$('text').value.trim()||size>limit;$('run').textContent=busy?'Analysing…':$('preset').value==='custom'||!$('text').value.trim()?'Analyse text':'Analyse example';$('workspace').setAttribute('aria-busy',String(busy));$('workspace').classList.toggle('busy',busy);$('manual').disabled=!current;$('challenge').disabled=busy||!configured;['copyOutput','copySummary','downloadText','downloadReview'].forEach(id=>$(id).disabled=!current);}
+function invalidate(note=''){revision++;choiceVersion++;controller?.abort();controller=null;busy=false;current=null;selected=null;history=[];
+$('labelFilter').replaceChildren(new Option('All labels','all'));$('detector').value='all';$('jumpReview').hidden=true;$('jumpPreview').hidden=true;$('reviewLabel').textContent='Review required';$('entities').replaceChildren();$('challengePanel').hidden=true;$('inspector').replaceChildren();$('runtimeSummary').textContent=initialSummary;
+$('review').hidden=true;$('reviewEmpty').hidden=false;$('empty').hidden=false;$('result').hidden=true;$('result').textContent='';$('annotated').textContent='';$('inspectView').disabled=true;$('previewStatus').textContent='No current review draft.';$('previewStatus').dataset.state='';$('entityCount').textContent='Waiting for analysis';$('tabPending').textContent='';$('copyOutput').textContent='Copy draft';$('exportWarning').textContent='No automatic storage. Exports happen only when you choose them.';$('exportMenu').open=false;sourceView(false);message(note);controls();}
 function preset(index){invalidate();const item=examples[index];$('text').value=item.text;$('preset').value=String(index);pane('source');message('Synthetic example: '+item.blurb);controls();}
-async function boot(){configured=false;controls();$('retry').hidden=true;$('service').dataset.state='loading';$('service').textContent='Connecting…';try{const response=await fetch('api/examples',{cache:'no-store'});if(!response.ok)throw new Error();const data=await response.json();if(!Array.isArray(data.examples)||!data.examples.length||!Number.isInteger(data.limits?.max_text_chars))throw new Error();examples=data.examples.filter(x=>typeof x.text==='string'&&typeof x.title==='string');if(!examples.length)throw new Error();limit=data.limits.max_text_chars;$('preset').innerHTML=examples.map((x,i)=>'<option value="'+i+'">'+esc(x.title)+'</option>').join('')+'<option value="custom">Custom synthetic text</option>';$('preset').disabled=false;$('policyList').textContent='Configured policy: '+Object.entries(data.policy_map||{}).map(([a,b])=>a+' → '+b).join(' · ');configured=true;$('service').dataset.state='ready';$('service').textContent='Analyser ready';if(!$('text').value)preset(0);else controls();}catch{$('service').dataset.state='error';$('service').textContent='Unavailable';$('retry').hidden=false;message('The analyser could not be reached. Retry; no results have been substituted.','error');controls();}}
-function validateResult(text,data){if(typeof data.result_text!=='string'||!Array.isArray(data.entities))throw new Error('invalid result');const chars=points(text);let cursor=0;const rebuilt=[];const entities=data.entities.map((raw,index)=>{if(!raw||!Array.isArray(raw.span)||raw.span.length!==2||!raw.span.every(Number.isInteger)||raw.span[0]<cursor||raw.span[1]<=raw.span[0]||raw.span[1]>chars.length||typeof raw.replacement!=='string'||typeof raw.label!=='string'||!['mask','hash','redact'].includes(raw.action))throw new Error('invalid review metadata');const [start,end]=raw.span;rebuilt.push(chars.slice(cursor,start).join(''),raw.replacement);cursor=end;return{id:'d'+index,span:[start,end],label:raw.label,detector:['spacy','regex'].includes(raw.detector)?raw.detector:'unknown',action:raw.action,replacement:raw.replacement,surface:chars.slice(start,end).join(''),origin:'detected',included:true,reviewed:false};});rebuilt.push(chars.slice(cursor).join(''));if(rebuilt.join('')!==data.result_text)throw new Error('inconsistent review metadata');return entities;}
+async function boot(){configured=false;controls();$('retry').hidden=true;$('service').dataset.state='loading';$('service').textContent='Connecting…';try{const response=await fetch('api/examples',{cache:'no-store'});if(!response.ok)throw new Error();const data=await response.json();if(!Array.isArray(data.examples)||!data.examples.length||!Number.isInteger(data.limits?.max_text_chars))throw new Error();examples=data.examples.filter(x=>typeof x.text==='string'&&typeof x.title==='string');if(!examples.length)throw new Error();limit=data.limits.max_text_chars;$('preset').innerHTML=examples.map((x,i)=>'<option value="'+i+'">'+esc(x.title)+'</option>').join('')+'<option value="custom">Custom synthetic text</option>';$('preset').disabled=false;$('policyList').textContent='Configured policy: '+Object.entries(data.policy_map||{}).map(([a,b])=>a+' → '+b).join(' · ');configured=true;$('challenge').hidden=!examples.some(x=>x.id==='challenge'&&x.challenge);$('service').dataset.state='ready';$('service').textContent='Analyser ready';if(!$('text').value)preset(0);else controls();}catch{$('service').dataset.state='error';$('service').textContent='Unavailable';$('retry').hidden=false;message('The analyser could not be reached. Retry; no results have been substituted.','error');controls();}}
+function validateResult(text,data){if(typeof data.result_text!=='string'||!Array.isArray(data.entities))throw new Error('invalid result');const chars=points(text);let cursor=0;const rebuilt=[];const entities=data.entities.map((raw,index)=>{if(!raw||!Array.isArray(raw.span)||raw.span.length!==2||!raw.span.every(Number.isInteger)||raw.span[0]<cursor||raw.span[1]<=raw.span[0]||raw.span[1]>chars.length||typeof raw.replacement!=='string'||typeof raw.label!=='string'||!['mask','hash','redact'].includes(raw.action))throw new Error('invalid review metadata');const [start,end]=raw.span;rebuilt.push(chars.slice(cursor,start).join(''),raw.replacement);cursor=end;return{id:'d'+index,span:[start,end],label:raw.label,detector:['spacy','regex','context','field'].includes(raw.detector)?raw.detector:'unknown',action:raw.action,replacement:raw.replacement,surface:chars.slice(start,end).join(''),origin:'detected',included:true,reviewed:false};});rebuilt.push(chars.slice(cursor).join(''));if(rebuilt.join('')!==data.result_text)throw new Error('inconsistent review metadata');return entities;}
+function detectorName(key){
+  return ({field:'Form label',context:'BIO sequence model',regex:'Identifier rule',spacy:'English NER',manual:'Manual selection'})[key]||key;
+}
+function challenge(){
+  const item=examples[$('preset').value];
+  if(!current||item?.id!=='challenge'||item.text!==current.text)return null;
+  return item.challenge;
+}
+function intersects(entity,field){
+  return entity.span[0]<field.span[1]&&field.span[0]<entity.span[1];
+}
+function targeted(rows,field){
+  let pos=field.span[0];
+  for(const row of rows){
+    if(row.included&&row.span[0]<=pos&&row.span[1]>pos)pos=row.span[1];
+  }
+  return pos>=field.span[1];
+}
+function challengeScore(){
+  const item=challenge();
+  if(!item)return null;
+  const score=rows=>({
+    targeted:item.required.filter(f=>targeted(rows,f)).length,
+    public_kept:!rows.some(e=>e.included&&intersects(e,item.preserve))
+  });
+  return {total:item.required.length,before:score(current.initial),now:score(current.entities)};
+}
+function renderChallenge(){
+  const item=challenge(),score=challengeScore();
+  $('challengePanel').hidden=!item;
+  if(!score)return;
+  function draw(id,s){
+    const total=document.createElement('strong'),publicCode=document.createElement('span');
+    total.textContent=s.targeted+' of '+score.total+' targeted';
+    publicCode.dataset.ok=String(s.public_kept);
+    publicCode.textContent=s.public_kept?'Branch code kept':'Branch code changed';
+    $(id).replaceChildren(total,publicCode);
+  }
+  draw('challengeBefore',score.before);
+  draw('challengeNow',score.now);
+  const missing=item.required.filter(f=>!targeted(current.entities,f));
+  const dispatch=missing.find(f=>f.id==='dispatch');
+  $('challengeHint').textContent=missing.length?'Check '+missing.map(f=>f.label.toLowerCase()).join(', ')+'.':
+    score.now.public_kept?'Six expected outcomes match. Review any pending choices.':'Check the branch code.';
+  $('fixMiss').disabled=!dispatch;
+  $('fixMiss').textContent=dispatch?'Redact dispatch code':'Dispatch targeted ✓';
+  $('fixKeep').disabled=score.now.public_kept;
+  $('fixKeep').textContent=score.now.public_kept?'Branch kept ✓':'Keep branch code';
+}
+$('challenge').onclick=()=>{
+  const index=examples.findIndex(x=>x.id==='challenge'&&x.challenge);
+  if(index<0||busy)return;
+  $('mode').value='redact';
+  preset(index);
+  analyse();
+};
+function focusChallenge(){
+  const next=['fixMiss','fixKeep','challengePreview'].find(id=>!$(id).disabled);
+  $(next).focus({preventScroll:true});
+}
+$('fixMiss').onclick=()=>{
+  const field=challenge()?.required.find(f=>f.id==='dispatch');
+  if(!field)return;
+  const overlap=current.entities.find(e=>intersects(e,field)&&!e.included);
+  if(overlap)decide(overlap.id,true);
+  else{
+    // Reuse the ordinary manual workflow, including overlap rejection and undo.
+    const chars=points(current.text);
+    sourceView(false);
+    $('text').setSelectionRange(...field.span.map(i=>chars.slice(0,i).join('').length));
+    manual();
+  }
+  focusChallenge();
+};
+$('fixKeep').onclick=()=>{
+  const field=challenge()?.preserve;
+  const match=field&&current.entities.find(e=>e.included&&intersects(e,field));
+  if(!match)return;
+  decide(match.id,false);
+  focusChallenge();
+};
+$('challengePreview').onclick=()=>{pane('output');$('result').focus();};
 function cloneEntities(rows){return rows.map(e=>({...e,span:[...e.span]}));}
 function saveHistory(){choiceVersion++;history.push({entities:cloneEntities(current.entities),selected});if(history.length>20)history.shift();}
 function output(){const chars=points(current.text);let last=0;const parts=[];current.entities.forEach(e=>{parts.push(chars.slice(last,e.span[0]).join(''),e.included?e.replacement:e.surface);last=e.span[1];});parts.push(chars.slice(last).join(''));return parts.join('');}
 function stats(){const rows=current.entities;return{total:rows.length,pending:rows.filter(e=>!e.reviewed).length,kept:rows.filter(e=>!e.included).length,manual:rows.filter(e=>e.origin==='manual').length};}
-function renderSource(){const chars=points(current.text);let end=0,html='';current.entities.forEach(e=>{html+=esc(chars.slice(end,e.span[0]).join(''))+'<mark tabindex="0" role="button" data-id="'+e.id+'" data-selected="'+(e.id===selected)+'" data-included="'+e.included+'" data-reviewed="'+e.reviewed+'" aria-label="Inspect '+esc(e.label)+' at characters '+e.span[0]+' to '+e.span[1]+'">'+esc(e.surface)+'</mark>';end=e.span[1];});$('annotated').innerHTML=html+esc(chars.slice(end).join(''));}
+function renderSource(){const chars=points(current.text);let end=0,html='';current.entities.forEach(e=>{html+=esc(chars.slice(end,e.span[0]).join(''))+'<mark tabindex="0" role="button" data-id="'+e.id+'" data-selected="'+(e.id===selected)+'" data-included="'+e.included+'" data-reviewed="'+e.reviewed+'" aria-description="Inspect '+esc(e.label)+' at characters '+e.span[0]+' to '+e.span[1]+'">'+esc(e.surface)+'</mark>';end=e.span[1];});$('annotated').innerHTML=html+esc(chars.slice(end).join(''));}
 function selectedEntity(){return current?.entities.find(e=>e.id===selected);}
-function renderInspector(){const e=selectedEntity();if(!e){$('inspector').innerHTML='<h3>Review in context</h3><p class="context">Choose a detection above. For something the model missed, select text in Source and use Redact selection.</p>';return;}const chars=points(current.text);$('inspector').innerHTML='<h3>'+esc(e.label)+' · '+(e.reviewed?'decision reviewed':'pending review')+'</h3><p class="context">'+(e.span[0]>25?'…':'')+esc(chars.slice(Math.max(0,e.span[0]-25),e.span[0]).join(''))+'<strong>'+esc(e.surface)+'</strong>'+esc(chars.slice(e.span[1],e.span[1]+25).join(''))+(e.span[1]+25<chars.length?'…':'')+'</p><p class="meta">'+esc(e.detector)+' · '+e.span[0]+'–'+e.span[1]+' · suggested '+esc(e.action)+'</p><div class="decision-actions"><button class="primary" data-action="apply">Apply &amp; next</button><button class="ghost" data-action="keep">Keep &amp; next</button>'+(e.origin==='manual'?'<button class="ghost" data-action="remove">Remove manual span</button>':'')+'</div>';}
-function renderEntities(){const label=$('labelFilter').value,detector=$('detector').value;const rows=current.entities.filter(e=>(label==='all'||e.label===label)&&(detector==='all'||(detector==='pending'?!e.reviewed:e.detector===detector)));$('entities').innerHTML=rows.map(e=>'<tr data-id="'+e.id+'" class="'+(e.id===selected?'selected':'')+'"><td><label class="apply-check"><input type="checkbox" data-id="'+e.id+'" '+(e.included?'checked':'')+' aria-label="Apply transformation for '+esc(e.label)+' at '+e.span[0]+'"></label></td><td><button class="entity-open" data-id="'+e.id+'">'+esc(e.surface)+'<small>'+esc(e.label)+' · '+esc(e.detector)+' · <span class="'+(!e.reviewed?'pending':'')+'">'+(!e.reviewed?'unreviewed':e.included?e.action+' applied':'kept original')+'</span></small></button></td><td><button class="confirm" data-confirm="'+e.id+'" data-reviewed="'+e.reviewed+'" aria-label="Confirm '+esc(e.label)+' review at '+e.span[0]+'" title="Confirm current choice">✓</button></td></tr>').join('');$('noEntities').hidden=rows.length>0;$('noEntities').textContent=current.entities.length?'No detections match these filters.':'No spans detected. Inspect the source and add any missed redactions; this is not evidence that the text is anonymous.';}
-function render(){if(!current)return;const s=stats();$('result').textContent=output();$('result').hidden=false;$('empty').hidden=true;$('reviewEmpty').hidden=true;$('review').hidden=false;$('inspectView').disabled=false;$('entityCount').textContent=s.total+' spans';$('reviewCount').textContent=(s.total-s.pending)+' / '+s.total;$('pendingCount').textContent=s.pending+' pending';$('tabPending').textContent=s.pending?'('+s.pending+')':'';$('progressFill').style.width=(s.total?100*(s.total-s.pending)/s.total:0)+'%';$('previewStatus').dataset.state=s.total&&s.pending===0?'reviewed':'';$('previewStatus').textContent=!s.total?'No detections. Check the whole text and add missed spans.':s.pending?'Unreviewed draft · '+s.pending+' proposed '+(s.pending===1?'span':'spans')+' still need a decision.':'Detected-span decisions reviewed. Undetected identifiers may remain.';if(s.kept)$('previewStatus').textContent+=' '+s.kept+' '+(s.kept===1?'span is':'spans are')+' kept as original text.';$('copyOutput').textContent=s.total&&s.pending===0?'Copy output':'Copy draft';$('exportWarning').textContent=s.kept?'Your output includes kept original spans. Review before sharing.':'Review applies only to selected spans, not a guarantee about the full document.';$('runtimeSummary').textContent=current.initial.length+' automatic · '+s.manual+' manual · '+(current.time_ms==null?'—':current.time_ms+' ms')+' server analysis';$('undo').disabled=!history.length;$('resetReview').disabled=!history.length;$('nextPending').disabled=!s.pending;const previous=$('labelFilter').value;const labels=[...new Set(current.entities.map(e=>e.label))];$('labelFilter').innerHTML='<option value="all">All labels</option>'+labels.map(label=>'<option value="'+esc(label)+'">'+esc(label)+'</option>').join('');$('labelFilter').value=labels.includes(previous)?previous:'all';renderSource();renderEntities();renderInspector();controls();}
-function inspect(id,fromSource=false){if(!current)return;selected=id;renderSource();renderEntities();renderInspector();sourceView(true);if(fromSource)pane('review');const mark=$('annotated').querySelector('[data-id="'+id+'"]');if(mark&&!$('annotated').hidden)mark.scrollIntoView({block:'nearest',behavior:'auto'});}
-function decide(id,included,next=false){if(!current)return;const e=current.entities.find(e=>e.id===id);if(!e)return;saveHistory();e.included=included;e.reviewed=true;if(next)selected=current.entities.find(x=>!x.reviewed)?.id||id;render();message(included?'Transformation applied locally.':'Original text kept by your choice; it will appear in exports.',included?'success':'');if(next)$('inspector').querySelector('[data-action=apply]')?.focus({preventScroll:true});else $('entities').querySelector('input[data-id="'+id+'"]')?.focus({preventScroll:true});}
+// Surface each output decision without changing the original suggestion.
+function renderInspector(){
+  const e=selectedEntity();
+  if(!e){
+    $('inspector').innerHTML='<h3>Review in context</h3><p class="context">Choose a detection or select a missed span in the source.</p>';
+    return;
+  }
+  const chars=points(current.text);
+  const context=(e.span[0]>25?'…':'')+esc(chars.slice(Math.max(0,e.span[0]-25),e.span[0]).join(''))+
+    '<strong>'+esc(e.surface)+'</strong>'+esc(chars.slice(e.span[1],e.span[1]+25).join(''))+(e.span[1]+25<chars.length?'…':'');
+  const next=current.entities.some(x=>x.id!==e.id&&!x.reviewed)?' &amp; next':'';
+  $('inspector').innerHTML='<h3>'+esc(e.label)+' · '+(e.reviewed?'decision reviewed':'pending review')+'</h3>'+
+    '<p class="context">'+context+'</p>'+
+    '<p class="transform" data-kept="'+(!e.included)+'"><span>'+(e.included?'Output':'Kept')+'</span><code>'+esc(e.included?e.replacement:e.surface)+'</code></p>'+
+    '<p class="meta">'+esc(detectorName(e.detector))+' · '+e.span[0]+'–'+e.span[1]+' · suggested '+esc(e.action)+'</p>'+
+    '<div class="decision-actions"><button class="primary" data-action="apply">Apply'+next+'</button>'+
+    '<button class="ghost" data-action="keep">Keep'+next+'</button>'+
+    (e.origin==='manual'?'<button class="ghost" data-action="remove">Remove manual span</button>':'')+'</div>';
+  $('inspector').scrollTop=0;
+}
+function matches(e){
+  const label=$('labelFilter').value,detector=$('detector').value;
+  return (label==='all'||e.label===label)&&(detector==='all'||(detector==='pending'?!e.reviewed:e.detector===detector));
+}
+function updateSelection(){
+  if(!current)return;
+  const visible=current.entities.filter(matches);
+  selected=(visible.find(x=>!x.reviewed)||visible[0])?.id||null;
+  renderSource();renderEntities();renderInspector();
+}
+function pending(){
+  return current.entities.find(x=>!x.reviewed&&matches(x));
+}
+function focusReview(){
+  const row=$('entities').querySelector('tr.selected');
+  if(row)row.scrollIntoView({block:'nearest'});
+  const action=$('inspector').querySelector('[data-action=apply]');
+  (action||$('inspector')).focus();
+}
+function showReview(){
+  if(!current)return;
+  $('detector').value=stats().pending?'pending':'all';
+  $('labelFilter').value='all';
+  pane('review');updateSelection();focusReview();
+}
+function renderReviewCount(s){
+  $('jumpReview').hidden=false;
+  $('jumpReview').textContent=s.pending?'Review pending ('+s.pending+')':'Review choices';
+  $('jumpPreview').hidden=false;
+  $('jumpPreview').textContent=s.pending?'Preview draft':'Preview output';
+  $('reviewLabel').textContent=s.total&&s.pending===0?'Decisions reviewed':'Review required';
+  const counts=new Map();
+  for(const e of current.entities)counts.set(e.label,(counts.get(e.label)||0)+1);
+  for(const option of $('labelFilter').options){
+    if(option.value!=='all')option.textContent=option.value+' ('+counts.get(option.value)+')';
+  }
+}
+$('jumpReview').addEventListener('click',showReview);
+$('jumpPreview').addEventListener('click',()=>{
+  pane('output');
+  $('result').focus();
+});
+document.querySelector('.mobile-tabs').addEventListener('keydown',ev=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+  const buttons=[...ev.currentTarget.querySelectorAll('button')];
+  const i=buttons.indexOf(ev.target);
+  if(i<0)return;
+  ev.preventDefault();
+  const go=ev.key==='Home'?0:ev.key==='End'?buttons.length-1:(i+buttons.length+(ev.key==='ArrowRight'?1:-1))%buttons.length;
+  buttons[go].click();buttons[go].focus();
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&$('exportMenu').open){
+    $('exportMenu').open=false;
+    $('exportMenu').querySelector('summary').focus();
+  }
+});
+
+function renderEntities(){const rows=current.entities.filter(matches);$('entities').innerHTML=rows.map(e=>'<tr data-id="'+e.id+'" class="'+(e.id===selected?'selected':'')+'"><td><label class="apply-check"><input type="checkbox" data-id="'+e.id+'" '+(e.included?'checked':'')+' aria-label="Apply transformation for '+esc(e.label)+' at '+e.span[0]+'"></label></td><td><button class="entity-open" data-id="'+e.id+'">'+esc(e.surface)+'<small>'+esc(e.label)+' · '+esc(detectorName(e.detector))+' · <span class="'+(!e.reviewed?'pending':'')+'">'+(!e.reviewed?'unreviewed':e.included?e.action+' applied':'kept original')+'</span></small></button></td><td><button class="confirm" data-confirm="'+e.id+'" data-reviewed="'+e.reviewed+'" aria-label="Confirm '+esc(e.label)+' review at '+e.span[0]+'" title="Confirm current choice">✓</button></td></tr>').join('');$('noEntities').hidden=rows.length>0;$('noEntities').textContent=current.entities.length?'No detections match these filters.':'No spans detected. Inspect the source and add any missed redactions; this is not evidence that the text is anonymous.';}
+function render(){if(!current)return;const s=stats();$('result').textContent=output();$('result').hidden=false;$('empty').hidden=true;$('reviewEmpty').hidden=true;$('review').hidden=false;$('inspectView').disabled=false;$('entityCount').textContent=s.total+' spans';$('reviewCount').textContent=(s.total-s.pending)+' / '+s.total;$('pendingCount').textContent=s.pending+' pending';$('tabPending').textContent=s.pending?'('+s.pending+')':'';$('progressFill').style.width=(s.total?100*(s.total-s.pending)/s.total:0)+'%';$('previewStatus').dataset.state=s.total&&s.pending===0?'reviewed':'';$('previewStatus').textContent=!s.total?'No detections. Check the whole text and add missed spans.':s.pending?'Unreviewed draft · '+s.pending+' proposed '+(s.pending===1?'span':'spans')+' still need a decision.':'Detected-span decisions reviewed. Undetected identifiers may remain.';if(s.kept)$('previewStatus').textContent+=' '+s.kept+' '+(s.kept===1?'span is':'spans are')+' kept as original text.';$('copyOutput').textContent=s.total&&s.pending===0?'Copy output':'Copy draft';$('exportWarning').textContent=s.kept?'Your output includes kept original spans. Review before sharing.':'Review applies only to selected spans, not a guarantee about the full document.';$('runtimeSummary').textContent=current.initial.length+' automatic · '+s.manual+' manual · '+(current.time_ms==null?'—':current.time_ms+' ms')+' server analysis';$('undo').disabled=!history.length;$('resetReview').disabled=!history.length;$('nextPending').disabled=!s.pending;const previous=$('labelFilter').value;const labels=[...new Set(current.entities.map(e=>e.label))];$('labelFilter').innerHTML='<option value="all">All labels</option>'+labels.map(label=>'<option value="'+esc(label)+'">'+esc(label)+'</option>').join('');$('labelFilter').value=labels.includes(previous)?previous:'all';renderSource();renderEntities();renderInspector();renderReviewCount(s);renderChallenge();controls();}
+function inspect(id,fromSource=false){if(!current)return;
+if(fromSource){$('detector').value='all';$('labelFilter').value='all';}
+selected=id;renderSource();renderEntities();renderInspector();sourceView(true);if(fromSource)pane('review');const mark=$('annotated').querySelector('[data-id="'+id+'"]');if(mark&&!$('annotated').hidden)mark.scrollIntoView({block:'nearest',behavior:'auto'});
+if(fromSource)focusReview();
+else $('entities').querySelector('tr.selected .entity-open')?.focus({preventScroll:true});}
+function decide(id,included,next=false){if(!current)return;const e=current.entities.find(e=>e.id===id);if(!e)return;saveHistory();e.included=included;e.reviewed=true;if(next){
+  const remaining=pending();
+  selected=remaining?.id||id;
+  if(!remaining&&current.entities.some(x=>!x.reviewed)){
+    $('labelFilter').value='all';$('detector').value='pending';selected=pending().id;
+  }
+}render();message(included?'Transformation applied locally.':'Original text kept by your choice; it will appear in exports.',included?'success':'');if(next)focusReview();else $('entities').querySelector('input[data-id="'+id+'"]')?.focus({preventScroll:true});}
 function confirm(id){if(!current)return;const e=current.entities.find(e=>e.id===id);if(!e||e.reviewed)return;saveHistory();e.reviewed=true;render();$('entities').querySelector('[data-confirm="'+id+'"]')?.focus({preventScroll:true});}
 function boundary(text,index){return !(index>0&&index<text.length&&text.charCodeAt(index)>=0xDC00&&text.charCodeAt(index)<=0xDFFF&&text.charCodeAt(index-1)>=0xD800&&text.charCodeAt(index-1)<=0xDBFF);}
-function manual(){if(!current)return;if($('text').hidden){sourceView(false);pane('source');$('text').focus();message('Select the missed text, then choose Redact selection.');return;}const text=$('text').value,a=$('text').selectionStart,b=$('text').selectionEnd;if(a===b||!boundary(text,a)||!boundary(text,b)){message('Select complete characters in the source before adding a redaction.','error');return;}const start=points(text.slice(0,a)).length,end=points(text.slice(0,b)).length;if(current.entities.some(e=>start<e.span[1]&&end>e.span[0])){message('This selection overlaps an existing detection. Review that detection or select a different span.','error');return;}saveHistory();const id='m'+(++manualId);current.entities.push({id,span:[start,end],label:'MANUAL',detector:'manual',action:'redact',replacement:'[REDACTED:MANUAL]',surface:points(text).slice(start,end).join(''),origin:'manual',included:true,reviewed:true});current.entities.sort((a,b)=>a.span[0]-b.span[0]);selected=id;render();sourceView(true);pane('review');message('Manual redaction added locally. The rest of the text still needs review.','success');}
+function manual(){if(!current)return;if($('text').hidden){sourceView(false);pane('source');$('text').focus();message('Select the missed text, then choose Redact selection.');return;}const text=$('text').value,a=$('text').selectionStart,b=$('text').selectionEnd;if(a===b||!boundary(text,a)||!boundary(text,b)){message('Select complete characters in the source before adding a redaction.','error');return;}const start=points(text.slice(0,a)).length,end=points(text.slice(0,b)).length;if(current.entities.some(e=>start<e.span[1]&&end>e.span[0])){message('This selection overlaps an existing detection. Review that detection or select a different span.','error');return;}saveHistory();const id='m'+(++manualId);current.entities.push({id,span:[start,end],label:'MANUAL',detector:'manual',action:'redact',replacement:'[REDACTED:MANUAL]',surface:points(text).slice(start,end).join(''),origin:'manual',included:true,reviewed:true});current.entities.sort((a,b)=>a.span[0]-b.span[0]);$('detector').value='all';$('labelFilter').value='all';selected=id;render();sourceView(true);pane('review');message('Manual redaction added locally. The rest of the text still needs review.','success');}
 function undo(){if(!current||!history.length)return;choiceVersion++;const previous=history.pop();current.entities=previous.entities;selected=previous.selected;render();message('Last review change undone.');}
 function reset(){if(!current||!history.length)return;saveHistory();current.entities=cloneEntities(current.initial);selected=current.entities[0]?.id||null;$('labelFilter').value='all';$('detector').value='all';render();message('Model suggestions restored as unreviewed. Manual additions were removed; Undo is available.');}
-function metadata(includeOutput=false){const s=stats();const data={schema_version:2,prototype:true,review_required:true,review_status:!s.total?'no_detected_spans':s.pending?'unreviewed_draft':'detected_spans_reviewed',source_characters:points(current.text).length,policy:current.mode,detected_spans:current.initial.length,manual_spans:s.manual,remaining_unreviewed:s.pending,kept_original_spans:s.kept,server_time_ms:current.time_ms,decisions:current.entities.map(e=>({label:e.label,span:e.span,detector:e.detector,origin:e.origin,action:e.included?e.action:'keep',reviewed:e.reviewed})),limitations:['Detectors can miss or mislabel identifiers.','Review decisions do not establish anonymity.','Kept original spans and undetected information may remain in output.']};if(includeOutput)data.output_text=output();return data;}
+function metadata(includeOutput=false){const s=stats();const data={schema_version:2,prototype:true,review_required:true,review_status:!s.total?'no_detected_spans':s.pending?'unreviewed_draft':'detected_spans_reviewed',source_characters:points(current.text).length,policy:current.mode,detected_spans:current.initial.length,manual_spans:s.manual,remaining_unreviewed:s.pending,kept_original_spans:s.kept,server_time_ms:current.time_ms,decisions:current.entities.map(e=>({label:e.label,span:e.span,detector:e.detector,origin:e.origin,action:e.included?e.action:'keep',reviewed:e.reviewed})),limitations:['Detectors can miss or mislabel identifiers.','Review decisions do not establish anonymity.','Kept original spans and undetected information may remain in output.']};if(challenge())data.challenge=challengeScore();if(includeOutput)data.output_text=output();return data;}
 async function copy(kind){if(!current)return;const origin=current,version=choiceVersion;const value=kind==='metadata'?JSON.stringify(metadata(),null,2):output();try{await navigator.clipboard.writeText(value);if(current===origin&&choiceVersion===version){message(kind==='metadata'?'Review metadata copied without source, matched values or output text.':stats().pending?'Unreviewed draft copied. Some decisions are still pending.':'Output copied. Review the whole document before sharing.','success');$('exportMenu').open=false;}}catch{if(current===origin&&choiceVersion===version)message('Clipboard access is unavailable. Select the output manually or use an explicit download.','error');}}
 function download(kind){if(!current)return;const data=kind==='review'?JSON.stringify(metadata(true),null,2):output();const blob=new Blob([data],{type:kind==='review'?'application/json':'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=kind==='review'?'deid-review.json':'deid-output.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exportMenu').open=false;message('Current '+(stats().pending?'unreviewed draft':'review output')+' exported by your request. Identifiers may remain.');}
-async function analyse(){if($('run').disabled)return;const text=$('text').value,mode=$('mode').value;invalidate();const origin=revision;controller=new AbortController();const own=controller;busy=true;controls();message('Analysing synthetic text…');const timeout=setTimeout(()=>own.abort(),25000);try{const response=await fetch('api/deidentify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,mode}),signal:own.signal,cache:'no-store'});const data=await response.json();if(origin!==revision)return;if(!response.ok)throw Object.assign(new Error(typeof data.detail==='string'?data.detail:'Request rejected.'),{http:response.status});const entities=validateResult(text,data);current={text,mode,entities,initial:cloneEntities(entities),time_ms:Number.isFinite(data.time_ms)?data.time_ms:null};history=[];manualId=0;selected=entities[0]?.id||null;$('labelFilter').value='all';$('detector').value='all';render();sourceView(true);pane('review');message(entities.length+' proposed spans. Your review decisions update the preview locally.','success');}catch(error){if(origin!==revision)return;message(error.name==='AbortError'?'The analyser timed out. Retry when it is available.':error.http?'Analysis failed (HTTP '+error.http+'): '+error.message:'The returned transformation could not be verified. No review draft was created.','error');}finally{clearTimeout(timeout);if(origin===revision){busy=false;controller=null;controls();}}}
-$('preset').onchange=()=>{if($('preset').value!=='custom')preset(Number($('preset').value));};$('text').addEventListener('input',()=>{invalidate('Source changed. Analyse again; previous review choices have been cleared.');$('preset').value='custom';});$('mode').onchange=()=>invalidate('Policy changed. Analyse again to create a new review draft.');$('run').onclick=analyse;$('retry').onclick=boot;$('clear').onclick=()=>{$('text').value='';invalidate('Source and review cleared.');$('preset').value='custom';pane('source');$('text').focus();};$('editView').onclick=()=>sourceView(false);$('inspectView').onclick=()=>sourceView(true);$('manual').onclick=manual;$('undo').onclick=undo;$('resetReview').onclick=reset;$('nextPending').onclick=()=>{const e=current?.entities.find(e=>!e.reviewed);if(e)inspect(e.id);};$('labelFilter').onchange=()=>current&&renderEntities();$('detector').onchange=()=>current&&renderEntities();$('entities').onclick=event=>{const item=event.target.closest('[data-id],[data-confirm]');if(!item)return;if(item.matches('.entity-open'))inspect(item.dataset.id);if(item.dataset.confirm)confirm(item.dataset.confirm);};$('entities').onchange=event=>{if(event.target.matches('input[data-id]'))decide(event.target.dataset.id,event.target.checked);};$('inspector').onclick=event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(!action||!current)return;if(action==='remove'){saveHistory();current.entities=current.entities.filter(e=>e.id!==selected);selected=null;render();message('Manual span removed.');}else decide(selected,action==='apply',true);};$('annotated').onclick=event=>{const mark=event.target.closest('mark[data-id]');if(mark)inspect(mark.dataset.id,true);};$('annotated').onkeydown=event=>{if(['Enter',' '].includes(event.key)&&event.target.matches('mark[data-id]')){event.preventDefault();inspect(event.target.dataset.id,true);}};document.querySelectorAll('.mobile-tabs button').forEach(button=>button.onclick=()=>pane(button.dataset.pane));$('copyOutput').onclick=()=>copy('output');$('copySummary').onclick=()=>copy('metadata');$('downloadText').onclick=()=>download('text');$('downloadReview').onclick=()=>download('review');document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key==='Enter'){event.preventDefault();analyse();}});window.addEventListener('pagehide',()=>{$('text').value='';invalidate();});boot();
+async function analyse(){if($('run').disabled)return;const text=$('text').value,mode=$('mode').value;invalidate();const origin=revision;controller=new AbortController();const own=controller;busy=true;controls();message('Analysing synthetic text…');const timeout=setTimeout(()=>own.abort(),25000);try{const response=await fetch('api/deidentify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,mode}),signal:own.signal,cache:'no-store'});const data=await response.json();if(origin!==revision)return;if(!response.ok)throw Object.assign(new Error(typeof data.detail==='string'?data.detail:'Request rejected.'),{http:response.status});const entities=validateResult(text,data);current={text,mode,entities,initial:cloneEntities(entities),time_ms:Number.isFinite(data.time_ms)?data.time_ms:null};history=[];manualId=0;selected=entities[0]?.id||null;$('labelFilter').value='all';$('detector').value='all';render();sourceView(true);pane('review');if(challenge()){focusChallenge();$('challengePanel').scrollIntoView({block:'start'});}else if(window.matchMedia('(max-width:900px)').matches)$('workspace').scrollIntoView({block:'start'});message(entities.length+' proposed spans. Your review decisions update the preview locally.','success');}catch(error){if(origin!==revision)return;message(error.name==='AbortError'?'The analyser timed out. Retry when it is available.':error.http?'Analysis failed (HTTP '+error.http+'): '+error.message:'The returned transformation could not be verified. No review draft was created.','error');}finally{clearTimeout(timeout);if(origin===revision){busy=false;controller=null;controls();}}}
+$('preset').onchange=()=>{if($('preset').value==='custom')clearSource();else preset(Number($('preset').value));};$('text').addEventListener('input',()=>{invalidate('Source changed. Analyse again; previous review choices have been cleared.');$('preset').value='custom';});$('mode').onchange=()=>invalidate('Policy changed. Analyse again to create a new review draft.');$('run').onclick=analyse;$('retry').onclick=boot;function clearSource(){$('text').value='';invalidate('Source and review cleared.');$('preset').value='custom';pane('source');$('text').focus();}
+$('clear').onclick=clearSource;$('editView').onclick=()=>sourceView(false);$('inspectView').onclick=()=>sourceView(true);$('manual').onclick=manual;$('undo').onclick=undo;$('resetReview').onclick=reset;$('nextPending').onclick=()=>{if(!current)return;const e=pending();if(e){inspect(e.id);focusReview();}else showReview();};$('labelFilter').onchange=updateSelection;$('detector').onchange=updateSelection;$('entities').onclick=event=>{const item=event.target.closest('[data-id],[data-confirm]');if(!item)return;if(item.matches('.entity-open'))inspect(item.dataset.id);if(item.dataset.confirm)confirm(item.dataset.confirm);};$('entities').onchange=event=>{if(event.target.matches('input[data-id]'))decide(event.target.dataset.id,event.target.checked);};$('inspector').onclick=event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(!action||!current)return;if(action==='remove'){saveHistory();current.entities=current.entities.filter(e=>e.id!==selected);selected=null;render();message('Manual span removed.');}else decide(selected,action==='apply',true);};$('annotated').onclick=event=>{const mark=event.target.closest('mark[data-id]');if(mark)inspect(mark.dataset.id,true);};$('annotated').onkeydown=event=>{if(['Enter',' '].includes(event.key)&&event.target.matches('mark[data-id]')){event.preventDefault();inspect(event.target.dataset.id,true);}};document.querySelectorAll('.mobile-tabs button').forEach(button=>button.onclick=()=>pane(button.dataset.pane));$('copyOutput').onclick=()=>copy('output');$('copySummary').onclick=()=>copy('metadata');$('downloadText').onclick=()=>download('text');$('downloadReview').onclick=()=>download('review');document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key==='Enter'){event.preventDefault();analyse();}});window.addEventListener('pagehide',()=>{$('text').value='';$('preset').value='custom';pane('source');invalidate();});boot();
 })();
 </script>
 </body>

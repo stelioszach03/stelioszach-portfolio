@@ -131,19 +131,121 @@
     issuedOptions();
   }
 
+  // The additional routes and the vehicle report check have different targets.
+  // Load their aggregate files only on demand, without any trip-level records.
+  const methods={last:"the last estimate",median:"the historical median",blend:"a blend of 75% historical median and 25% current gap"};
+  const networkLine=get("networkLine"), stopsLine=get("stopsLine");
+  let network, stops, minutes=15, requestedRoute="";
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const percent=n=>(100*n).toFixed(1)+"%";
+  function drawNetwork(){
+    for(const h of [15,30])get("network"+h).setAttribute("aria-pressed",String(minutes===h));
+    if(!network)return;
+    const line=network.lines.find(r=>r.line===networkLine.value);
+    const data=line?line.horizons[minutes]:network.summary[minutes];
+    const selected=data.absolute_error/data.n;
+    const median=data.median_error/data.n;
+    const last=data.persistence_error/data.n;
+    const peak=Math.max(selected,median,last);
+    get("networkPlot").replaceChildren(
+      bar("Selected method",selected,peak,seconds(selected),"blend"),
+      bar("Historical median",median,peak,seconds(median),"selected"),
+      bar("Current gap",last,peak,seconds(last),"other")
+    );
+    const delta=selected-median;
+    get("networkDelta").dataset.loss=String(delta>=.005);
+    put("networkDelta",Math.abs(delta)<.005?"Same error":seconds(Math.abs(delta))+(delta>0?" more error":" less error"));
+    put("networkChoice",line?"Line "+line.line+" · At "+minutes+" minutes, validation selected "+methods[data.method]+".":
+      "The "+minutes+"-minute forecast uses the method chosen for each line. Each available pair has equal weight.");
+    put("networkPersistence",Math.abs(selected-last)<.005?"The selected method and current gap had equal error.":
+      "Compared with repeating the current gap, the selected method had "+seconds(Math.abs(selected-last))+(selected<last?" less":" more")+" error.");
+    put("networkCount",num(line?.nodes??network.nodes)+" eligible platforms · "+num(data.n)+" of "+num(data.possible)+" possible pairs scored.");
+    put("networkRange",percent(data.covered/data.n)+" fell inside the nominal 90% range. Mean range width was "+gap(data.band_seconds/data.n)+".");
+  }
+  function mountNetwork(source){
+    if(source?.version!=="calendar-20261214-v1"||!Array.isArray(source.lines)||source.lines.length!==19||
+      source.nodes!==908||new Set(source.lines.map(r=>r.line)).size!==19||
+      !source.lines.every(r=>/^[A-Z0-9]{1,3}$/.test(r.line)&&count(r.nodes)&&r.nodes>0)||
+      source.lines.reduce((n,r)=>n+r.nodes,0)!==source.nodes)throw Error("Unexpected network sample");
+    for(const h of [15,30]){
+      const rows=source.lines.map(r=>r.horizons[h]), total=source.summary[h];
+      if(!rows.every(r=>Object.hasOwn(methods,r.method))||![...rows,total].every(r=>
+        [r.n,r.possible,r.covered].every(count)&&r.n>0&&r.n<=r.possible&&r.covered<=r.n&&
+        [r.absolute_error,r.persistence_error,r.median_error,r.band_seconds].every(finite)))throw Error("Invalid line");
+      for(const key of ["n","possible","covered","absolute_error","persistence_error","median_error","band_seconds"]){
+        if(Math.abs(rows.reduce((n,r)=>n+r[key],0)-total[key])>.001)throw Error("Aggregate mismatch");
+      }
+    }
+    network=source;
+    networkLine.replaceChildren(new Option("All 19 lines",""),...source.lines.map(r=>new Option("Line "+r.line,r.line)));
+    if(requestedRoute)networkLine.value=requestedRoute;
+    put("networkStatus","Nov 30 to Dec 13, 2026 UTC · Held-out test · Later feed estimates");
+    drawNetwork();
+  }
+  function drawStops(){
+    const r=stops.groups[stopsLine.value], peak=Math.max(r.mae,r.median_ae);
+    get("stopsPlot").replaceChildren(
+      bar("Mean absolute error",r.mae,peak,seconds(r.mae),"blend"),
+      bar("Median absolute error",r.median_ae,peak,seconds(r.median_ae),"selected"));
+    put("stopsBias",r.bias===0?"The average signed difference was zero.":"On average, the estimated gap was "+seconds(Math.abs(r.bias))+
+      (r.bias<0?" shorter":" longer")+" than the gap between reports.");
+    put("stopsMatch",percent(r.matched/r.candidate_pairs)+" matched");
+    put("stopsCount",num(r.matched)+" of "+num(r.candidate_pairs)+" candidate pairs qualified.");
+    put("stopsExcluded",num(r.missing_report)+" lacked a report, "+num(r.already_reported)+
+      " were already reported and "+num(r.order_or_horizon)+" failed the order or time check.");
+  }
+  function mountStops(source){
+    const routes=["1","4","7","L"];
+    if(source?.start!==1796774400||source.stop!==1797120000||!["all",...routes].every(k=>{
+      const r=source.groups[k];
+      return [r.matched,r.candidate_pairs,r.already_reported,r.order_or_horizon,r.missing_report].every(count)&&
+        r.matched>0&&r.matched+r.already_reported+r.order_or_horizon+r.missing_report===r.candidate_pairs&&
+        finite(r.mae)&&finite(r.median_ae)&&Number.isFinite(r.bias);
+    }))throw Error("Invalid stop report sample");
+    for(const key of ["candidate_pairs","matched","missing_report","already_reported","order_or_horizon"]){
+      if(routes.reduce((sum,line)=>sum+source.groups[line][key],0)!==source.groups.all[key])throw Error("Stop report total mismatch");
+    }
+    stops=source;
+    stopsLine.replaceChildren(new Option("All four lines","all"),...routes.map(r=>new Option("Line "+r,r)));
+    put("stopsStatus","Dec 9 to 12, 2026 UTC · Lines 1, 4, 7 and L · GTFS Realtime");
+    drawStops();
+  }
+  function openLine(route){
+    requestedRoute=route;
+    minutes=30;
+    get("networkExperiment").click();
+    if(network)networkLine.value=route;
+    drawNetwork();
+    get("networkExperiment").focus({preventScroll:true});
+    get("results").scrollIntoView?.({block:"start"});
+  }
+  for(const h of [15,30])get("network"+h).onclick=()=>{minutes=h;drawNetwork();};
+  networkLine.onchange=drawNetwork;
+  stopsLine.onchange=drawStops;
+  get("networkToGraph").onclick=()=>{
+    get("graphExperiment").click();
+    get("graphExperiment").focus();
+  };
+  const sources={
+    graph:["history-results",mountGraph],
+    issued:["issued",mountIssued],
+    network:["network-results",mountNetwork],
+    stops:["stop-reports",mountStops]
+  };
+
   async function show(mode) {
     if (loaded.has(mode)||pending.has(mode))return;
-    const graphView=mode==="graph";
+    const [file,mount]=sources[mode];
     const control=new AbortController(), timer=setTimeout(()=>control.abort(),9000);
     pending.add(mode);
     const retry=get(mode+"Retry");
     retry.hidden=true;
     put(mode+"Status","Loading recorded measurements…");
     try{
-      const response=await fetch(graphView?"data/history-results.json":"data/issued.json",{signal:control.signal});
+      const response=await fetch("data/"+file+".json",{signal:control.signal});
       if(!response.ok)throw Error("Unavailable");
       const data=await response.json();
-      if(graphView)mountGraph(data);else mountIssued(data);
+      mount(data);
       get(mode+"Values").hidden=false;
       loaded.add(mode);
     }catch{
@@ -155,10 +257,10 @@
     }
   }
   for(const n of [15,30])get("graph"+n).onclick=()=>{forecastHorizon=n;drawGraph();};
-  for(const mode of ["graph","issued"])get(mode+"Retry").onclick=()=>show(mode);
+  for(const mode of Object.keys(sources))get(mode+"Retry").onclick=()=>show(mode);
   get("graphMetric").onchange=drawGraph;
   lines.onchange=horizons.onchange=issuedOptions;
   times.onchange=drawIssued;
 
-  window.MtaStudyViews=Object.freeze({show});
+  window.MtaStudyViews=Object.freeze({show,openLine});
 })();

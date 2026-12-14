@@ -85,8 +85,8 @@ class SourceChecks(unittest.TestCase):
 
     def test_bundled_synthetic_checkpoint_matches_reviewed_bytes(self):
         model = (ROOT / "fraud-graph/artifacts/models/edge_model.pt").read_bytes()
-        self.assertEqual(len(model), 8806)
-        self.assertEqual(hashlib.sha256(model).hexdigest(), "3ba36ca9c297d3756bc5f03277e473260c475b2572705e7b59c3f2eef473ae89")
+        self.assertEqual(len(model), 9209)
+        self.assertEqual(hashlib.sha256(model).hexdigest(), "68ddc82c4d19741e2d617b570daab0254dd2a9de612ace9a3ba85cc39b817023")
 
 
 if __name__ == "__main__":

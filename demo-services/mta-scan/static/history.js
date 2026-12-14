@@ -35,7 +35,7 @@
   const evaluationStamp = new Intl.DateTimeFormat("en-US", {
     ...ny, month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
   });
-  function evaluation(data) {
+  function evaluation(data,extra) {
     const panel=byId("platformEvaluation");
     const list=byId("platformEvalRows");
     panel.open=false;
@@ -64,7 +64,7 @@
       row.append(heading,comparison,status);
       fragments.appendChild(row);
     }
-    text("platformEvalTime","All monitored platforms · As of "+evaluationStamp.format(data.generated_ts*1000)+" ET.");
+    text("platformEvalTime",(extra?"19 additional lines":"All monitored platforms on lines 1, 4, 7 and L")+" · As of "+evaluationStamp.format(data.generated_ts*1000)+" ET.");
     list.appendChild(fragments);
     panel.hidden=false;
   }
@@ -82,15 +82,20 @@
     byId("platformEvalRows").replaceChildren();
     text("platformExtent","");
   }
+  const calendarLines=new Set(["2","3","5","6","A","C","D","E","F","FS","G","GS","H","J","M","N","Q","R","SI"]);
+  const calendarMethods=new Set(["Last estimate","Historical median","75% median + 25% current"]);
   async function platformForecast(point,format){
     resetForecast();
-    if(!["1","4","7","L"].includes(String(point.route_id)) || !string(point.stop_id))return;
+    const route=String(point.route_id),extra=calendarLines.has(route);
+    if((!extra&&!["1","4","7","L"].includes(route))||!string(point.stop_id))return;
     const own = lookup = new AbortController();
     const deadline=setTimeout(()=>own.abort(),7000);
     try{
       const res=await fetch("data/station-forecast.json",{signal:own.signal,cache:"no-store"});
       if (!res.ok || own!==lookup) return;
-      const data=await res.json();
+      const body=await res.json();
+      const data=extra?body?.network:body;
+      if(extra&&(data?.model!=="calendar-20261214-v1"||data.status!=="ready"))return;
       const now=Date.now()/1000;
       if (own!==lookup || own.signal.aborted || data?.schema!=="mta-platform-v1" || (data.status!=null && data.status!=="ready") || !Array.isArray(data.forecasts) ||
         ![data.generated_ts,data.origin_ts,data.valid_until_ts].every(finite) ||
@@ -99,18 +104,22 @@
         row.horizon_min===30 && row.target_ts===data.origin_ts+1800 && row.target_ts>now);
       if(matches.length!==1) return;
       const row=matches[0];
-      if(!finite(row.forecast_sec)||row.forecast_sec<0)return;
+      if(!finite(row.forecast_sec)||row.forecast_sec<0||(extra&&!calendarMethods.has(row.method)))return;
+      text("platformMethod",extra?"Time-of-day method · "+row.method:"Graph WaveNet · Four-line study");
+      byId("platformNetwork").hidden=!extra;
+      byId("platformHistory").hidden=extra;
+      byId("platformNetwork").onclick=()=>window.MtaStudyViews?.openLine(route);
       text("platformForecast","Estimated gap at "+namedTime(row.target_ts,data.origin_ts)+" ET · "+format(row.forecast_sec));
       text("platformBand",finite(row.lower_sec)&&finite(row.upper_sec)&&row.lower_sec<=row.upper_sec?
         "90% empirical range · "+format(row.lower_sec)+" to "+format(row.upper_sec):"");
-      const hasRisk=finite(row.risk) && row.risk>=0 && row.risk<=1 && finite(row.gap_threshold_sec);
+      const hasRisk=!extra&&finite(row.risk) && row.risk>=0 && row.risk<=1 && finite(row.gap_threshold_sec);
       text("platformRisk",hasRisk ? "Large-gap rate in similar forecasts · "+portion(row.risk)+" (gaps above "+format(row.gap_threshold_sec)+")":"");
       text("platformRiskNote",hasRisk ? riskNote : "");
-      text("platformRecovery",finite(row.recovery_min)&&row.recovery_min>0&&row.recovery_min<=60?
+      text("platformRecovery",!extra&&finite(row.recovery_min)&&row.recovery_min>0&&row.recovery_min<=60?
         "Typical time back below "+(finite(row.origin_threshold_sec)?format(row.origin_threshold_sec):"the current threshold")+" · "+row.recovery_min+" min (60 min cap)":"");
       text("platformTime","From the "+at(data.origin_ts)+" ET feed for this platform. Arrival estimates can change. This forecast cannot confirm a delay.");
-      text("platformExtent",lineExtent(data.forecasts,row));
-      evaluation(data);
+      text("platformExtent",extra?"":lineExtent(data.forecasts,row));
+      evaluation(data,extra);
       byId("platformOutlook").hidden=false;
       expiry=setTimeout(resetForecast,Math.max(0,(Math.min(data.valid_until_ts,data.origin_ts+600,row.target_ts)-now)*1000));
     } catch { /* An optional station forecast must never block live observations. */ }

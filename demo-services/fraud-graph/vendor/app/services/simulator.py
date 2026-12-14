@@ -14,11 +14,11 @@ def generate_stream(n: int, seed: int | None = None) -> list[TxEvent]:
     accounts = [f"ACC_{i:04d}" for i in range(1, 350)]
     ring = [f"RING_{i:03d}" for i in range(1, 15)]
 
-    base = datetime.now(timezone.utc) - timedelta(minutes=20)
+    ts = datetime.now(timezone.utc)
     out: list[TxEvent] = []
 
     for i in range(max(1, int(n))):
-        ts = base + timedelta(seconds=i * rng.uniform(1.0, 7.5))
+        ts += timedelta(seconds=rng.uniform(1.0, 7.5))
         suspicious = rng.random() < 0.14
 
         if suspicious:
@@ -50,4 +50,8 @@ def generate_stream(n: int, seed: int | None = None) -> list[TxEvent]:
             )
         )
 
+    # Preserve inter-arrival times, with the last event at the as-of clock.
+    offset = out[-1].timestamp_utc - datetime.now(timezone.utc)
+    for event in out:
+        event.timestamp_utc -= offset
     return out

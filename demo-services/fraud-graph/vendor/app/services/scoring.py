@@ -129,6 +129,7 @@ class FraudScoringService:
             "heuristic_score": round(heuristic_score, 6),
             "reasons": reasons,
             "top_features": top_features(feature_map),
+            "features": {k:round(float(v),6) for k,v in feature_map.items()},
             "processed_at_utc": processed_at_utc,
             "sender_id": event.sender_id,
             "receiver_id": event.receiver_id,

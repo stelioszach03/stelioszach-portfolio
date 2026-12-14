@@ -10,6 +10,12 @@ A detector can return plausible-looking output while missing an identifier or mi
 
 The project work spans the Python adapter, browser review state, Unicode handling and regression checks. It uses the existing DeID policy engine and a pretrained spaCy English model; it does **not** introduce a newly trained NER model or a new de-identification method. The public adapter is smaller than the upstream library: database, file-upload and asynchronous-job features are not part of this demo.
 
+## New detector and review challenge
+
+Click **Try review challenge** to correct an omitted identifier and reverse an unnecessary transformation. A labeled synthetic example shows both decisions and allows undo. The local engine now returns the replacement for every detection in one pass. It combines spaCy, structured rules, a fitted tagger and targeted form labels in Greek, Spanish and French. General multilingual document recognition has not been established.
+
+The [matched study](https://github.com/stelioszach03/deid-privacy-studio/tree/main/artifacts/template-comparison-v2) compares these detector revisions on 361 synthetic documents from 70 withheld templates. Exact micro F1 increased from 44.60% to 53.15%. The updated detector still missed 293 mapped entities. On the three original synthetic presets, warm median local adapter latency fell from 13.57 to 7.45 milliseconds. These timings exclude browser and network time.
+
 ## Quick walkthrough
 
 1. Open the demo and use a supplied **synthetic** example. In Source → Text, append `Review marker qzvxreview.` before choosing **Analyse text**.
@@ -58,7 +64,7 @@ On Linux, Playwright may require system libraries; its `install --with-deps` opt
 
 ## What the evidence does not establish
 
-There is no representative labelled corpus or per-label precision/recall result for this adapter. Statistical NER can mislabel names, dates and organisations; patterns miss unfamiliar identifier formats. Adding a manual redaction improves that document's draft but does not train the model. Salted hashes remain pseudonyms and can be linkable within the process lifetime. Kept originals and undetected information may remain in exported output.
+The synthetic benchmark does not establish accuracy on private or clinical documents. Statistical NER can mislabel names, dates and organisations; patterns miss unfamiliar identifier formats. Adding a manual redaction improves that document's draft but does not train the model. Salted hashes remain pseudonyms and can be linkable within the process lifetime. Kept originals and undetected information may remain in exported output.
 
 No clinical validation, regulatory certification, complete anonymisation, production accuracy or measured reviewer-productivity gain is claimed.
 

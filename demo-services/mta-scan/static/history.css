@@ -77,7 +77,7 @@ html { background: var(--bg) }
 #scoreBreakdown :is(td,th):first-child { width:37%; text-align:left }
 #scoreBreakdown :is(td,th):last-child { color:var(--accent) }
 #scoreBreakdown caption { font-size:13px; text-align:left; color:var(--dim) }
-#results :is(#graphPlot,#issuedPlot) li { grid-template-columns:minmax(124px,30%) minmax(0,1fr) 85px }
+#results :is(#graphPlot,#issuedPlot,#networkPlot,#stopsPlot) li { grid-template-columns:minmax(124px,30%) minmax(0,1fr) 85px }
 #results .experiment-switch button { min-height:44px }
 #results .e-plot span { overflow-wrap:anywhere }
 #results .e-downloads { align-items:center }
@@ -108,8 +108,8 @@ html { background: var(--bg) }
   #scoreBreakdown :is(td,th) {font-size:13px}
   #results .experiment-switch {display:grid;width:100%;grid-template-columns:1fr 1fr;gap:3px}
   #results .e-filter select {width:100%;font-size:16px}
-  #results :is(#graphPlot,#issuedPlot) li { grid-template-columns:minmax(0,1fr) auto }
-  #results :is(#graphPlot,#issuedPlot) .e-track { grid-column:1/-1; grid-row:2 }
+  #results :is(#graphPlot,#issuedPlot,#networkPlot,#stopsPlot) li { grid-template-columns:minmax(0,1fr) auto }
+  #results :is(#graphPlot,#issuedPlot,#networkPlot,#stopsPlot) .e-track { grid-column:1/-1; grid-row:2 }
 }
 @media(max-width:600px) {
   .workspace-title .snapshot {gap:1px 7px}
@@ -181,3 +181,12 @@ html { background: var(--bg) }
 #platformEvalRows p:last-child { margin-bottom:0 }
 #singleNoticePilot { margin:14px 0 0; max-width:90ch }
 #graphStability[data-mixed=true] {color:var(--warn)}
+
+#networkStatus,#stopsStatus {margin:0 0 16px}
+#networkResults .e-filter label,#stopsResults .e-filter label {grid-column:1/-1}
+#networkResults .e-compare,#stopsResults .e-compare {min-width:0}
+#platformMethod {color:var(--fg)}
+#platformOutlook p:empty {display:none}
+@media(min-width:801px) and (max-width:1150px){
+  #results .experiment-switch {display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+}

@@ -109,12 +109,12 @@
   }
   function choose(which) {
     mode = which;
-    for (const key of ['gap','graph','issued','notice']) {
+    for (const key of ['gap','graph','network','stops','issued','notice']) {
       toggle(key+'Experiment',mode===key);
       el(key+'Results').hidden=mode!==key;
     }
-    document.querySelector('#results .e-trial').hidden=mode==='graph'||mode==='issued';
-    if (mode==='graph'||mode==='issued') window.MtaStudyViews?.show(mode);
+    document.querySelector('#results .e-trial').hidden=mode!=='gap' && mode!=='notice';
+    if (mode!=='gap' && mode!=='notice') window.MtaStudyViews?.show(mode);
     else drawTrial();
   }
   async function fetchFile(path, type='json', cache='default') {
@@ -157,11 +157,15 @@
   period.onchange=()=>{line.value='';drawGaps();};
   el('gapExperiment').onclick=()=>choose('gap');
   el('issuedExperiment').onclick=()=>choose('issued');
+  el('networkExperiment').onclick=()=>choose('network');
+  el('stopsExperiment').onclick=()=>choose('stops');
   el('graphExperiment').onclick=()=>choose('graph');
   el('noticeExperiment').onclick=()=>choose('notice');
   el('retryStudy').onclick=updateStudy;
   const view = new URLSearchParams(window.location.search).get('view');
-  if (view === 'stations') {
+  if (view === 'network' || view === 'stops') {
+    choose(view);
+  } else if (view === 'stations') {
     choose('graph');
     el('graph15').click();
   } else if (view === 'recorded') {

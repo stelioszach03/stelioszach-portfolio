@@ -50,6 +50,8 @@ class GraphStore:
         reasons: list[str] | None = None,
     ) -> None:
         ts = event.timestamp_utc.astimezone(timezone.utc)
+        if self.events and ts < self.events[-1]["timestamp_utc"]:
+            raise ValueError("Payments must be ingested in event-time order")
         self._init_node(event.sender_id, ts)
         self._init_node(event.receiver_id, ts)
 
@@ -157,29 +159,30 @@ class GraphStore:
         std = (var ** 0.5) if var > 1e-8 else 1.0
         return mean, std
 
-    def recent_count(self, account_id: str, seconds: int, direction: str = "sender") -> int:
+    def recent_count(self, account_id: str, seconds: int, direction: str = "sender", *, at: datetime | None = None) -> int:
         if seconds <= 0:
             return 0
-        now = datetime.now(timezone.utc)
+        now = at or datetime.now(timezone.utc)
         cutoff = now - timedelta(seconds=seconds)
         key = "sender_id" if direction == "sender" else "receiver_id"
         total = 0
         for row in reversed(self.events):
             ts = row["timestamp_utc"]
-            # Arrival order can differ from event time; do not stop at a late event.
-            if ts < cutoff or ts > now:
+            if ts < cutoff:
+                break
+            if ts > now:
                 continue
             if row[key] == account_id:
                 total += 1
         return total
 
-    def account_age_seconds(self, account_id: str) -> float:
+    def account_age_seconds(self, account_id: str, *, at: datetime | None = None) -> float:
         if account_id not in self.graph:
             return 0.0
         first_seen = self.graph.nodes[account_id].get("first_seen")
         if first_seen is None:
             return 0.0
-        return max(0.0, (datetime.now(timezone.utc) - first_seen).total_seconds())
+        return max(0.0, ((at or datetime.now(timezone.utc)) - first_seen).total_seconds())
 
     def totals(self, account_id: str) -> tuple[float, float]:
         if account_id not in self.graph:
@@ -187,8 +190,8 @@ class GraphStore:
         node = self.graph.nodes[account_id]
         return float(node.get("out_total", 0.0)), float(node.get("in_total", 0.0))
 
-    def summary(self) -> dict[str, int]:
-        now = datetime.now(timezone.utc)
+    def summary(self, *, at: datetime | None = None) -> dict[str, int]:
+        now = at or datetime.now(timezone.utc)
         cutoff = now - timedelta(hours=1)
         high_risk_last_hour = 0
         for row in reversed(self.events):

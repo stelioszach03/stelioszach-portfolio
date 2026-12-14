@@ -143,7 +143,7 @@ test('station forecasts require fresh exact matches, never display after expiry 
     w.fetch=async ()=>{count++;return {ok:true,json:async()=>payload};};
     await w.MtaHistory.platformForecast(id,String);
   };
-  await fetchRecord(fresh,{...row,route_id:'A'});
+  await fetchRecord(fresh,{...row,route_id:'Z'});
   assert.equal(count,0);
   for(const bad of [{valid_until_ts:clock},{origin_ts:clock-601},{generated_ts:clock+1},
     {forecasts:[{...row,route_id:'4'}]},{forecasts:[{...row,stop_id:'101S'}]},
@@ -220,4 +220,60 @@ test('daily station results agree with independently grouped UTC day rows',async
     assert.ok(get('graphStability').textContent.includes(minutes===15?'all 14 UTC':'7 of the 14 UTC'));
   }
   assert.match(get('singleNoticePilot').textContent,/one-line pilot.*1 of 31.*6 of 31/);
+});
+
+test('nineteen additional lines use matched denominators on both horizons',async t=>{
+  const {get,w,choose}=setup(t);
+  const data=json('network-results');
+  await w.MtaStudyViews.show('network');
+  assert.equal(get('networkLine').options.length,20);
+  assert.equal(get('networkValues').hidden,false);
+  for(const minutes of [15,30]){
+    get('network'+minutes).click();
+    for(const route of [{line:'',horizons:data.summary},...data.lines]){
+      choose('networkLine',route.line);
+      const r=route.horizons[minutes];
+      const labels=Array.from(get('networkPlot').querySelectorAll('strong'),n=>n.textContent);
+      assert.deepEqual(labels,[r.absolute_error,r.median_error,r.persistence_error].map(v=>(v/r.n).toFixed(2)+' s'));
+      assert.equal(get('networkDelta').dataset.loss,String((r.absolute_error-r.median_error)/r.n>=.005));
+      assert.ok(get('networkCount').textContent.includes(r.n.toLocaleString('en-US')));
+    }
+  }
+});
+
+test('vehicle stop comparison uses its own four-line matched sample',async t=>{
+  const {get,w,choose}=setup(t);
+  const data=json('stop-reports');
+  await w.MtaStudyViews.show('stops');
+  for(const [route,r] of Object.entries(data.groups)){
+    choose('stopsLine',route);
+    assert.ok(get('stopsPlot').textContent.includes(r.mae.toFixed(2)+' s'));
+    assert.ok(get('stopsCount').textContent.includes(r.matched.toLocaleString('en-US')));
+    assert.ok(get('stopsMatch').textContent.includes((100*r.matched/r.candidate_pairs).toFixed(1)+'%'));
+  }
+});
+
+test('the calendar outlook validates its own clock, route and method without inheriting risk',async t=>{
+  const {get,w}=setup(t);
+  const now=1800000000;
+  w.Date.now=()=>now*1000;
+  const row={route_id:'A',stop_id:'A02S',forecast_sec:322,target_ts:now+1740,horizon_min:30,
+    method:'Historical median',risk:.23,gap_threshold_sec:240};
+  const fresh={schema:'mta-platform-v1',model:'calendar-20261214-v1',origin_ts:now-60,generated_ts:now-15,
+    valid_until_ts:now+240,status:'ready',forecasts:[row]};
+  const check=async override=>{
+    w.fetch=async()=>({ok:true,json:async()=>({...fresh,valid_until_ts:now-1,network:{...fresh,...override}})});
+    await w.MtaHistory.platformForecast(row,String);
+  };
+  await check({});
+  assert.equal(get('platformOutlook').hidden,false);
+  assert.match(get('platformMethod').textContent,/Historical median/);
+  assert.equal(get('platformRisk').textContent,'');
+  assert.equal(get('platformHistory').hidden,true);
+  assert.equal(get('platformNetwork').hidden,false);
+  for(const bad of [{generated_ts:now+10},{model:'wrong'},{valid_until_ts:now},{forecasts:[row,row]},
+    {forecasts:[{...row,method:'unknown'}]},{forecasts:[{...row,route_id:'C'}]}]){
+    await check(bad);
+    assert.ok(get('platformOutlook').hidden);
+  }
 });
