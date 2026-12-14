@@ -2,7 +2,7 @@
 
 [All project timelines](https://stelioszach.com/projects/) · [Portfolio source](../README.md)
 
-Project index updated December 13, 2026. Measured experiments, software checks and live integration
+Project index updated December 14, 2026. Measured experiments, software checks and live integration
 checks are different evidence. The [evidence index](EVIDENCE_INDEX.md) links the
 primary artifacts and their limitations.
 
@@ -11,13 +11,14 @@ primary artifacts and their limitations.
 | Project | Completed work and evidence |
 | --- | --- |
 | AsklepiosMed | Head Engineer, June 2022–July 2026: platform architecture, React interfaces, Express APIs, PostgreSQL workflows, access controls and service operations. Continued project development after July 2026 added LLM writing and multilingual NLP workflows with structured outputs, checks, retries, fallback handling and editorial review. |
-| ForgeRL / ForgeBench | Prospective 162-episode, six-policy transfer pilot; separate 1,296-attempt exposed-catalog follow-up. The native explorer exposes recorded patches, tests, costs and policy comparisons. The learned router has no demonstrated general advantage. |
+| ForgeRL / ForgeBench | The [three-model study](https://github.com/stelioszach03/forgerl/tree/main/artifacts/forgebench/fresh-transfer-v1) recorded 192 answers. On the 24 original tasks, the 14B model solved 18 on the first attempt and 19 after retrying failures. The 162-episode pilot and 1,296-attempt follow-up use a different task set. |
+| Fourier risk curves | [Risk Curves for Fourier-Sparse Boolean Models](../research/fourier-risk-curves/) was submitted to the Journal of Machine Learning Research (JMLR). Its worked example and appendices are available separately. |
 | Speculative decoding | [Latency and token agreement in Transformers and vLLM](../public/documents/speculative-decoding-in-practice.pdf). The preprint covers 288 timed generations in four paired repeats. |
 | Prefix caching | Separate 16,384-request factorial study on RTX 4090 and A100, two model sizes and four repeats, following the original 1,536-request pilot. Shared-prefix caching produced 1.23–1.47× throughput at concurrency 32 in these synthetic workloads. Output parity failed; semantic quality was not evaluated. |
-| MTA-Scan | Ten methods on 214 directional platforms. The selected model achieved 97.53 s MAE at 15 minutes and 112.67 s at 30 minutes. The historical median won seven of 14 days at 30 minutes. [Replay and results](https://stelioszach.com/demos/mta-scan/?view=stations#results) |
+| MTA-Scan | The map supports 1,122 route-platform pairs on 23 lines. The benchmark compares ten methods on 214 directional platforms across four lines. The selected model achieved 97.53 s MAE at 15 minutes and 112.67 s at 30 minutes. The historical median won seven of 14 days at 30 minutes. [Replay and results](https://stelioszach.com/demos/mta-scan/?view=stations#results) |
 | MRI reconstruction | Thesis and public evidence companion. Historical aggregate tables and plots are reproducible; independent CPU ensemble diagnostics are separate from the original reconstruction solver. |
 
-## Completed verification in this pass
+## Earlier verification snapshot
 
 - 10 portfolio checks, 44 demo JavaScript checks and 17 Python checks passed.
   The Python checks include three new regressions for Graph explanation accuracy.
@@ -45,27 +46,14 @@ primary artifacts and their limitations.
 These checks cover the exercised paths. No new GPU training or research benchmark
 was run as part of this presentation update.
 
-## Profile alignment and release
+## Profile and CV
 
-- LinkedIn and the GitHub profile now use Machine Learning Engineer / Applied AI
-  & ML Systems positioning, the Head Engineer title and matching role dates.
-- The sole primary CV was edited and saved in Jobright, retaining its one-page
-  format. Jobright's fresh analysis reported Excellent / A with zero listed fixes;
-  that is a document-analysis score, not a hiring prediction.
-- The prepared portfolio emphasizes platform ownership, LLM/NLP applications,
-  agent evaluation and measured inference work. It retains real project imagery
-  and adds the original measured inference-throughput figure.
-- Every prepared CV button points to the single canonical PDF. The build versions
-  the PDF and its preview by content hash to avoid stale cached downloads. The
-  sharing page remains /cv/; there is no second CV or alternate generator.
-- The native Jobright export was received and verified on November 8. The release
-  includes that byte-identical, 70,113-byte, one-page Letter PDF and a preview
-  rendered from its actual page. The PDF SHA-256 is
-  `4a9f18edfecad4d96b5f12865c157dc9fdc1b9c6bfd953c8efb037a9956f2353`.
-
-The release procedure verifies the build and PDF hash before switching the
-production symlink, keeps the previous release available for rollback, and checks
-the public PDF hash and every CV button after publication.
+The portfolio uses the same Machine Learning Engineer title, project names and
+experimental scopes as the [public CV](../public/Stelios_Zacharioudakis_CV.pdf).
+The [sharing page](https://stelioszach.com/cv/) offers in-browser viewing and a
+download of that same one-page PDF. The build derives the PDF and image versions
+from their content hashes. Each update should verify the rendered preview, CV
+links and the public PDF against the release files.
 
 ## Further evidence to build
 

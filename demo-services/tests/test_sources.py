@@ -45,7 +45,7 @@ class SourceChecks(unittest.TestCase):
                 self.assertEqual(head.touch_icons, ["/apple-touch-icon.png?v=17f05e49a500"])
                 self.assertIn("/assets/personal-logo.png?v=1537a439d4da", head.images)
 
-    def test_local_social_images_exist_and_mta_uses_a_text_summary_card(self):
+    def test_local_social_images_exist_and_mta_shares_the_map(self):
         for service in SERVICES:
             head = HeadMetadata((ROOT / service / "static/index.html").read_text())
             for key in ("og:image", "twitter:image"):
@@ -56,9 +56,16 @@ class SourceChecks(unittest.TestCase):
                     with self.subTest(service=service, metadata=key):
                         self.assertTrue((ROOT.parent / "public" / url.path.lstrip("/")).is_file())
         mta = HeadMetadata((ROOT / "mta-scan/static/index.html").read_text()).meta
-        self.assertEqual(mta.get("twitter:card"), "summary")
-        for key in ("og:image", "og:image:width", "og:image:height", "twitter:image"):
-            self.assertNotIn(key, mta)
+        self.assertEqual(mta["twitter:card"], "summary_large_image")
+        self.assertEqual(mta["og:image"], "https://stelioszach.com/assets/mta-explorer-20261213.jpg")
+        self.assertEqual(mta["og:image:type"], "image/jpeg")
+        self.assertEqual((mta["og:image:width"], mta["og:image:height"]), ("1280", "880"))
+        for suffix in ("image", "image:alt", "title", "description"):
+            self.assertTrue(mta["og:" + suffix])
+            self.assertEqual(mta["twitter:" + suffix], mta["og:" + suffix])
+        self.assertEqual(mta["description"], mta["og:description"])
+        self.assertIn("23 New York transit lines", mta["description"])
+        self.assertIn("ten forecasting methods on 214 platforms across four lines", mta["description"])
 
     def test_runtime_python_parses(self):
         count = 0

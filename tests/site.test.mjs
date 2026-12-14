@@ -21,7 +21,7 @@ test("semantic static page delivers the author and every section before JavaScri
     "Selected work",
     "Live demos",
     "BSc thesis",
-    "Ongoing · Unpublished",
+    "ongoing, unpublished research",
     "Head Engineer",
     "Completed June 2026",
   ])
@@ -51,7 +51,7 @@ test("three featured demos and two additional tools link to all five live routes
   ]);
   const study = await readFile(new URL("../demo-services/mta-scan/static/data/mta-scan-study.pdf", publicRoot));
   assert.equal(study.subarray(0, 5).toString(), "%PDF-");
-  for (const view of ["history", "stations", "recorded"]) {
+  for (const view of ["history", "stations", "recorded", "network", "stops"]) {
     assert.ok(html.includes("/demos/mta-scan/?view=" + view));
   }
   const sitemap = await readFile(new URL("sitemap.xml", publicRoot), "utf8");
@@ -96,7 +96,8 @@ test("research and product claims retain their scope instead of publication or s
   assert.match(html, /no general policy advantage is claimed/i);
   assert.match(html, /constructed scenarios/);
   assert.match(html, /not official MTA incident ground truth/);
-  assert.match(html, /failed controller and selection hypotheses/);
+  assert.match(html, /A learned selector solved 17 of 24 tasks/);
+  assert.match(html, /help after a failed check solved 19/);
   assert.match(html, /did not outperform random/);
   assert.match(html, /Head Engineer/);
   assert.match(html, /subsequent development/);
@@ -242,6 +243,13 @@ test("build versions CSS/JS by content and hashes the final HTML without changin
     assert.ok(page.includes(`/Stelios_Zacharioudakis_CV.pdf?v=${cvVersion}`));
     assert.ok(!page.includes('href="/Stelios_Zacharioudakis_CV.pdf"'));
   }
+  const preview = "assets/cv-preview-jobright.jpg";
+  const previewVersion = createHash("sha256")
+    .update(await readFile(new URL(preview, publicRoot)))
+    .digest("hex").slice(0, 12);
+  assert.ok(builtCV.includes(`content="https://stelioszach.com/${preview}?v=${previewVersion}"`));
+  assert.ok(builtCV.includes(`src="/${preview}?v=${previewVersion}"`));
+  assert.ok(builtCV.includes(`download href="/Stelios_Zacharioudakis_CV.pdf?v=${cvVersion}"`));
   const manifest = JSON.parse(
     await readFile(new URL("build-manifest.json", root), "utf8"),
   );
@@ -333,4 +341,35 @@ test("Appendix A exhibits eight errors for each parity, then zero and four", asy
       assert.equal(byId(id).cells.filter(c => c.className === "error").length, expected);
     }
   }
+});
+
+test("public summaries distinguish the scopes of the current experiments", async () => {
+  const timeline = await readFile(new URL("projects/index.html", publicRoot), "utf8");
+  for (const page of [html, timeline]) {
+    assert.match(page, /192 recorded answers/);
+    assert.match(page, /288 generations in 144 pairs/);
+    assert.match(page, /1,122 route-platform pairs on 23 lines/);
+    assert.match(page, /214 (?:directional )?platforms on four lines/);
+    assert.match(page, /361 synthetic documents from 70 withheld templates/);
+    assert.match(page, /44\.60% to 53\.15%/);
+    assert.match(page, /missed 293 labeled spans/);
+    assert.match(page, /Submitted to JMLR/);
+  }
+  assert.match(html, /earlier pilot compared six policies across 162 episodes/);
+  assert.match(html, /805,102 paired forecasts 15 minutes ahead/);
+  assert.match(html, /40 of 96 pairs matched token for token/);
+});
+
+test("the portfolio and CV use the same profile links and current social preview", async () => {
+  const cv = await readFile(new URL("cv/index.html", publicRoot), "utf8");
+  for (const link of [
+    "https://github.com/stelioszach03",
+    "https://www.linkedin.com/in/stelios-zach/",
+  ]) {
+    assert.ok(html.includes(`href="${link}"`));
+    assert.ok(cv.includes(`href="${link}"`));
+  }
+  const image = html.match(/property="og:image" content="https:\/\/stelioszach\.com(\/assets\/[^"]+)"/)?.[1];
+  assert.ok(image && html.includes(`src="${image}"`));
+  assert.ok((await stat(new URL("." + image, publicRoot))).size > 0);
 });

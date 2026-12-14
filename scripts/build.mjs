@@ -23,7 +23,7 @@ await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
 await cp(new URL("public/", root), destination, { recursive: true });
 // Version documents and previews along with CSS/JS. Every CV entry point must
-// resolve to the same Jobright export when a new PDF replaces the previous one.
+// resolve to the same one-page CV when the public PDF is updated.
 const versions = new Map();
 for (const relative of ["assets/site.css", "assets/site.js", "Stelios_Zacharioudakis_CV.pdf", "assets/cv-preview-jobright.jpg"]) {
   const version = createHash("sha256")

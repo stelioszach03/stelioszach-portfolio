@@ -56,8 +56,8 @@
           </a></li>
           <li><a href="#deid">
             <span class="name">DeID Privacy Studio</span>
-            <span class="track" aria-hidden="true"><i class="m10 first"></i><i class="m18"></i><i class="m19"></i></span>
-            <span class="sr-only">Milestones in January 2026, September 2026, October 2026</span>
+            <span class="track" aria-hidden="true"><i class="m10 first"></i><i class="m18"></i><i class="m19"></i><i class="m21"></i></span>
+            <span class="sr-only">Milestones in January 2026, September 2026, October 2026, December 2026</span>
             <span class="jump" aria-hidden="true">↓</span>
           </a></li>
           <li><a href="#smt">
@@ -80,8 +80,8 @@
           </a></li>
           <li><a href="#profile">
             <span class="name">GitHub profile</span>
-            <span class="track" aria-hidden="true"><i class="m1 first"></i><i class="m12"></i><i class="m17"></i><i class="m20"></i></span>
-            <span class="sr-only">Milestones in April 2025, March 2026, August 2026, November 2026</span>
+            <span class="track" aria-hidden="true"><i class="m1 first"></i><i class="m12"></i><i class="m17"></i><i class="m20"></i><i class="m21"></i></span>
+            <span class="sr-only">Milestones in April 2025, March 2026, August 2026, November 2026, December 2026</span>
             <span class="jump" aria-hidden="true">↓</span>
           </a></li>
         </ul>
@@ -98,11 +98,12 @@
         <article id="mta-scan" tabindex="-1" aria-labelledby="mta-scan-title">
           <div class="intro">
             <h3 id="mta-scan-title">MTA-Scan</h3>
-            <p>Compare ten methods for forecasting gaps between subway arrival estimates. The study covers 214 directional platforms on four lines, with forecasts 15 and 30 minutes ahead.</p>
+            <p>The live map supports 1,122 route-platform pairs on 23 lines. The study compares ten forecasting methods across 214 directional platforms on four lines. A separate model covers the other 19 lines.</p>
             <div class="links">
               <a href="/demos/mta-scan/">Live map <span aria-hidden="true">↗</span></a>
               <a href="/demos/mta-scan/?view=history">Replay forecasts <span aria-hidden="true">↗</span></a>
-              <a href="/demos/mta-scan/data/mta-scan-study.pdf">Study (PDF) <span aria-hidden="true">↗</span></a>
+              <a href="/demos/mta-scan/?view=network#results">19 more lines <span aria-hidden="true">↗</span></a>
+              <a href="/demos/mta-scan/data/mta-scan-study.pdf">Four-line study (PDF) <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -135,6 +136,12 @@
               <time datetime="2026-12-13">Dec 13, 2026</time>
               <div>
                 <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/commit/827fdb9727313d30cfcf2b026d4b3d26b37f87af">Platform forecasts and historical replay <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+              <div>
+                <a href="https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection/commit/95d2444c797d3d72c6fd7f5f85df67d9a4d91b3f">Coverage for 19 more lines and a separate check against vehicle reports <span aria-hidden="true">↗</span></a>
               </div>
             </li>
           </ol>
@@ -178,8 +185,8 @@
         </article>
         <article id="decoding" tabindex="-1" aria-labelledby="decoding-title">
           <div class="intro">
-            <h3 id="decoding-title">Speculative decoding</h3>
-            <p>Does speculative decoding preserve the same tokens? I compared 144 pairs of runs in Transformers and vLLM. Both methods changed some outputs.</p>
+            <h3 id="decoding-title">Speculative Decoding in Practice</h3>
+            <p>Does speculative decoding preserve the same tokens? I timed 288 generations in 144 pairs across Transformers and vLLM. Both methods changed some outputs.</p>
             <div class="links">
               <a href="/documents/speculative-decoding-in-practice.pdf">Read the preprint (PDF) <span aria-hidden="true">↗</span></a>
               <a href="/#inference-systems">Compare runs <span aria-hidden="true">↗</span></a>
@@ -219,10 +226,10 @@
         <article id="deid" tabindex="-1" aria-labelledby="deid-title">
           <div class="intro">
             <h3 id="deid-title">DeID Privacy Studio</h3>
-            <p>Review overlapping identifiers and choose how to redact English text. The 500-record synthetic evaluation covers the library. The live demo uses a separate setup.</p>
+            <p>Review missed identifiers and unnecessary redactions. On 361 synthetic documents from 70 withheld templates, exact span and type F1 improved from 44.60% to 53.15%. The detector still missed 293 labeled spans.</p>
             <div class="links">
               <a href="/demos/deid/">Try the demo <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/stelioszach03/deid-privacy-studio/blob/main/artifacts/external-synthetic-v1-run1/REPORT.md">Evaluation report <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/stelioszach03/deid-privacy-studio/tree/main/artifacts/template-comparison-v2">Compare detector revisions <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/stelioszach03/deid-privacy-studio">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -251,12 +258,18 @@
                 <a href="https://github.com/stelioszach03/deid-privacy-studio/commit/38a7b96a159b17500b8a00ae9f60880be8fa83b1">Preserved structured identifiers in overlapping spans <span aria-hidden="true">↗</span></a>
               </div>
             </li>
+            <li>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+              <div>
+                <a href="https://github.com/stelioszach03/deid-privacy-studio/commit/a589c1458d8f1f97498eddce0ad8273d014cab48">Single-pass detector and evaluation on withheld templates <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
           </ol>
         </article>
         <article id="smt" tabindex="-1" aria-labelledby="smt-title">
           <div class="intro">
             <h3 id="smt-title">SMT verifier</h3>
-            <p>Check a candidate solution against constraints with Z3. In a 750-cell pilot, ranking repairs by unsatisfiable cores showed no certification advantage over repeated generation.</p>
+            <p>Check a candidate solution with Z3. A replay reproduced all 819 recorded candidate verdicts across 739 completed episodes. In the 750-cell pilot, ranking repairs by unsatisfiable cores showed no certification advantage over repeated generation.</p>
             <div class="links">
               <a href="/demos/smt-verify/">Verify a solution <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/stelioszach03/llm-smt-verifiable-reasoning/blob/main/artifacts/openrouter-pilot-v1/README.md">Pilot report <span aria-hidden="true">↗</span></a>
@@ -334,6 +347,7 @@
             <p>The site connects case studies, measured results and live demos. Its repository includes the code that runs the demos and their browser tests.</p>
             <div class="links">
               <a href="/">Visit portfolio <span aria-hidden="true">↗</span></a>
+              <a href="/research/fourier-risk-curves/">Fourier risk curves · Submitted to JMLR <span aria-hidden="true">↗</span></a>
               <a href="/#demos">Live demos <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/stelioszach03/stelioszach-portfolio">GitHub <span aria-hidden="true">↗</span></a>
             </div>
@@ -351,6 +365,12 @@
               <div>
                 <a href="https://github.com/stelioszach03/stelioszach-portfolio/commit/683ebc831e9f0ca6096f972fd322b929368df089">Paired speculative decoding study <span aria-hidden="true">↗</span></a>
                 <a href="https://github.com/stelioszach03/stelioszach-portfolio/commit/a5c633fef7176a64b66e5d51dbebcad5ba4eda59">Station forecasts, historical replay and live scoring <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+              <div>
+                <a href="https://github.com/stelioszach03/stelioszach-portfolio/commit/4f2793078aaa82d4656407d1b59ba06bb9be8954">Transit coverage, redaction review and solver replay <span aria-hidden="true">↗</span></a>
               </div>
             </li>
           </ol>
@@ -387,6 +407,12 @@
               <time datetime="2026-11-07">Nov 7, 2026</time>
               <div>
                 <a href="https://github.com/stelioszach03/stelioszach03/commit/c16c47b107568abf0020802d494c4f9206b8f71d">Profile and CV refresh <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+              <div>
+                <a href="https://github.com/stelioszach03/stelioszach03/commit/6ed804737de57b7142060df5ef7a7b0adc4b8bd3">Links to the coding agent study and routing replay <span aria-hidden="true">↗</span></a>
               </div>
             </li>
           </ol>

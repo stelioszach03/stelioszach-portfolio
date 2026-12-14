@@ -8,7 +8,7 @@ An English text-redaction prototype that lets a reviewer inspect detections, kee
 
 A detector can return plausible-looking output while missing an identifier or mislabelling ordinary text. A single transformed paragraph hides those errors. The engineering goal was to expose the decisions and let the reviewer correct the draft without treating a model prediction as a privacy guarantee.
 
-The project work spans the Python adapter, browser review state, Unicode handling and regression checks. It uses the existing DeID policy engine and a pretrained spaCy English model; it does **not** introduce a newly trained NER model or a new de-identification method. The public adapter is smaller than the upstream library: database, file-upload and asynchronous-job features are not part of this demo.
+The project work spans the Python adapter, browser review state, Unicode handling and regression checks. The live adapter combines the DeID policy engine, pretrained spaCy model and a [structured perceptron](../demo-services/deid/vendor/app/deid/context_tagger.py) trained on synthetic records. The broader library also offers database, file-upload and asynchronous-job features.
 
 ## New detector and review challenge
 

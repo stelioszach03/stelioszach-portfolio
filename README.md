@@ -1,10 +1,10 @@
 # Stelios Zacharioudakis | Engineering portfolio
 
-[Visit the site](https://stelioszach.com/) · [All project timelines](https://stelioszach.com/projects/) · [Site history](TIMELINE.md) · [GitHub profile](https://github.com/stelioszach03)
+[Visit the site](https://stelioszach.com/) · [CV](https://stelioszach.com/cv/) · [LinkedIn](https://www.linkedin.com/in/stelios-zach/) · [GitHub](https://github.com/stelioszach03) · [Project timeline](https://stelioszach.com/projects/) · [Site history](TIMELINE.md)
 
-Source for [stelioszach.com](https://stelioszach.com): a static portfolio for Applied AI and ML Systems, led by production engineering, coding-agent evaluation and speculative decoding research.
+I’m a Machine Learning Engineer in the New York City area. This repository connects the [portfolio](https://stelioszach.com/) to the experiments, datasets and software behind each demo.
 
-Its content leads with production ownership in AsklepiosMed, followed by ForgeRL, speculative decoding, MTA-Scan and the MRI implementation. A compact section describes ongoing, unpublished research in verifier-guided self-improvement, continual learning and world models. Three selected live demos—ForgeRL, MTA-Scan and the secondary DeID review tool—keep their methods, evidence and limitations alongside the interface. Five demo services remain available; selection does not remove their routes or source.
+Its content leads with production ownership in AsklepiosMed, followed by ForgeRL, speculative decoding, MTA-Scan and the MRI implementation. A compact section describes ongoing, unpublished research in verifier-guided self-improvement, continual learning and world models. Three featured demos let visitors compare code repairs, replay transit forecasts and review redactions. Two additional tools cover constraint solving and transaction graphs.
 
 ## Research manuscript
 
@@ -19,8 +19,8 @@ Its content leads with production ownership in AsklepiosMed, followed by ForgeRL
 | MRI reconstruction | [Thesis and methods](https://stelioszach.com/#mri) | [Public BSc thesis](public/documents/zacharioudakis-bsc-thesis-2026.pdf) |
 | ForgeRL | [Compare code repairs](https://stelioszach.com/demos/forgerl/) · [192 recorded answers](https://github.com/stelioszach03/forgerl/tree/main/artifacts/forgebench/fresh-transfer-v1) | [Standalone source](https://github.com/stelioszach03/forgerl) · [Engineering case study](case-studies/forgerl.md) |
 | AsklepiosMed | [Public association website](https://asklepiosmed.org/) | [Engineering case study](case-studies/asklepiosmed.md) |
-| MTA-Scan | [Live subway monitor](https://stelioszach.com/demos/mta-scan/) | [Four-line benchmark](https://stelioszach.com/demos/mta-scan/?view=stations#results) · [19 additional lines](https://stelioszach.com/demos/mta-scan/?view=network#results) · [Vehicle reports](https://stelioszach.com/demos/mta-scan/?view=stops#results) · [Code and data](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) · [Adapter](demo-services/mta-scan) |
-| Speculative decoding | [Research preprint](public/documents/speculative-decoding-in-practice.pdf) | [288 timed generations, output agreement and verification counts](https://github.com/stelioszach03/speculative-decoding-benchmarks/tree/main/artifacts/paired-decoding-v2) |
+| MTA-Scan | [Subway forecasts on 23 lines](https://stelioszach.com/demos/mta-scan/) | [Four-line benchmark](https://stelioszach.com/demos/mta-scan/?view=stations#results) · [19 additional lines](https://stelioszach.com/demos/mta-scan/?view=network#results) · [Vehicle reports](https://stelioszach.com/demos/mta-scan/?view=stops#results) · [Code and data](https://github.com/stelioszach03/NYC-Subway-Anomaly-Detection) · [Adapter](demo-services/mta-scan) |
+| Speculative Decoding in Practice | [Research preprint](public/documents/speculative-decoding-in-practice.pdf) | [288 timed generations, output agreement and verification counts](https://github.com/stelioszach03/speculative-decoding-benchmarks/tree/main/artifacts/paired-decoding-v2) |
 | Prefix caching | [Controlled prefix caching study](https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/main/artifacts/factorial-serving-v1/RESULTS.md) | [Code and offline verification](https://github.com/stelioszach03/speculative-decoding-benchmarks) |
 | TrustQueryNet | [Label repair pilot](https://github.com/stelioszach03/TrustQueryNet/blob/main/artifacts/feature-repair-pilot/v1-2026-09-24/REPORT.md) | [Source and data audit](https://github.com/stelioszach03/TrustQueryNet) |
 | LLM verification with Z3 | [Verify a candidate](https://stelioszach.com/demos/smt-verify/) | [Candidate audit](demo-services/smt-verify/) · [Study and source](https://github.com/stelioszach03/llm-smt-verifiable-reasoning) |
@@ -29,7 +29,9 @@ Its content leads with production ownership in AsklepiosMed, followed by ForgeRL
 
 ForgeRL opens with a comparison of two patches and a three-model retry study. The separate Results and Repairs views retain the 162-episode pilot and the original 50-scenario catalog. The optional trial requires an explicit request.
 
-The [MRI evidence companion](https://github.com/stelioszach03/mri-reconstruction-evidence) reproduces tables and plots from eight historical aggregate files and offers independent CPU ensemble diagnostics. Its illustrative example is synthetic; it does not rerun or distribute the solver. The prefix caching study includes the original 1,536-request pilot and a separate 16,384-request factorial study with four repeats. Exact output parity fails and semantic quality was not evaluated, so the observed throughput ratios are not lossless speedup claims. DeID's separate library evaluation measured strict mapped-label F1 of 40.21% on 500 external synthetic records; that result is not a benchmark of the live review adapter or clinical validation.
+The [MRI evidence companion](https://github.com/stelioszach03/mri-reconstruction-evidence) reproduces tables and plots from eight historical aggregate files and offers independent CPU ensemble diagnostics. Its illustrative example is synthetic; it does not rerun or distribute the solver. The prefix caching study includes the original 1,536-request pilot and a separate 16,384-request factorial study with four repeats. Exact output parity fails and semantic quality was not evaluated, so the observed throughput ratios are not lossless speedup claims.
+
+The [DeID detector comparison](https://github.com/stelioszach03/deid-privacy-studio/blob/main/artifacts/template-comparison-v2/REPORT.md) used the same 361 synthetic records for both versions. Exact span and type F1 rose from 44.60% to 53.15%. The new detector missed 293 of 597 labeled spans. The earlier 500-record evaluation used a different sample.
 
 Use the [demo guide](demo-services/README.md) for service-specific dependencies, validation commands and limitations.
 
@@ -70,14 +72,14 @@ Serve `dist/` as the website root. The five `/demos/` routes belong to separate 
 
 The CV and thesis are served as PDF documents. The sitemap lists the portfolio and the five demo entry points. No client-side router or fallback to an empty application shell is needed.
 
-All portfolio CV buttons open the sole public [Applied AI and ML Systems CV](public/Stelios_Zacharioudakis_CV.pdf) directly. The [CV page](public/cv/index.html) remains its visual sharing page. Publish the PDF directly from Jobright’s ATS-friendly export without re-rendering or rewriting it, and refresh its preview image. The build automatically versions every PDF and preview link by content hash on both pages. There is no alternate CV generator or second public CV.
+The portfolio and [CV sharing page](public/cv/index.html) both link to the same [one-page CV](public/Stelios_Zacharioudakis_CV.pdf). When updating the PDF, check its text and links, then refresh the preview with the same version. The build uses content hashes to refresh PDF and preview URLs on both pages.
 
 ## Content and provenance
 
 - The BSc was completed in June 2026; the thesis manuscript is dated September 2026. These are separate dates. The owner confirmed on October 9, 2026 that the degree classification is Very Good (Λίαν Καλώς) and the thesis grade is Excellent (Άριστα), 10/10. The [official Pergamos record](https://pergamos.lib.uoa.gr/item/uoadl:5432472) establishes the thesis deposit; it is not presented as independent verification of the grades.
 - The MRI figure comes from the accompanying reconstruction experiments. The case study includes the unmodified full figure. Numerical results are reported in the thesis and concern retrospective research, not clinical validation.
 - World-model research is explicitly ongoing and unpublished. The portfolio does not claim a peer-reviewed publication or general performance superiority.
-- ForgeBench uses 50 authored miniature-repository scenarios with reference implementations and hidden grading; it is not SWE-bench or a contamination-resistant private benchmark. Its five-policy protocol separates controller learning from unchanged language-model weights. Outcomes are reported only through recorded artifacts, and reported provider charges are distinguished from conservative reservations. The v0.1 pilot remains separately archived; its results are not pooled with v0.2.
+- ForgeBench v0.2 uses 50 authored miniature-repository scenarios with reference implementations and hidden grading; it is not SWE-bench or a contamination-resistant private benchmark. Its five-policy protocol separates controller learning from unchanged language-model weights. Outcomes are reported only through recorded artifacts, and reported provider charges are distinguished from conservative reservations. The v0.1 pilot remains separately archived; its results are not pooled with v0.2.
 - The Paphos Medical Association Head Engineer role ran from June 2022 to July 2026. The public case study separates that role from subsequent LLM/NLP development and does not expose member data or private application source.
 - Demos link their own source repositories and describe their data and evaluation limits. Their backend implementations are maintained separately.
 

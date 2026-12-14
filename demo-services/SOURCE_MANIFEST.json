@@ -344,8 +344,8 @@
     },
     {
       "destination": "mta-scan/static/index.html",
-      "bytes": 137706,
-      "sha256": "46655f2299f1f122b597f405331505f5ccca9d84a021717d793b570c00a19657"
+      "bytes": 138467,
+      "sha256": "12a6ec5635e9e383fab0918b01370f6c7671fe384ee02b430c1b9b8a7e51cfcc"
     },
     {
       "destination": "mta-scan/static/map-config.example.json",
@@ -574,8 +574,8 @@
     },
     {
       "destination": "tests/test_sources.py",
-      "bytes": 4119,
-      "sha256": "9a0579c6bd3b40e1dedb815150b1709b7263d03a2d80f190be21bb1949674de5"
+      "bytes": 4683,
+      "sha256": "b43691e18d25f4a07d2f8bf263d9739aa21cefc643bc513d74c2cdaebe19b875"
     },
     {
       "destination": "tests/test_worker_serialization.py",
