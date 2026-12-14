@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Curves for Fourier-Sparse Boolean Models | Stelios Zacharioudakis</title>
+  <meta name="description" content="A manuscript by Stylianos-Georgios Zacharioudakis and Eleftherios Zacharioudakis, submitted to JMLR. Read the preprint, explore the four-term example and download the appendices.">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="citation_title" content="Risk Curves for Fourier-Sparse Boolean Models">
+  <meta name="citation_author" content="Zacharioudakis, Stylianos-Georgios">
+  <meta name="citation_author" content="Zacharioudakis, Eleftherios">
+  <meta name="citation_pdf_url" content="https://stelioszach.com/documents/fourier-risk-curves.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Risk Curves for Fourier-Sparse Boolean Models">
+  <meta property="og:description" content="Estimating the lowest possible error across Fourier sparsity budgets. Submitted to the Journal of Machine Learning Research.">
+  <meta property="og:url" content="https://stelioszach.com/research/fourier-risk-curves/">
+  <link rel="canonical" href="https://stelioszach.com/research/fourier-risk-curves/">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="paper.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to manuscript</a>
+  <header>
+    <a class="brand" href="/"><img src="/assets/personal-logo.png" width="32" height="32" alt="">Stelios Zacharioudakis</a>
+    <a href="/#fourier">← Portfolio</a>
+  </header>
+  <main id="content">
+    <article>
+      <div class="heading">
+        <p class="kicker">Learning theory <span aria-hidden="true">/</span> Preprint · 2026</p>
+        <h1>Risk Curves for <span>Fourier-Sparse</span> Boolean Models</h1>
+        <p class="authors"><span>Stylianos-Georgios Zacharioudakis</span> and <span>Eleftherios Zacharioudakis</span></p>
+        <p class="status">Submitted to the Journal of Machine Learning Research (JMLR)</p>
+        <div class="actions">
+          <a class="read" href="/documents/fourier-risk-curves.pdf">Read manuscript <span>PDF · 35 pages</span></a>
+          <a href="#appendices">Online appendices <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="split">
+        <section aria-labelledby="question">
+          <h2 id="question">How much can a larger model help?</h2>
+          <p>A Boolean model predicts one of two labels. Its Fourier budget limits how many nonzero terms it can use. The risk curve gives the smallest possible fraction of mistakes at each budget.</p>
+          <p>For uniformly distributed inputs, we show how to estimate the whole curve up to a budget <i>S</i> using one batch of label queries chosen in advance.</p>
+          <p>At fixed accuracy, the query bound is <span class="math">O(<i>S</i> log³(2<i>S</i>))</span>, independent of the input dimension. The computation still requires an exhaustive search on a smaller space.</p>
+        </section>
+        <section id="example" aria-labelledby="example-title">
+          <p class="kicker">Example from Appendix A</p>
+          <h2 id="example-title">Same starting error, different curves</h2>
+          <p>Compare two labeling rules on all 32 five-bit inputs. Each square is one input. The amber squares mark mistakes by an optimal model.</p>
+          <fieldset id="budget" hidden>
+            <legend>Maximum Fourier terms</legend>
+            <div class="switch">
+              <label><input type="radio" name="terms" value="1"><span>1 term</span></label>
+              <label><input type="radio" name="terms" value="4" checked><span>4 terms</span></label>
+            </div>
+          </fieldset>
+          <div id="result" aria-live="polite" aria-atomic="true">
+            <div class="row"><h3>Rule A</h3><strong id="first">0 of 32 errors · 0%</strong></div>
+            <div class="inputs" id="grid-a" aria-hidden="true"></div>
+            <div class="row"><h3>Rule B</h3><strong id="second">4 of 32 errors · 12.5%</strong></div>
+            <div class="inputs" id="grid-b" aria-hidden="true"></div>
+            <p id="explanation">Both rules start at 25% error. Four terms fit A exactly. Even the best four-term fit for B misses four inputs.</p>
+          </div>
+          <p class="source"><a href="https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/fourier-risk-curves">Verify the example on GitHub ↗</a></p>
+        </section>
+      </div>
+      <section id="appendices" aria-labelledby="appendices-title">
+        <h2 id="appendices-title">Online appendices</h2>
+        <a href="/documents/fourier-risk-curves-appendix-1.pdf"><span class="num">01</span><span>Paired diagnostic, tabulated errors and checks</span><span class="size">PDF · 4 pages ↗</span></a>
+        <a href="/documents/fourier-risk-curves-appendix-2.pdf"><span class="num">02</span><span>Supplementary proofs, comparisons, parameters and notation</span><span class="size">PDF · 8 pages ↗</span></a>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Stylianos-Georgios Zacharioudakis and Eleftherios Zacharioudakis. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p>The public copies omit contact details. The mathematical text is unchanged.</p>
+  </footer>
+  <script defer src="example.js"></script>
+</body>
+</html>

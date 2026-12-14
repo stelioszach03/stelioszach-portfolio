@@ -283,3 +283,50 @@ test("project history has eight reachable sections and dated source links", asyn
   const commits = [...page.matchAll(/\/commit\/([0-9a-f]{40})"/g)].map(m=>m[1]);
   assert.ok(new Set(commits).size >= 38);
 });
+
+test("Fourier manuscript and appendices keep a distinct submission status", async () => {
+  const dir = "research/fourier-risk-curves/";
+  const article = await readFile(new URL(dir + "index.html", publicRoot), "utf8");
+  const note = html.match(/<aside id="fourier"[\s\S]*?<\/aside>/)?.[0] || "";
+  assert.ok(note.includes("Submitted to JMLR") && note.includes('href="/' + dir + '"'));
+  assert.match(article, /Submitted to the Journal of Machine Learning Research \(JMLR\)/);
+  for (const author of ["Stylianos-Georgios Zacharioudakis", "Eleftherios Zacharioudakis"]) {
+    assert.ok(article.includes(author) && note.includes(author));
+  }
+  assert.doesNotMatch(article + note, /accepted by|published in JMLR|self-improvement/i);
+  for (const part of ["", "-appendix-1", "-appendix-2"]) {
+    const name = "documents/fourier-risk-curves" + part + ".pdf";
+    assert.ok(article.includes('href="/' + name + '"'));
+    const bytes = await readFile(new URL(name, publicRoot));
+    assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+    assert.equal(bytes.includes(Buffer.from("mailto:")), false);
+  }
+});
+
+test("Appendix A exhibits eight errors for each parity, then zero and four", async () => {
+  const fields = new Map();
+  let terms = 1, change;
+  const byId = id => {
+    if (!fields.has(id)) fields.set(id, {replaceChildren(...cells) {this.cells = cells;}});
+    return fields.get(id);
+  };
+  Object.assign(byId("budget"), {
+    hidden: true,
+    addEventListener(name, cb) { if (name === "change") change = cb; },
+    querySelector() { return {value: String(terms)}; },
+  });
+  const code = await readFile(new URL("research/fourier-risk-curves/example.js", publicRoot), "utf8");
+  vm.runInNewContext(code, {
+    document: {getElementById: byId, createElement: () => ({})},
+    window: {addEventListener() {}},
+  });
+  assert.equal(byId("budget").hidden, false);
+  for (const [n, a, b] of [[1, 8, 8], [4, 0, 4], [1, 8, 8]]) {
+    terms = n;
+    change();
+    for (const [id, expected] of [["grid-a", a], ["grid-b", b]]) {
+      assert.equal(byId(id).cells.length, 32);
+      assert.equal(byId(id).cells.filter(c => c.className === "error").length, expected);
+    }
+  }
+});

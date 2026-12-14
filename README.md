@@ -6,6 +6,12 @@ Source for [stelioszach.com](https://stelioszach.com): a static portfolio for Ap
 
 Its content leads with production ownership in AsklepiosMed, followed by ForgeRL, speculative decoding, MTA-Scan and the MRI implementation. A compact section describes ongoing, unpublished research in verifier-guided self-improvement, continual learning and world models. Three selected live demos—ForgeRL, MTA-Scan and the secondary DeID review tool—keep their methods, evidence and limitations alongside the interface. Five demo services remain available; selection does not remove their routes or source.
 
+## Research manuscript
+
+[**Risk Curves for Fourier-Sparse Boolean Models**](https://stelioszach.com/research/fourier-risk-curves/) by Stylianos-Georgios Zacharioudakis and Eleftherios Zacharioudakis. Submitted to the Journal of Machine Learning Research (JMLR).
+
+[Read the PDF](public/documents/fourier-risk-curves.pdf) · [Appendices and exact example](research/fourier-risk-curves/)
+
 ## Selected projects
 
 | Project | Evidence or live interface | Source or case study |
