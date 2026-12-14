@@ -1,5 +1,13 @@
 # ForgeRL / ForgeBench — inspectable routing for coding agents
 
+## Three model sizes, one chance to revise
+
+[Browse the new task results](https://stelioszach.com/demos/forgerl/#transfer) · [Protocol and recorded answers](https://github.com/stelioszach03/forgerl/tree/main/artifacts/forgebench/fresh-transfer-v1)
+
+Three Qwen2.5-Coder sizes each attempted 24 new tasks and eight separate public exercises twice. Replacing only failed answers added one solve at 14B. Always replacing answers introduced two regressions across the smaller models. A learned action selector solved 17 of 24 primary tasks versus 19 for escalation after a failed check. The [policy replay](https://stelioszach.com/demos/forgerl/#routing) lets you inspect the effect of two exploratory rules.
+
+The primary public checks and hidden checks agreed on every binary outcome. A separate test author added nine cases per task after generation. All 71 successful primary submissions passed this extra stress check. These related tasks cannot establish reliability on large production codebases.
+
 ## Compare the same repair
 
 [Open a pair of recorded patches](https://stelioszach.com/demos/forgerl/?version=v0.3-pilot1&task=edit_distance-repair-2&run=bf3d0fe898ac434ebc3e988b3d88986d&compare=272a9d1f1a6240bdba5399a7a3fca08b&file=service.py#compare-runs). Both pass two visible and two supplemental checks. One passes five of six hidden tests and the other passes six. Switch the policy or source file to inspect the changes. Shareable URLs preserve the selected run and view.
