@@ -1320,8 +1320,9 @@ p + p {
 @media (max-width:860px){
   #inference-systems .decode-grid { grid-template-columns:1fr; gap:22px }
   #inference-systems .decode-panel + .decode-panel { padding-top:20px; border-top:1px solid var(--line) }
-  #inference-systems .decode-controls label {font-size:15px}
-  #decode-repeat { font-size:16px }
+  /* Use the same palette directly where WebKit drops the select's inherited colors. */
+  #inference-systems .decode-controls label {font-size:15px;color:#a8b2d1}
+  #decode-repeat {font-size:16px;color:#ccd6f6;background:#112240;border-color:#233554}
 }
 @media (prefers-reduced-motion:no-preference) {
   #inference-systems .decode-track i { transition:width .18s ease }
